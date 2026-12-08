@@ -131,11 +131,14 @@ import bannerDeliveryImg from '../../content/projects/product/roomie/images/gall
 	}
 
 	.rm-gallery__iphone {
-		max-width: 300px;
+		max-width: 312px;
+		padding: 9px;
+		border-radius: 50px;
 	}
 
 	.rm-gallery__phone-screen {
 		aspect-ratio: 393 / 852;
+		border-radius: 41px;
 		background: #ffffff;
 	}
 
@@ -179,8 +182,10 @@ import bannerDeliveryImg from '../../content/projects/product/roomie/images/gall
 		height: auto;
 		display: block;
 		border-radius: 12px !important;
-		outline: 1px solid oklch(0 0 0 / 0.06) !important;
-		outline-offset: -1px;
+		outline: none !important;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.055),
+			0 6px 18px -8px oklch(0 0 0 / 0.08);
 	}
 
 	@media (max-width: 760px) {

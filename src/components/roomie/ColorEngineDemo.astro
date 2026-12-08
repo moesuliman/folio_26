@@ -697,11 +697,17 @@ const presets = [
 	}
 
 	.rm-p1__date-select {
+		appearance: none;
+		-webkit-appearance: none;
 		min-height: 44px;
-		padding: 0 0.25rem 0.1rem 0;
+		padding: 0 32px 0.1rem 0;
 		border: 0;
 		border-bottom: 1.5px solid var(--rm-accent-text);
-		background: transparent;
+		background-color: transparent;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5L10 12l4.5-4.5' stroke='%232e3f42' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 6px center;
+		background-size: 13px 13px;
 		font: inherit;
 		font-size: 0.875rem;
 		font-weight: 500;
@@ -776,16 +782,26 @@ const presets = [
 		align-items: center;
 		gap: 0.45rem;
 		min-height: 44px;
-		padding: 0 0.75rem;
-		border: 1.5px solid var(--rm-border);
+		padding: 0 0 0 0.8rem;
+		border: 0;
 		border-radius: 10px;
 		background: #ffffff;
+		box-shadow:
+			0 0 0 1.25px var(--rm-border),
+			0 2px 6px -2px oklch(0 0 0 / 0.06);
 		color: var(--rm-accent-text);
 	}
 
 	.rm-p1__room-select {
+		appearance: none;
+		-webkit-appearance: none;
 		border: 0;
-		background: transparent;
+		background-color: transparent;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5L10 12l4.5-4.5' stroke='%232e3f42' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 14px center;
+		background-size: 13px 13px;
+		padding: 0 38px 0 0.2rem;
 		font: inherit;
 		font-size: 0.8125rem;
 		font-weight: 500;

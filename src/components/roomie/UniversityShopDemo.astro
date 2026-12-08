@@ -994,23 +994,55 @@ const categories = [
 
 	.rm-p3__card-actions {
 		display: flex;
-		gap: 0.3rem;
+		gap: 0.35rem;
+		transition:
+			opacity 180ms ease-out,
+			transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.rm-p3__card-actions {
+			opacity: 0;
+			transform: translateY(-4px) scale(0.96);
+			pointer-events: none;
+		}
+
+		.rm-p3__card:hover .rm-p3__card-actions,
+		.rm-p3__card:focus-within .rm-p3__card-actions {
+			opacity: 1;
+			transform: none;
+			pointer-events: auto;
+		}
 	}
 
 	.rm-p3__circle-btn {
+		position: relative;
 		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		width: 44px;
-		height: 44px;
+		width: 34px;
+		height: 34px;
 		border: 0;
 		border-radius: 999px;
-		background: rgba(255, 255, 255, 0.94);
+		background: rgba(255, 255, 255, 0.92);
 		color: #008e8a;
-		font-size: 1.2rem;
+		font-size: 1.05rem;
 		font-weight: 600;
-		box-shadow: 0 2px 8px oklch(0 0 0 / 0.18);
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.06),
+			0 2px 8px -2px oklch(0 0 0 / 0.14);
 		cursor: pointer;
+	}
+
+	.rm-p3__circle-btn::after {
+		content: '';
+		position: absolute;
+		inset: -6px;
+	}
+
+	.rm-p3__circle-btn svg {
+		width: 15px;
+		height: 15px;
 	}
 
 	.rm-p3__wish-btn[aria-pressed='true'] {
