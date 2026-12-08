@@ -1,0 +1,1174 @@
+---
+import { Image } from 'astro:assets';
+import room3d from '../../content/projects/product/roomie/images/proto-p1-room3d.jpg';
+import floorplan2d from '../../content/projects/product/roomie/images/proto-p1-floorplan2d.jpg';
+import styleModern from '../../content/projects/product/roomie/images/proto-style-modern.jpg';
+import styleBoho from '../../content/projects/product/roomie/images/proto-style-boho.jpg';
+import styleTraditional from '../../content/projects/product/roomie/images/proto-style-traditional.jpg';
+
+const presets = [
+	{ id: 'teal', name: 'Roomie Teal', hex: '#00ACA8' },
+	{ id: 'coral', name: 'Coral', hex: '#F27852' },
+	{ id: 'indigo', name: 'Indigo', hex: '#5B61F6' },
+	{ id: 'green', name: 'Leaf Green', hex: '#17AD21' },
+];
+---
+
+<div class="rm-stage rm-p1" data-roomie-color-engine style="--rm-accent:#00ACA8;--rm-accent-dark:#008582;--rm-accent-text:#007370;--rm-accent-fg:#ffffff;--rm-tint:#eaf7f7;--rm-tint-strong:#d4efef;--rm-border:rgba(0,172,168,0.28);">
+	<div class="rm-stage__bar">
+		<div class="rm-stage__eyebrow">
+			<span class="rm-stage__dot" data-accent-dot></span>
+			<span>Interactive Prototype · Single-Input White-Label Color Engine</span>
+		</div>
+
+		<div class="rm-p1__controls" role="group" aria-label="Customer brand color presets">
+			<div class="rm-p1__swatches">
+				{presets.map((preset, idx) => (
+					<button
+						type="button"
+						class="rm-p1__swatch rm-press"
+						data-preset={preset.hex}
+						data-preset-name={preset.name}
+						aria-pressed={idx === 0 ? 'true' : 'false'}
+						title={`${preset.name} (${preset.hex})`}
+					>
+						<span class="rm-p1__swatch-chip" style={`background:${preset.hex}`}></span>
+						<span class="rm-p1__swatch-label">{preset.name}</span>
+					</button>
+				))}
+			</div>
+
+			<label class="rm-p1__picker rm-press" title="Pick any custom property brand hex color">
+				<input type="color" value="#00ACA8" data-custom-color aria-label="Custom customer brand color" />
+				<span class="rm-p1__picker-dot" aria-hidden="true"></span>
+				<span class="rm-p1__picker-hex" data-hex-readout>#00ACA8</span>
+			</label>
+
+			<div class="rm-p1__contrast" aria-live="polite" title="Computed WCAG contrast ratio for derived UI text">
+				<span class="rm-p1__contrast-badge" data-contrast-badge>AA 5.4:1</span>
+			</div>
+		</div>
+	</div>
+
+	<div class="rm-p1__canvas">
+		<!-- Slide 3A: Live White-Label Apartment Detail Header -->
+		<div class="rm-p1__header-card">
+			<div class="rm-p1__unit-left">
+				<button type="button" class="rm-p1__back rm-press" data-toast-trigger="Returned to Floor 3 building map" aria-label="Back to Floor 3">
+					<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+						<path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+					</svg>
+				</button>
+				<div class="rm-p1__unit-identity">
+					<span class="rm-p1__floor">FLOOR 3</span>
+					<div class="rm-p1__unit-title">
+						<strong>APT 1301</strong>
+						<span class="rm-p1__plan-code">B1</span>
+					</div>
+					<span class="rm-p1__price">$1,402</span>
+				</div>
+
+				<div class="rm-p1__specs" aria-label="Unit specifications">
+					<span class="rm-p1__spec">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14V8.5A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5V14M3 11.5h14M6 7V5.5A1.5 1.5 0 0 1 7.5 4h5A1.5 1.5 0 0 1 14 5.5V7M3 14v2m14-2v2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+						2 Bed
+					</span>
+					<span class="rm-p1__spec">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 11h14v1.5A3.5 3.5 0 0 1 13.5 16h-7A3.5 3.5 0 0 1 3 12.5V11ZM5 11V6a2 2 0 0 1 3.7-1" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+						1.5 Bath
+					</span>
+					<span class="rm-p1__spec">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 5v10M17 5v10M5.5 10h9M7.5 8l-2 2 2 2m5-4 2 2-2 2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						1,013 sq. ft.
+					</span>
+					<span class="rm-p1__spec">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.4" /><path d="M3.5 8.5h13M7 3v3m6-3v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+						Available Now
+					</span>
+				</div>
+			</div>
+
+			<div class="rm-p1__unit-right">
+				<div class="rm-p1__movein-box">
+					<div class="rm-p1__movein-field">
+						<label class="rm-p1__movein-label" for="rm-p1-date">SELECT MOVE-IN DATE</label>
+						<select id="rm-p1-date" class="rm-p1__date-select" data-movein-select>
+							<option value="12/14/2023" selected>12/14/2023</option>
+							<option value="01/01/2024">01/01/2024</option>
+							<option value="02/01/2024">02/01/2024</option>
+							<option value="03/15/2024">03/15/2024</option>
+						</select>
+					</div>
+					<button type="button" class="rm-p1__apply-btn rm-press" data-apply-btn>
+						<span data-apply-label>Apply</span>
+					</button>
+				</div>
+
+				<div class="rm-p1__action-tray" role="group" aria-label="Unit leasing actions">
+					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Calling leasing office for APT 1301">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 3.5h2.6l1.2 3.2-1.7 1.2a9.2 9.2 0 0 0 4.5 4.5l1.2-1.7 3.2 1.2v2.6a1.5 1.5 0 0 1-1.5 1.5C8.5 16 4 11.5 4 5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
+						<span>Call Now</span>
+					</button>
+					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Inquiry drawer opened for APT 1301">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.4" /><path d="M3.5 6l6.5 4.5L16.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						<span>Contact</span>
+					</button>
+					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Shareable walkthrough link copied">
+						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="14.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.4" /><circle cx="5.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4" /><circle cx="14.5" cy="14.5" r="2" stroke="currentColor" stroke-width="1.4" /><path d="M7.3 9.1l5.4-2.7M7.3 10.9l5.4 2.7" stroke="currentColor" stroke-width="1.4" /></svg>
+						<span>Share</span>
+					</button>
+				</div>
+			</div>
+		</div>
+
+		<!-- Slide 3B: Live Desktop 3D Unit Walkthrough & Style This Room -->
+		<div class="rm-p1__viewport-card">
+			<div class="rm-p1__toolbar">
+				<label class="rm-p1__room-select-wrap">
+					<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3 14V8.5A1.5 1.5 0 0 1 4.5 7h11A1.5 1.5 0 0 1 17 8.5V14M3 11.5h14M6 7V5.5A1.5 1.5 0 0 1 7.5 4h5A1.5 1.5 0 0 1 14 5.5V7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+					<select class="rm-p1__room-select" data-room-select aria-label="Select room view">
+						<option value="master" selected>Master Bedroom</option>
+						<option value="living">Living &amp; Kitchen</option>
+						<option value="guest">Guest Bedroom</option>
+					</select>
+				</label>
+
+				<div class="rm-p1__toolbar-right">
+					<div class="rm-p1__zoom-group" role="group" aria-label="Zoom room preview">
+						<button type="button" class="rm-p1__icon-btn rm-press" data-zoom="in" aria-label="Zoom in">
+							<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5" /><path d="M9 6.5v5M6.5 9h5M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+						</button>
+						<button type="button" class="rm-p1__icon-btn rm-press" data-zoom="out" aria-label="Zoom out">
+							<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="9" cy="9" r="5.5" stroke="currentColor" stroke-width="1.5" /><path d="M6.5 9h5M13.2 13.2L17 17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+						</button>
+					</div>
+
+					<div class="rm-p1__seg" data-view-seg data-active="3d" role="group" aria-label="Dimension view mode">
+						<span class="rm-p1__seg-thumb" aria-hidden="true"></span>
+						<button type="button" class="rm-p1__seg-btn" data-dim="2d" aria-pressed="false">2D</button>
+						<button type="button" class="rm-p1__seg-btn" data-dim="3d" aria-pressed="true">3D</button>
+					</div>
+
+					<button type="button" class="rm-p1__tour-btn rm-press" data-tour-btn aria-pressed="false">
+						<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="5.5" r="2" stroke="currentColor" stroke-width="1.5" /><path d="M10 8v5.5M5.5 14.5c0 1.4 2 2.5 4.5 2.5s4.5-1.1 4.5-2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+						<span>Virtual Tour</span>
+					</button>
+				</div>
+			</div>
+
+			<div class="rm-p1__stage-grid">
+				<!-- Floating Style This Room panel -->
+				<aside class="rm-p1__style-drawer" aria-label="Style This Room curated interior presets">
+					<div class="rm-p1__style-head">
+						<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h9A1.5 1.5 0 0 1 16 5.5v2A1.5 1.5 0 0 1 14.5 9h-9A1.5 1.5 0 0 1 4 7.5v-2ZM10 9v3.5a1.5 1.5 0 0 0 1.5 1.5h.5v3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" /></svg>
+						<strong>Style This Room</strong>
+						<span>Curated by professional interior designers.</span>
+					</div>
+
+					<div class="rm-p1__style-list">
+						<button type="button" class="rm-p1__style-item rm-press" data-style-id="bare" aria-pressed="true">
+							<span class="rm-p1__style-thumb rm-p1__style-thumb--bare">
+								<Image src={room3d} alt="Unfurnished 3D unit" widths={[240]} format="webp" loading="lazy" />
+							</span>
+							<span class="rm-p1__style-meta">Empty 3D Unit</span>
+							<span class="rm-p1__style-name">Base Floorplan</span>
+						</button>
+
+						<button type="button" class="rm-p1__style-item rm-press" data-style-id="modern" aria-pressed="false">
+							<span class="rm-p1__style-thumb">
+								<Image src={styleModern} alt="Modern Aesthetic curated style" widths={[320]} format="webp" loading="lazy" />
+							</span>
+							<span class="rm-p1__style-meta">12 pieces</span>
+							<span class="rm-p1__style-name">Modern Aesthetic</span>
+						</button>
+
+						<button type="button" class="rm-p1__style-item rm-press" data-style-id="boho" aria-pressed="false">
+							<span class="rm-p1__style-thumb">
+								<Image src={styleBoho} alt="Boho Chic Aesthetic curated style" widths={[320]} format="webp" loading="lazy" />
+							</span>
+							<span class="rm-p1__style-meta">12 pieces</span>
+							<span class="rm-p1__style-name">Boho Chic Aesthetic</span>
+						</button>
+
+						<button type="button" class="rm-p1__style-item rm-press" data-style-id="traditional" aria-pressed="false">
+							<span class="rm-p1__style-thumb">
+								<Image src={styleTraditional} alt="Traditional curated style" widths={[320]} format="webp" loading="lazy" />
+							</span>
+							<span class="rm-p1__style-meta">12 pieces</span>
+							<span class="rm-p1__style-name">Traditional</span>
+						</button>
+					</div>
+				</aside>
+
+				<!-- Live Viewport -->
+				<div class="rm-p1__viewport" data-viewport>
+					<div class="rm-p1__viewport-inner" data-viewport-transform>
+						<div class="rm-p1__layer is-visible" data-layer="3d-bare">
+							<Image src={room3d} alt="APT 1301 3D room cutaway model" widths={[720, 1200]} sizes="(max-width: 720px) 100vw, 720px" format="webp" loading="eager" />
+						</div>
+						<div class="rm-p1__layer" data-layer="2d">
+							<Image src={floorplan2d} alt="APT 1301 top-down furnished 2D floorplan" widths={[720, 1000]} sizes="(max-width: 720px) 100vw, 720px" format="webp" loading="lazy" />
+						</div>
+						<div class="rm-p1__layer" data-layer="modern">
+							<Image src={styleModern} alt="Modern Aesthetic room render" widths={[720, 1100]} sizes="(max-width: 720px) 100vw, 720px" format="webp" loading="lazy" />
+						</div>
+						<div class="rm-p1__layer" data-layer="boho">
+							<Image src={styleBoho} alt="Boho Chic Aesthetic room render" widths={[720, 1100]} sizes="(max-width: 720px) 100vw, 720px" format="webp" loading="lazy" />
+						</div>
+						<div class="rm-p1__layer" data-layer="traditional">
+							<Image src={styleTraditional} alt="Traditional room render" widths={[720, 1100]} sizes="(max-width: 720px) 100vw, 720px" format="webp" loading="lazy" />
+						</div>
+					</div>
+
+					<!-- Virtual Tour Hotspots Overlay -->
+					<div class="rm-p1__hotspots" data-tour-hotspots aria-hidden="true">
+						<span class="rm-p1__hotspot" style="left:28%;top:46%;">Kitchen Island · 8′6″</span>
+						<span class="rm-p1__hotspot" style="left:62%;top:32%;">Balcony Door · South</span>
+						<span class="rm-p1__hotspot" style="left:50%;top:68%;">Walk-in Closet · 6′×5′</span>
+					</div>
+
+					<div class="rm-p1__viewport-badge" data-viewport-badge>
+						3D Cutaway · Master Bedroom
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Subtle non-blocking toast -->
+		<div class="rm-p1__toast" data-toast role="status" aria-live="polite"></div>
+	</div>
+</div>
+
+<script>
+	function hexToRgb(hex: string) {
+		const clean = hex.replace('#', '');
+		const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+		const num = parseInt(full, 16);
+		return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+	}
+
+	function rgbToHex(r: number, g: number, b: number) {
+		const clamp = (v: number) => Math.max(0, Math.min(255, Math.round(v)));
+		return (
+			'#' +
+			[clamp(r), clamp(g), clamp(b)]
+				.map((v) => v.toString(16).padStart(2, '0'))
+				.join('')
+				.toUpperCase()
+		);
+	}
+
+	function relLuminance(r: number, g: number, b: number) {
+		const toLin = (c: number) => {
+			const s = c / 255;
+			return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+		};
+		return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+	}
+
+	function contrastRatio(l1: number, l2: number) {
+		const [hi, lo] = l1 > l2 ? [l1, l2] : [l2, l1];
+		return (hi + 0.05) / (lo + 0.05);
+	}
+
+	function mixRgb(a: { r: number; g: number; b: number }, b: { r: number; g: number; b: number }, t: number) {
+		return {
+			r: a.r + (b.r - a.r) * t,
+			g: a.g + (b.g - a.g) * t,
+			b: a.b + (b.b - a.b) * t,
+		};
+	}
+
+	function derivePalette(hex: string) {
+		const base = hexToRgb(hex);
+		const white = { r: 255, g: 255, b: 255 };
+		const dark = { r: 16, g: 20, b: 22 };
+
+		const tint = mixRgb(white, base, 0.1);
+		const tintStrong = mixRgb(white, base, 0.18);
+		const accentDark = mixRgb(base, dark, 0.16);
+
+		// Compute button foreground (#fff vs #171717) for best contrast on base accent
+		const baseLum = relLuminance(base.r, base.g, base.b);
+		const whiteContrast = contrastRatio(1, baseLum);
+		const darkContrast = contrastRatio(baseLum, relLuminance(23, 23, 23));
+		const accentFg = whiteContrast >= darkContrast ? '#ffffff' : '#171717';
+
+		// Iteratively darken text token until WCAG AA (>= 4.6:1) against soft tint
+		const tintLum = relLuminance(tint.r, tint.g, tint.b);
+		let textRgb = { ...base };
+		let ratio = contrastRatio(tintLum, relLuminance(textRgb.r, textRgb.g, textRgb.b));
+		let step = 0;
+		while (ratio < 4.6 && step < 20) {
+			step += 1;
+			textRgb = mixRgb(base, dark, step * 0.045);
+			ratio = contrastRatio(tintLum, relLuminance(textRgb.r, textRgb.g, textRgb.b));
+		}
+
+		return {
+			accent: rgbToHex(base.r, base.g, base.b),
+			accentDark: rgbToHex(accentDark.r, accentDark.g, accentDark.b),
+			accentText: rgbToHex(textRgb.r, textRgb.g, textRgb.b),
+			accentFg,
+			tint: rgbToHex(tint.r, tint.g, tint.b),
+			tintStrong: rgbToHex(tintStrong.r, tintStrong.g, tintStrong.b),
+			border: `rgba(${base.r}, ${base.g}, ${base.b}, 0.28)`,
+			textContrast: ratio,
+		};
+	}
+
+	document.querySelectorAll<HTMLElement>('[data-roomie-color-engine]').forEach((root) => {
+		const swatches = [...root.querySelectorAll<HTMLButtonElement>('[data-preset]')];
+		const colorInput = root.querySelector<HTMLInputElement>('[data-custom-color]');
+		const hexReadout = root.querySelector<HTMLElement>('[data-hex-readout]');
+		const contrastBadge = root.querySelector<HTMLElement>('[data-contrast-badge]');
+		const accentDot = root.querySelector<HTMLElement>('[data-accent-dot]');
+		const toast = root.querySelector<HTMLElement>('[data-toast]');
+
+		let toastTimer: number | undefined;
+		const showToast = (msg: string) => {
+			if (!toast) return;
+			toast.textContent = msg;
+			toast.classList.add('is-visible');
+			window.clearTimeout(toastTimer);
+			toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
+		};
+
+		const applyHex = (hex: string, matchedPreset?: HTMLButtonElement) => {
+			const p = derivePalette(hex);
+			root.style.setProperty('--rm-accent', p.accent);
+			root.style.setProperty('--rm-accent-dark', p.accentDark);
+			root.style.setProperty('--rm-accent-text', p.accentText);
+			root.style.setProperty('--rm-accent-fg', p.accentFg);
+			root.style.setProperty('--rm-tint', p.tint);
+			root.style.setProperty('--rm-tint-strong', p.tintStrong);
+			root.style.setProperty('--rm-border', p.border);
+			if (accentDot) accentDot.style.background = p.accent;
+			if (colorInput && colorInput.value.toUpperCase() !== p.accent) colorInput.value = p.accent;
+			if (hexReadout) hexReadout.textContent = p.accent;
+			if (contrastBadge) {
+				const level = p.textContrast >= 7 ? 'AAA' : 'AA';
+				contrastBadge.textContent = `${level} ${p.textContrast.toFixed(1)}:1`;
+			}
+			swatches.forEach((btn) => {
+				btn.setAttribute('aria-pressed', String(btn === matchedPreset));
+			});
+		};
+
+		swatches.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				const hex = btn.dataset.preset ?? '#00ACA8';
+				applyHex(hex, btn);
+			});
+		});
+
+		colorInput?.addEventListener('input', () => {
+			applyHex(colorInput.value);
+		});
+
+		// Apply button micro-interaction
+		const applyBtn = root.querySelector<HTMLButtonElement>('[data-apply-btn]');
+		const applyLabel = root.querySelector<HTMLElement>('[data-apply-label]');
+		const moveinSelect = root.querySelector<HTMLSelectElement>('[data-movein-select]');
+		let applied = false;
+		applyBtn?.addEventListener('click', () => {
+			applied = !applied;
+			applyBtn.setAttribute('data-applied', String(applied));
+			if (applyLabel) applyLabel.textContent = applied ? 'Applied ✓' : 'Apply';
+			const dt = moveinSelect?.value ?? '12/14/2023';
+			showToast(applied ? `Application started for APT 1301 · Move-in ${dt}` : 'Application draft cleared');
+		});
+
+		root.querySelectorAll<HTMLButtonElement>('[data-toast-trigger]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				showToast(btn.dataset.toastTrigger ?? '');
+			});
+		});
+
+		// Viewport controls: 2D/3D, room focus, zoom, Virtual Tour, Style This Room
+		const viewSeg = root.querySelector<HTMLElement>('[data-view-seg]');
+		const dimButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-dim]')];
+		const styleButtons = [...root.querySelectorAll<HTMLButtonElement>('[data-style-id]')];
+		const layers = [...root.querySelectorAll<HTMLElement>('[data-layer]')];
+		const viewportTransform = root.querySelector<HTMLElement>('[data-viewport-transform]');
+		const viewportBadge = root.querySelector<HTMLElement>('[data-viewport-badge]');
+		const roomSelect = root.querySelector<HTMLSelectElement>('[data-room-select]');
+		const tourBtn = root.querySelector<HTMLButtonElement>('[data-tour-btn]');
+		const tourHotspots = root.querySelector<HTMLElement>('[data-tour-hotspots]');
+
+		let dimMode: '2d' | '3d' = '3d';
+		let activeStyle = 'bare';
+		let zoomLevel = 1;
+		let tourOn = false;
+
+		const roomPan: Record<string, { x: number; y: number; s: number; label: string }> = {
+			master: { x: 0, y: 0, s: 1, label: 'Master Bedroom' },
+			living: { x: -4, y: -3, s: 1.08, label: 'Living & Kitchen' },
+			guest: { x: 5, y: 3, s: 1.08, label: 'Guest Bedroom' },
+		};
+
+		const syncViewport = () => {
+			let targetLayer = '3d-bare';
+			if (dimMode === '2d') {
+				targetLayer = '2d';
+			} else if (activeStyle !== 'bare') {
+				targetLayer = activeStyle;
+			}
+			layers.forEach((el) => {
+				el.classList.toggle('is-visible', el.dataset.layer === targetLayer);
+			});
+
+			const roomKey = roomSelect?.value ?? 'master';
+			const pan = roomPan[roomKey] ?? roomPan.master;
+			const finalScale = Number((zoomLevel * (activeStyle === 'bare' && dimMode === '3d' ? pan.s : 1)).toFixed(3));
+			const tx = activeStyle === 'bare' && dimMode === '3d' ? pan.x : 0;
+			const ty = activeStyle === 'bare' && dimMode === '3d' ? pan.y : 0;
+			if (viewportTransform) {
+				viewportTransform.style.transform = `translate3d(${tx}%, ${ty}%, 0) scale(${finalScale})`;
+			}
+
+			const styleLabels: Record<string, string> = {
+				bare: dimMode === '2d' ? '2D Floorplan' : '3D Cutaway',
+				modern: 'Modern Aesthetic · 12 pieces',
+				boho: 'Boho Chic Aesthetic · 12 pieces',
+				traditional: 'Traditional · 12 pieces',
+			};
+			if (viewportBadge) {
+				const prefix = dimMode === '2d' ? '2D Floorplan' : styleLabels[activeStyle];
+				viewportBadge.textContent = `${prefix} · ${pan.label}`;
+			}
+			if (tourHotspots) {
+				const showHotspots = tourOn && dimMode === '3d' && activeStyle === 'bare';
+				tourHotspots.classList.toggle('is-visible', showHotspots);
+				tourHotspots.setAttribute('aria-hidden', String(!showHotspots));
+			}
+		};
+
+		dimButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				dimMode = btn.dataset.dim === '2d' ? '2d' : '3d';
+				if (viewSeg) viewSeg.dataset.active = dimMode;
+				dimButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				syncViewport();
+			});
+		});
+
+		styleButtons.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				activeStyle = btn.dataset.styleId ?? 'bare';
+				if (dimMode === '2d' && activeStyle !== 'bare') {
+					dimMode = '3d';
+					if (viewSeg) viewSeg.dataset.active = '3d';
+					dimButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dim === '3d')));
+				}
+				styleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				syncViewport();
+			});
+		});
+
+		roomSelect?.addEventListener('change', syncViewport);
+
+		root.querySelectorAll<HTMLButtonElement>('[data-zoom]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				zoomLevel = btn.dataset.zoom === 'in' ? Math.min(1.28, zoomLevel + 0.14) : Math.max(1, zoomLevel - 0.14);
+				syncViewport();
+			});
+		});
+
+		tourBtn?.addEventListener('click', () => {
+			tourOn = !tourOn;
+			tourBtn.setAttribute('aria-pressed', String(tourOn));
+			if (tourOn) {
+				dimMode = '3d';
+				activeStyle = 'bare';
+				if (viewSeg) viewSeg.dataset.active = '3d';
+				dimButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.dim === '3d')));
+				styleButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.styleId === 'bare')));
+			}
+			syncViewport();
+		});
+
+		// Initialize contrast readout
+		applyHex('#00ACA8', swatches[0]);
+		syncViewport();
+	});
+</script>
+
+<style>
+	.rm-p1__controls {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.rm-p1__swatches {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+	}
+
+	.rm-p1__swatch {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		padding: 0 0.65rem;
+		border: 1px solid oklch(0 0 0 / 0.08);
+		border-radius: 999px;
+		background: #fff;
+		color: var(--color-fg);
+		font-size: 0.75rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.rm-p1__swatch[aria-pressed='true'] {
+		border-color: var(--rm-accent);
+		color: var(--color-headings);
+		box-shadow: 0 0 0 1px var(--rm-accent);
+	}
+
+	.rm-p1__swatch-chip {
+		width: 12px;
+		height: 12px;
+		border-radius: 999px;
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.12);
+	}
+
+	.rm-p1__picker {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 44px;
+		padding: 0 0.7rem 0 0.5rem;
+		border: 1px solid oklch(0 0 0 / 0.1);
+		border-radius: 999px;
+		background: #fff;
+		cursor: pointer;
+	}
+
+	.rm-p1__picker input[type='color'] {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0;
+		cursor: pointer;
+	}
+
+	.rm-p1__picker-dot {
+		width: 18px;
+		height: 18px;
+		border-radius: 999px;
+		background: var(--rm-accent);
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.16);
+		flex-shrink: 0;
+	}
+
+	.rm-p1__picker:has(input:focus-visible) {
+		outline: 2px solid var(--rm-accent);
+		outline-offset: 2px;
+	}
+
+	.rm-p1__picker-hex {
+		font-size: 0.75rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: var(--color-headings);
+	}
+
+	.rm-p1__contrast-badge {
+		display: inline-flex;
+		align-items: center;
+		min-height: 30px;
+		padding: 0 0.55rem;
+		border-radius: 999px;
+		background: var(--rm-tint);
+		color: var(--rm-accent-text);
+		font-size: 0.7rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		letter-spacing: 0.01em;
+	}
+
+	.rm-p1__canvas {
+		position: relative;
+		display: grid;
+		gap: 1rem;
+		padding: 1.25rem;
+		background: #eef3f2;
+	}
+
+	/* Slide 3A Apartment Header */
+	.rm-p1__header-card {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding: 0.75rem 0.9rem;
+		border-radius: 16px;
+		background: #ffffff;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.05),
+			0 4px 14px -4px oklch(0 0 0 / 0.07);
+	}
+
+	.rm-p1__unit-left {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.9rem 1.25rem;
+		min-width: 0;
+	}
+
+	.rm-p1__back {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		color: var(--rm-accent-text);
+		cursor: pointer;
+	}
+
+	.rm-p1__back:hover {
+		background: var(--rm-tint);
+	}
+
+	.rm-p1__unit-identity {
+		display: grid;
+		gap: 0.1rem;
+	}
+
+	.rm-p1__floor {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__unit-title {
+		display: flex;
+		align-items: baseline;
+		gap: 0.35rem;
+		font-size: 1.05rem;
+		line-height: 1.15;
+		color: #182b2d;
+	}
+
+	.rm-p1__plan-code {
+		font-weight: 400;
+		color: #5b6d70;
+		font-size: 0.95rem;
+	}
+
+	.rm-p1__price {
+		font-size: 0.9375rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		color: #26393b;
+	}
+
+	.rm-p1__specs {
+		display: grid;
+		grid-template-columns: repeat(2, auto);
+		gap: 0.35rem 1.15rem;
+	}
+
+	.rm-p1__spec {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-size: 0.8125rem;
+		color: #364547;
+		white-space: nowrap;
+	}
+
+	.rm-p1__spec svg {
+		color: var(--rm-accent-text);
+		flex-shrink: 0;
+	}
+
+	.rm-p1__unit-right {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0.5rem;
+		padding: 0.45rem;
+		border-radius: 12px;
+		background: var(--rm-tint);
+	}
+
+	.rm-p1__movein-box {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		padding: 0.25rem 0.65rem 0.25rem 0.5rem;
+		border-right: 1px solid var(--rm-border);
+	}
+
+	.rm-p1__movein-field {
+		display: grid;
+		gap: 0.15rem;
+	}
+
+	.rm-p1__movein-label {
+		font-size: 0.625rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__date-select {
+		min-height: 44px;
+		padding: 0 0.25rem 0.1rem 0;
+		border: 0;
+		border-bottom: 1.5px solid var(--rm-accent-text);
+		background: transparent;
+		font: inherit;
+		font-size: 0.875rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		color: #1c2b2d;
+		cursor: pointer;
+	}
+
+	.rm-p1__apply-btn {
+		min-height: 44px;
+		padding: 0 1.25rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--rm-accent);
+		color: var(--rm-accent-fg);
+		font-size: 0.8125rem;
+		font-weight: 600;
+		cursor: pointer;
+		white-space: nowrap;
+	}
+
+	.rm-p1__apply-btn:hover {
+		background: var(--rm-accent-dark);
+	}
+
+	.rm-p1__action-tray {
+		display: flex;
+		align-items: center;
+		gap: 0.4rem;
+	}
+
+	.rm-p1__action-card {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.2rem;
+		min-width: 64px;
+		min-height: 52px;
+		padding: 0.35rem 0.55rem;
+		border: 0;
+		border-radius: 10px;
+		background: #ffffff;
+		color: var(--rm-accent-text);
+		font-size: 0.6875rem;
+		font-weight: 500;
+		box-shadow: 0 1px 3px oklch(0 0 0 / 0.06);
+		cursor: pointer;
+	}
+
+	/* Slide 3B 3D Viewport + Style This Room */
+	.rm-p1__viewport-card {
+		position: relative;
+		display: grid;
+		gap: 0.9rem;
+		padding: 1rem;
+		border-radius: 16px;
+		background: #f4f6f9;
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.05);
+	}
+
+	.rm-p1__toolbar {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.65rem;
+	}
+
+	.rm-p1__room-select-wrap {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		min-height: 44px;
+		padding: 0 0.75rem;
+		border: 1.5px solid var(--rm-border);
+		border-radius: 10px;
+		background: #ffffff;
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__room-select {
+		border: 0;
+		background: transparent;
+		font: inherit;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		color: #1f2d2f;
+		cursor: pointer;
+		min-height: 44px;
+	}
+
+	.rm-p1__toolbar-right {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.rm-p1__zoom-group {
+		display: inline-flex;
+		border-radius: 999px;
+		background: #ffffff;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.08);
+		overflow: hidden;
+	}
+
+	.rm-p1__icon-btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		background: transparent;
+		color: #2a3638;
+		cursor: pointer;
+	}
+
+	.rm-p1__icon-btn + .rm-p1__icon-btn {
+		border-left: 1px solid oklch(0 0 0 / 0.06);
+	}
+
+	/* GPU-only sliding segmented control */
+	.rm-p1__seg {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		width: 96px;
+		height: 44px;
+		padding: 3px;
+		border-radius: 999px;
+		background: #ffffff;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p1__seg-thumb {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: calc(50% - 3px);
+		height: calc(100% - 6px);
+		border-radius: 999px;
+		background: var(--rm-accent);
+		transform: translateX(0);
+		transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p1__seg[data-active='3d'] .rm-p1__seg-thumb {
+		transform: translateX(100%);
+	}
+
+	.rm-p1__seg-btn {
+		position: relative;
+		z-index: 1;
+		border: 0;
+		background: transparent;
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #465456;
+		cursor: pointer;
+		transition: color 160ms ease-out;
+	}
+
+	.rm-p1__seg-btn::after {
+		content: '';
+		position: absolute;
+		inset: -4px 0;
+	}
+
+	.rm-p1__seg-btn[aria-pressed='true'] {
+		color: var(--rm-accent-fg);
+	}
+
+	.rm-p1__tour-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		min-height: 44px;
+		padding: 0 0.9rem;
+		border: 1.5px solid transparent;
+		border-radius: 999px;
+		background: #ffffff;
+		color: #243234;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.08);
+		cursor: pointer;
+	}
+
+	.rm-p1__tour-btn[aria-pressed='true'] {
+		border-color: var(--rm-accent);
+		background: var(--rm-tint);
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__stage-grid {
+		display: grid;
+		grid-template-columns: 184px minmax(0, 1fr);
+		gap: 1rem;
+		align-items: stretch;
+	}
+
+	.rm-p1__style-drawer {
+		display: flex;
+		flex-direction: column;
+		gap: 0.65rem;
+		padding: 0.85rem 0.7rem;
+		border-radius: 14px;
+		background: #ffffff;
+		box-shadow: 0 4px 16px -4px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p1__style-head {
+		display: grid;
+		justify-items: center;
+		text-align: center;
+		gap: 0.2rem;
+	}
+
+	.rm-p1__style-head svg {
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__style-head strong {
+		font-size: 0.8125rem;
+		color: #1c2b2d;
+	}
+
+	.rm-p1__style-head span {
+		font-size: 0.6875rem;
+		line-height: 1.3;
+		color: #6b787a;
+	}
+
+	.rm-p1__style-list {
+		display: grid;
+		gap: 0.55rem;
+	}
+
+	.rm-p1__style-item {
+		display: grid;
+		justify-items: center;
+		gap: 0.2rem;
+		padding: 0.45rem;
+		border: 1.5px solid transparent;
+		border-radius: 12px;
+		background: transparent;
+		cursor: pointer;
+		text-align: center;
+	}
+
+	.rm-p1__style-item[aria-pressed='true'] {
+		border-color: var(--rm-accent);
+		background: var(--rm-tint);
+	}
+
+	.rm-p1__style-thumb {
+		width: 112px;
+		height: 54px;
+		border-radius: 999px;
+		overflow: hidden;
+		display: block;
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p1__style-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.rm-p1__style-meta {
+		font-size: 0.6875rem;
+		font-weight: 500;
+		color: var(--rm-accent-text);
+	}
+
+	.rm-p1__style-name {
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: #1f3335;
+	}
+
+	.rm-p1__viewport {
+		position: relative;
+		min-height: 360px;
+		border-radius: 14px;
+		background: #eef1f5;
+		overflow: hidden;
+		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.05);
+	}
+
+	.rm-p1__viewport-inner {
+		position: absolute;
+		inset: 0;
+		transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
+	}
+
+	.rm-p1__layer {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transform: scale(0.985);
+		transition:
+			opacity 240ms ease-out,
+			transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+		pointer-events: none;
+	}
+
+	.rm-p1__layer.is-visible {
+		opacity: 1;
+		transform: scale(1);
+	}
+
+	.rm-p1__layer img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.rm-p1__layer[data-layer='2d'] img {
+		object-fit: contain;
+		padding: 1rem;
+		background: #ffffff;
+	}
+
+	.rm-p1__hotspots {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease-out;
+	}
+
+	.rm-p1__hotspots.is-visible {
+		opacity: 1;
+	}
+
+	.rm-p1__hotspot {
+		position: absolute;
+		padding: 0.3rem 0.6rem;
+		border-radius: 999px;
+		background: rgba(18, 28, 30, 0.84);
+		color: #ffffff;
+		font-size: 0.7rem;
+		font-weight: 500;
+		border: 1.5px solid var(--rm-accent);
+		transform: translate(-50%, -50%);
+		white-space: nowrap;
+	}
+
+	.rm-p1__viewport-badge {
+		position: absolute;
+		left: 0.85rem;
+		bottom: 0.85rem;
+		padding: 0.35rem 0.7rem;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.92);
+		color: #1f2d2f;
+		font-size: 0.75rem;
+		font-weight: 500;
+		box-shadow: 0 2px 8px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p1__toast {
+		position: absolute;
+		left: 50%;
+		bottom: 1rem;
+		z-index: 20;
+		padding: 0.5rem 0.9rem;
+		border-radius: 999px;
+		background: #1c2426;
+		color: #ffffff;
+		font-size: 0.75rem;
+		font-weight: 500;
+		opacity: 0;
+		transform: translate(-50%, 8px);
+		pointer-events: none;
+		transition:
+			opacity 180ms ease-out,
+			transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p1__toast.is-visible {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+
+	@media (max-width: 900px) {
+		.rm-p1__stage-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.rm-p1__style-list {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.rm-p1__viewport {
+			min-height: 270px;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.rm-p1__canvas {
+			padding: 0.75rem;
+		}
+
+		.rm-p1__unit-right {
+			width: 100%;
+			justify-content: space-between;
+		}
+
+		.rm-p1__movein-box {
+			width: 100%;
+			justify-content: space-between;
+			border-right: 0;
+			border-bottom: 1px solid var(--rm-border);
+			padding: 0.25rem 0.25rem 0.6rem;
+		}
+
+		.rm-p1__action-tray {
+			width: 100%;
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+
+		.rm-p1__swatch-label {
+			display: none;
+		}
+
+		.rm-p1__swatch {
+			min-width: 44px;
+			justify-content: center;
+			padding: 0;
+		}
+	}
+</style>

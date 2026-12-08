@@ -1,0 +1,1861 @@
+---
+import { Image } from 'astro:assets';
+import unitThumb from '../../content/projects/product/roomie/images/proto-p2-unit-thumb.jpg';
+import unit3d from '../../content/projects/product/roomie/images/proto-p2-unit3d.jpg';
+import floorplan2d from '../../content/projects/product/roomie/images/proto-p1-floorplan2d.jpg';
+import styleModern from '../../content/projects/product/roomie/images/proto-style-modern.jpg';
+import styleBoho from '../../content/projects/product/roomie/images/proto-style-boho.jpg';
+import styleTraditional from '../../content/projects/product/roomie/images/proto-style-traditional.jpg';
+---
+
+<div class="rm-stage rm-p2" data-roomie-mobile-demo>
+	<div class="rm-stage__bar">
+		<div class="rm-stage__eyebrow">
+			<span class="rm-stage__dot"></span>
+			<span>Interactive Prototype · Mobile Property Map, Filters &amp; 3D Walkthrough</span>
+		</div>
+		<div class="rm-p2__step-pills" role="group" aria-label="Jump to mobile prototype state">
+			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="map" aria-pressed="true">1. Map &amp; Units</button>
+			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="filters" aria-pressed="false">2. Search Filters</button>
+			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="unit" aria-pressed="false">3. 3D Walkthrough</button>
+		</div>
+	</div>
+
+	<div class="rm-p2__layout">
+		<div class="rm-p2__phone-wrap">
+			<div class="rm-iphone">
+				<div class="rm-iphone__screen rm-p2__screen">
+					<!-- iOS Status Bar -->
+					<div class="rm-iphone__statusbar">
+						<span>9:41</span>
+						<span class="rm-iphone__island" aria-hidden="true"></span>
+						<span class="rm-iphone__status-icons" aria-hidden="true">
+							<svg width="15" height="10" viewBox="0 0 15 10" fill="currentColor"><rect x="0" y="6" width="2.4" height="4" rx="0.6"/><rect x="3.8" y="4" width="2.4" height="6" rx="0.6"/><rect x="7.6" y="2" width="2.4" height="8" rx="0.6"/><rect x="11.4" y="0" width="2.4" height="10" rx="0.6"/></svg>
+							<svg width="20" height="10" viewBox="0 0 22 11" fill="none"><rect x="0.7" y="0.7" width="18" height="9.6" rx="2.4" stroke="currentColor" stroke-width="1.2"/><rect x="2.5" y="2.5" width="13.5" height="6" rx="1" fill="currentColor"/><path d="M20.3 3.6v3.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+						</span>
+					</div>
+
+					<!-- LAYER 1: Map & List Explorer (Slide 4A + 4D + 4E) -->
+					<div class="rm-p2__explorer">
+						<div class="rm-p2__top-controls">
+							<button type="button" class="rm-p2__filter-pill rm-press" data-open-filters aria-label="Open search filters">
+								<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13L11.5 10.5v4.5l-3 1.5v-6l-5-6Z" stroke="#00A39E" stroke-width="1.5" stroke-linejoin="round"/></svg>
+								<span class="rm-p2__filter-summary" data-filter-summary>Max $2.4k · 2–3 Beds · 700+ sq ft</span>
+								<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 7.5L10 12l4.5-4.5" stroke="#526063" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+							</button>
+
+							<div class="rm-p2__mode-seg" data-mode-seg data-mode="map" role="group" aria-label="Switch between map view and list view">
+								<span class="rm-p2__mode-thumb" aria-hidden="true"></span>
+								<button type="button" class="rm-p2__mode-btn" data-set-mode="map" aria-pressed="true">
+									<svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M3 10h14M10 3a11 11 0 0 1 0 14M10 3a11 11 0 0 0 0 14" stroke="currentColor" stroke-width="1.3"/></svg>
+									<span>Map View</span>
+								</button>
+								<button type="button" class="rm-p2__mode-btn" data-set-mode="list" aria-pressed="false">
+									<svg width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7 5.5h9.5M7 10h9.5M7 14.5h9.5M3.5 5.5h.5M3.5 10h.5M3.5 14.5h.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+									<span>List View</span>
+								</button>
+							</div>
+						</div>
+
+						<!-- Interactive Architectural Floorplan Map (Slide 4A geometry) -->
+						<div class="rm-p2__map-pane is-active" data-map-pane>
+							<svg class="rm-p2__map-svg" viewBox="0 0 328 520" role="img" aria-label="Interactive apartment building floorplan map">
+								<!-- Sage grounds & driveway -->
+								<rect width="328" height="520" fill="#A9D3B9"/>
+								<path d="M168 175 L328 175 L328 242 L212 242 L182 260 L158 520 L118 520 L148 188 Z" fill="#DFE3B6"/>
+								<!-- Parking stall stripes -->
+								<g stroke="#C6CB98" stroke-width="1.2">
+									<line x1="278" y1="184" x2="294" y2="184"/><line x1="278" y1="196" x2="294" y2="196"/><line x1="278" y1="208" x2="294" y2="208"/>
+									<line x1="278" y1="220" x2="294" y2="220"/><line x1="278" y1="232" x2="294" y2="232"/>
+									<line x1="176" y1="296" x2="192" y2="298"/><line x1="174" y1="312" x2="190" y2="314"/><line x1="172" y1="328" x2="188" y2="330"/>
+									<line x1="170" y1="344" x2="186" y2="346"/><line x1="168" y1="360" x2="184" y2="362"/><line x1="166" y1="376" x2="182" y2="378"/>
+								</g>
+
+								<!-- Building footprint -->
+								<path d="M62 74 L138 74 L138 92 L202 92 L202 74 L328 74 L328 134 L274 134 L274 222 L206 222 L192 204 L148 204 L126 480 L38 480 Z" fill="#E3EDF2" stroke="#B6C7D0" stroke-width="2"/>
+
+								<!-- Courtyard / Dog park badges -->
+								<g transform="translate(178, 100)">
+									<circle r="13" fill="#ffffff" stroke="#B6C7D0" stroke-width="1"/>
+									<circle r="10" fill="#2BB14B"/>
+									<path d="M0 -5 C-3 -5 -5 -3 -5 -0.5 C-5 1.5 -3.2 2.8 -1 3 L-1 5.5 L1 5.5 L1 3 C3.2 2.8 5 1.5 5 -0.5 C5 -3 3 -5 0 -5Z" fill="#ffffff"/>
+								</g>
+								<g transform="translate(22, 240)">
+									<path d="M-22 -14 L16 -18 L24 16 L-12 22 Z" fill="#DCE2E5" stroke="#B6C7D0" stroke-width="1"/>
+									<circle r="13" fill="#ffffff" stroke="#B6C7D0" stroke-width="1"/>
+									<circle r="10" fill="#2BB14B"/>
+									<circle cx="-3.5" cy="-2.5" r="1.6" fill="#fff"/><circle cx="0" cy="-4" r="1.6" fill="#fff"/><circle cx="3.5" cy="-2.5" r="1.6" fill="#fff"/>
+									<path d="M-3.5 1.5 C-3.5 -0.5 3.5 -0.5 3.5 1.5 C3.5 3.5 1.8 4.2 0 4.2 C-1.8 4.2 -3.5 3.5 -3.5 1.5Z" fill="#fff"/>
+								</g>
+
+								<!-- Passive non-available units -->
+								<g fill="#CFD8DD" stroke="#9EB0B8" stroke-width="1" font-size="7.5" font-family="Inter, sans-serif" text-anchor="middle">
+									<rect x="70" y="84" width="32" height="34" rx="2"/><text x="86" y="103" fill="#465860" stroke="none">2226</text>
+									<rect x="114" y="92" width="32" height="24" rx="2"/><text x="130" y="107" fill="#465860" stroke="none">2225</text>
+									<rect x="73" y="122" width="29" height="22" rx="2"/><text x="87" y="136" fill="#465860" stroke="none">2224</text>
+									<rect x="164" y="124" width="38" height="28" rx="2"/><text x="183" y="141" fill="#465860" stroke="none">2228</text>
+									<rect x="218" y="86" width="32" height="24" rx="2"/><text x="234" y="101" fill="#465860" stroke="none">2233</text>
+									<rect x="260" y="84" width="38" height="28" rx="2"/><text x="279" y="101" fill="#465860" stroke="none">2234</text>
+									<rect x="114" y="170" width="22" height="32" rx="2"/><text x="125" y="189" fill="#465860" stroke="none">2219</text>
+									<rect x="170" y="164" width="24" height="30" rx="2"/><text x="182" y="182" fill="#465860" stroke="none">2227</text>
+									<rect x="216" y="200" width="34" height="24" rx="2"/><text x="233" y="215" fill="#465860" stroke="none">2231</text>
+									<rect x="65" y="264" width="30" height="30" rx="2"/><text x="80" y="282" fill="#465860" stroke="none">2214</text>
+									<rect x="106" y="282" width="28" height="22" rx="2"/><text x="120" y="296" fill="#465860" stroke="none">2213</text>
+									<rect x="102" y="336" width="30" height="28" rx="2"/><text x="117" y="353" fill="#465860" stroke="none">2209</text>
+									<rect x="57" y="370" width="30" height="24" rx="2"/><text x="72" y="385" fill="#465860" stroke="none">2208</text>
+									<rect x="98" y="370" width="30" height="22" rx="2"/><text x="113" y="384" fill="#465860" stroke="none">2207</text>
+									<rect x="95" y="396" width="30" height="22" rx="2"/><text x="110" y="410" fill="#465860" stroke="none">2205</text>
+								</g>
+
+								<!-- Interactive Available Unit Polygons -->
+								<g class="rm-p2__map-units" data-map-units>
+									<g class="rm-p2__unit-pin" data-unit-id="2223" tabindex="0" role="button" aria-label="Unit 2223, $2,275, 3 Bed">
+										<path d="M114 120 L146 120 L146 154 L124 154 L114 146 Z"/>
+										<text x="130" y="140">2223</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2222" tabindex="0" role="button" aria-label="Unit 2222, $1,402, 2 Bed">
+										<rect x="70" y="148" width="32" height="22" rx="2"/>
+										<text x="86" y="162">2222</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2221" tabindex="0" role="button" aria-label="Unit 2221, $1,680, 2 Bed">
+										<path d="M122 162 L160 162 L160 184 L148 196 L122 170 Z"/>
+										<text x="145" y="176">2221</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2220" tabindex="0" role="button" aria-label="Unit 2220, $1,520, 2 Bed">
+										<rect x="69" y="174" width="32" height="22" rx="2"/>
+										<text x="85" y="188">2220</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2218" tabindex="0" role="button" aria-label="Unit 2218, $2,190, 3 Bed">
+										<rect x="68" y="200" width="32" height="22" rx="2"/>
+										<text x="84" y="214">2218</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2217" tabindex="0" role="button" aria-label="Unit 2217, $1,850, 2 Bed">
+										<rect x="112" y="206" width="30" height="32" rx="2"/>
+										<text x="127" y="225">2217</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2216" tabindex="0" role="button" aria-label="Unit 2216, $1,240, 1 Bed">
+										<rect x="68" y="226" width="30" height="32" rx="2"/>
+										<text x="83" y="245">2216</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2215" tabindex="0" role="button" aria-label="Unit 2215, $1,120, Studio">
+										<rect x="108" y="256" width="28" height="22" rx="2"/>
+										<text x="122" y="270">2215</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2212" tabindex="0" role="button" aria-label="Unit 2212, $1,402, 2 Bed">
+										<rect x="61" y="298" width="32" height="34" rx="2"/>
+										<text x="77" y="318">2212</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2211" tabindex="0" role="button" aria-label="Unit 2211, $2,640, 4+ Bed">
+										<rect x="104" y="308" width="30" height="24" rx="2"/>
+										<text x="119" y="323">2211</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2210" tabindex="0" role="button" aria-label="Unit 2210, $1,310, 1 Bed">
+										<rect x="59" y="336" width="30" height="30" rx="2"/>
+										<text x="74" y="354">2210</text>
+									</g>
+									<g class="rm-p2__unit-pin" data-unit-id="2229" tabindex="0" role="button" aria-label="Unit 2229, $2,350, 3 Bed">
+										<path d="M200 162 L240 162 L212 190 L200 182 Z"/>
+										<text x="215" y="176">2229</text>
+									</g>
+								</g>
+
+								<text x="260" y="64" fill="#365745" font-size="8" font-family="Inter, sans-serif" letter-spacing="0.06em">SANDAL WOOD</text>
+							</svg>
+
+							<!-- Roomie floating brand mark -->
+							<span class="rm-p2__cube-badge" aria-hidden="true">
+								<svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L21 7V17L12 22L3 17V7L12 2Z" fill="#70CBC7" stroke="#2D3A40" stroke-width="1.5"/><path d="M12 2L21 7L12 12L3 7L12 2Z" fill="#FFFFFF" stroke="#2D3A40" stroke-width="1.5"/><path d="M12 12V22L21 17V7L12 12Z" fill="#35464E" stroke="#2D3A40" stroke-width="1.5"/></svg>
+							</span>
+
+							<!-- Expanded Unit Preview Popover (Slide 4D) -->
+							<div class="rm-p2__preview-card" data-preview-card aria-hidden="true">
+								<button type="button" class="rm-p2__preview-close rm-press" data-close-preview aria-label="Dismiss unit preview">×</button>
+								<div class="rm-p2__preview-thumb">
+									<Image src={unitThumb} alt="3D isometric unit floorplan" widths={[240]} format="webp" loading="lazy" />
+								</div>
+								<div class="rm-p2__preview-body">
+									<span class="rm-p2__preview-avail" data-pv-avail>Available Now</span>
+									<div class="rm-p2__preview-row">
+										<strong data-pv-price>$2,275</strong>
+										<span data-pv-unit>#5000</span>
+									</div>
+									<p class="rm-p2__preview-specs" data-pv-specs>3 Bed · 2 Bath · 1,500 sq. ft.</p>
+									<button type="button" class="rm-p2__walkthrough-btn rm-press" data-open-walkthrough>
+										View Unit Walkthrough
+									</button>
+								</div>
+							</div>
+
+							<!-- Bottom Horizontal Unit Carousel (Slide 4A) -->
+							<div class="rm-p2__carousel" data-map-carousel aria-label="Matching available units"></div>
+						</div>
+
+						<!-- List View Pane (Slide 4E alternate state) -->
+						<div class="rm-p2__list-pane" data-list-pane aria-hidden="true">
+							<div class="rm-p2__list-header">
+								<strong data-list-count>6 Units Available</strong>
+								<span>Floor 2 · Sorted by availability</span>
+							</div>
+							<div class="rm-p2__list-scroll" data-list-scroll></div>
+						</div>
+					</div>
+
+					<!-- LAYER 2: Search Filters Sheet (Slide 4B) -->
+					<div class="rm-p2__scrim" data-filter-scrim aria-hidden="true"></div>
+					<div class="rm-p2__filter-sheet" data-filter-sheet aria-hidden="true" role="dialog" aria-label="Search Filters">
+						<div class="rm-p2__sheet-top">
+							<span class="rm-p2__sheet-title">
+								<svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 4.5h13L11.5 10.5v4.5l-3 1.5v-6l-5-6Z" stroke="#00A39E" stroke-width="1.5" stroke-linejoin="round"/></svg>
+								Search Filters
+							</span>
+							<button type="button" class="rm-p2__sheet-close rm-press" data-close-filters aria-label="Close filters">×</button>
+						</div>
+
+						<div class="rm-p2__filter-group">
+							<span class="rm-p2__filter-label">MAX MONTHLY PRICE</span>
+							<div class="rm-p2__chip-row" data-price-chips>
+								<button type="button" class="rm-p2__chip rm-press" data-max-price="1600" aria-pressed="false">$1,600</button>
+								<button type="button" class="rm-p2__chip rm-press" data-max-price="2000" aria-pressed="false">$2,000</button>
+								<button type="button" class="rm-p2__chip rm-press" data-max-price="2400" aria-pressed="true">$2,400</button>
+								<button type="button" class="rm-p2__chip rm-press" data-max-price="3000" aria-pressed="false">Any</button>
+							</div>
+						</div>
+
+						<div class="rm-p2__filter-group">
+							<span class="rm-p2__filter-label">BEDROOMS</span>
+							<div class="rm-p2__bed-row" data-bed-chips>
+								<button type="button" class="rm-p2__bed-chip rm-press" data-bed="0" aria-pressed="false">Studio</button>
+								<button type="button" class="rm-p2__bed-chip rm-press" data-bed="1" aria-pressed="false">1</button>
+								<button type="button" class="rm-p2__bed-chip rm-press" data-bed="2" aria-pressed="true">2</button>
+								<button type="button" class="rm-p2__bed-chip rm-press" data-bed="3" aria-pressed="true">3</button>
+								<button type="button" class="rm-p2__bed-chip rm-press" data-bed="4" aria-pressed="false">4+</button>
+							</div>
+						</div>
+
+						<div class="rm-p2__filter-inline">
+							<label class="rm-p2__filter-label" for="rm-p2-movein">MOVE-IN DATE</label>
+							<select id="rm-p2-movein" class="rm-p2__select" data-filter-movein>
+								<option value="any" selected>Any</option>
+								<option value="now">Available Now</option>
+								<option value="soon">Feb – Apr 2024</option>
+							</select>
+						</div>
+
+						<div class="rm-p2__filter-inline">
+							<label class="rm-p2__filter-label" for="rm-p2-sqft">SQ FT</label>
+							<select id="rm-p2-sqft" class="rm-p2__select" data-filter-sqft>
+								<option value="0">Any</option>
+								<option value="700" selected>700+</option>
+								<option value="1000">1,000+</option>
+								<option value="1250">1,250+</option>
+							</select>
+						</div>
+
+						<button type="button" class="rm-p2__apply-filters rm-press" data-apply-filters>
+							See 6 Units
+						</button>
+					</div>
+
+					<!-- LAYER 3: 3D Unit Walkthrough + Draggable Style Sheet (Slide 4C + 4F) -->
+					<div class="rm-p2__unit-screen" data-unit-screen aria-hidden="true">
+						<div class="rm-p2__unit-top">
+							<div class="rm-p2__unit-card">
+								<button type="button" class="rm-p2__unit-back rm-press" data-close-walkthrough aria-label="Back to map">
+									<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 15L7.5 10L12.5 5" stroke="#2D3A40" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+								</button>
+								<div class="rm-p2__unit-meta">
+									<div class="rm-p2__unit-line1">
+										<strong data-wt-title>Unit 5000</strong>
+										<span data-wt-price>$2,275</span>
+										<span class="rm-p2__unit-avail" data-wt-avail>Available 2/1/24</span>
+									</div>
+									<div class="rm-p2__unit-line2" data-wt-specs>
+										3 Bed · 2 Bath · 1,013 sq. ft.
+									</div>
+								</div>
+							</div>
+
+							<div class="rm-p2__unit-actions">
+								<button type="button" class="rm-p2__pill-primary rm-press" data-wt-toast="Application started">Apply Now</button>
+								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-toast="Calling leasing team">Call</button>
+								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-toast="Message thread opened">Message</button>
+							</div>
+						</div>
+
+						<!-- 3D Cutaway Viewport -->
+						<div class="rm-p2__wt-viewport">
+							<div class="rm-p2__wt-transform" data-wt-transform>
+								<div class="rm-p2__wt-layer is-visible" data-wt-layer="3d">
+									<Image src={unit3d} alt="Unit 5000 3D interior cutaway" widths={[640]} format="webp" loading="lazy" />
+								</div>
+								<div class="rm-p2__wt-layer" data-wt-layer="2d">
+									<Image src={floorplan2d} alt="Unit 5000 2D furnished floorplan" widths={[640]} format="webp" loading="lazy" />
+								</div>
+								<div class="rm-p2__wt-layer" data-wt-layer="modern">
+									<Image src={styleModern} alt="Modern style preview" widths={[640]} format="webp" loading="lazy" />
+								</div>
+								<div class="rm-p2__wt-layer" data-wt-layer="boho">
+									<Image src={styleBoho} alt="Boho style preview" widths={[640]} format="webp" loading="lazy" />
+								</div>
+								<div class="rm-p2__wt-layer" data-wt-layer="traditional">
+									<Image src={styleTraditional} alt="Traditional style preview" widths={[640]} format="webp" loading="lazy" />
+								</div>
+							</div>
+
+							<div class="rm-p2__wt-controls">
+								<label class="rm-p2__wt-room">
+									<select data-wt-room aria-label="Select room camera">
+										<option value="living" selected>Kitchen &amp; Living</option>
+										<option value="bed1">Bedroom 1</option>
+										<option value="bath">Master Suite</option>
+									</select>
+								</label>
+
+								<div class="rm-p2__wt-dim" data-wt-dim data-active="3d" role="group" aria-label="Toggle 2D or 3D unit view">
+									<span class="rm-p2__wt-dim-thumb" aria-hidden="true"></span>
+									<button type="button" data-set-wt-dim="2d" aria-pressed="false">2D</button>
+									<button type="button" data-set-wt-dim="3d" aria-pressed="true">3D</button>
+								</div>
+							</div>
+
+							<div class="rm-p2__wt-toast" data-wt-toast-el role="status" aria-live="polite"></div>
+						</div>
+
+						<!-- Draggable / Tappable "Style this room" Bottom Sheet (Slide 4F) -->
+						<div class="rm-p2__style-sheet" data-style-sheet data-expanded="false">
+							<button type="button" class="rm-p2__sheet-handle-btn" data-toggle-style-sheet aria-expanded="false" aria-label="Expand or collapse Style this room sheet">
+								<span class="rm-p2__grabber" aria-hidden="true"></span>
+								<span class="rm-p2__style-sheet-head">
+									<strong>Style this room</strong>
+									<span data-style-sheet-hint>Tap or drag up</span>
+								</span>
+							</button>
+
+							<div class="rm-p2__style-cards">
+								<button type="button" class="rm-p2__style-card rm-press" data-wt-style="3d" aria-pressed="true">
+									<span class="rm-p2__style-img"><Image src={unit3d} alt="Empty 3D unit" widths={[200]} format="webp" loading="lazy" /></span>
+									<strong>Unfurnished</strong>
+									<span>3D Base</span>
+								</button>
+								<button type="button" class="rm-p2__style-card rm-press" data-wt-style="modern" aria-pressed="false">
+									<span class="rm-p2__style-img"><Image src={styleModern} alt="Modern Style" widths={[240]} format="webp" loading="lazy" /></span>
+									<strong>Modern Style</strong>
+									<span>12 pieces</span>
+								</button>
+								<button type="button" class="rm-p2__style-card rm-press" data-wt-style="boho" aria-pressed="false">
+									<span class="rm-p2__style-img"><Image src={styleBoho} alt="Boho Style" widths={[240]} format="webp" loading="lazy" /></span>
+									<strong>Boho Style</strong>
+									<span>12 pieces</span>
+								</button>
+								<button type="button" class="rm-p2__style-card rm-press" data-wt-style="traditional" aria-pressed="false">
+									<span class="rm-p2__style-img"><Image src={styleTraditional} alt="Traditional Style" widths={[240]} format="webp" loading="lazy" /></span>
+									<strong>Traditional</strong>
+									<span>12 pieces</span>
+								</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="rm-iphone__home-bar" aria-hidden="true"></div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Editorial Interaction Guide beside iPhone on desktop -->
+		<aside class="rm-p2__guide" aria-label="Prototype walkthrough notes">
+			<div class="rm-p2__guide-card" data-guide-card="map" data-active="true">
+				<span class="rm-p2__guide-num">01</span>
+				<h3>Spatial Map &amp; List Toggle</h3>
+				<p>Tap any highlighted teal unit on the building floorplan, swipe the bottom unit strip, or flip between <strong>Map View</strong> and <strong>List View</strong>.</p>
+			</div>
+
+			<div class="rm-p2__guide-card" data-guide-card="filters" data-active="false">
+				<span class="rm-p2__guide-num">02</span>
+				<h3>Live-Count Search Filters</h3>
+				<p>Tap the top filter pill to toggle bedroom chips, max rent, move-in timing, and square footage. The CTA updates live with matching unit counts before closing.</p>
+			</div>
+
+			<div class="rm-p2__guide-card" data-guide-card="unit" data-active="false">
+				<span class="rm-p2__guide-num">03</span>
+				<h3>3D Walkthrough &amp; Style Sheet</h3>
+				<p>Open any unit card to step into <strong>Unit 5000</strong>. Switch between 2D/3D, change room focus, and tap or drag up the <strong>Style this room</strong> sheet to audition 12-piece layouts.</p>
+			</div>
+		</aside>
+	</div>
+</div>
+
+<script>
+	interface UnitItem {
+		id: string;
+		label: string;
+		floor: string;
+		price: number;
+		beds: number;
+		baths: number;
+		sqft: number;
+		avail: string;
+		availBucket: 'now' | 'soon';
+	}
+
+	const UNITS: UnitItem[] = [
+		{ id: '2223', label: 'Unit 5000', floor: '3rd Fl #5000', price: 2275, beds: 3, baths: 2, sqft: 1500, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2222', label: 'Unit #2222', floor: '3rd Fl #302', price: 1402, beds: 2, baths: 2, sqft: 1013, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2221', label: 'Unit #2221', floor: '3rd Fl #304', price: 1680, beds: 2, baths: 2, sqft: 1085, avail: 'Available On 4/1/24', availBucket: 'soon' },
+		{ id: '2220', label: 'Unit #2220', floor: '2nd Fl #220', price: 1520, beds: 2, baths: 1.5, sqft: 940, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2218', label: 'Unit #2218', floor: '3rd Fl #218', price: 2190, beds: 3, baths: 2, sqft: 1290, avail: 'Available 2/1/24', availBucket: 'soon' },
+		{ id: '2217', label: 'Unit #2217', floor: '2nd Fl #217', price: 1850, beds: 2, baths: 2, sqft: 1120, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2216', label: 'Unit #2216', floor: '2nd Fl #216', price: 1240, beds: 1, baths: 1, sqft: 740, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2215', label: 'Unit #2215', floor: '1st Fl #115', price: 1120, beds: 0, baths: 1, sqft: 580, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2212', label: 'Unit #2212', floor: '3rd Fl #302', price: 1402, beds: 2, baths: 2, sqft: 1013, avail: 'Available Now', availBucket: 'now' },
+		{ id: '2211', label: 'Unit #2211', floor: '4th Fl #411', price: 2640, beds: 4, baths: 3, sqft: 1680, avail: 'Available 2/1/24', availBucket: 'soon' },
+		{ id: '2210', label: 'Unit #2210', floor: '2nd Fl #210', price: 1310, beds: 1, baths: 1, sqft: 760, avail: 'Available On 4/1/24', availBucket: 'soon' },
+		{ id: '2229', label: 'Unit #2229', floor: '3rd Fl #229', price: 2350, beds: 3, baths: 2, sqft: 1340, avail: 'Available Now', availBucket: 'now' },
+	];
+
+	document.querySelectorAll<HTMLElement>('[data-roomie-mobile-demo]').forEach((root) => {
+		const state = {
+			maxPrice: 2400,
+			beds: new Set<number>([2, 3]),
+			moveIn: 'any' as 'any' | 'now' | 'soon',
+			minSqft: 700,
+			mode: 'map' as 'map' | 'list',
+			selectedUnitId: null as string | null,
+			walkthroughUnitId: '2223',
+			filtersOpen: false,
+			walkthroughOpen: false,
+			wtDim: '3d' as '2d' | '3d',
+			wtStyle: '3d',
+			wtRoom: 'living',
+			sheetExpanded: false,
+		};
+
+		const filterSummary = root.querySelector<HTMLElement>('[data-filter-summary]');
+		const modeSeg = root.querySelector<HTMLElement>('[data-mode-seg]');
+		const modeBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-set-mode]')];
+		const mapPane = root.querySelector<HTMLElement>('[data-map-pane]');
+		const listPane = root.querySelector<HTMLElement>('[data-list-pane]');
+		const mapCarousel = root.querySelector<HTMLElement>('[data-map-carousel]');
+		const listScroll = root.querySelector<HTMLElement>('[data-list-scroll]');
+		const listCount = root.querySelector<HTMLElement>('[data-list-count]');
+		const pins = [...root.querySelectorAll<SVGGElement>('[data-unit-id]')];
+
+		const previewCard = root.querySelector<HTMLElement>('[data-preview-card]');
+		const pvAvail = root.querySelector<HTMLElement>('[data-pv-avail]');
+		const pvPrice = root.querySelector<HTMLElement>('[data-pv-price]');
+		const pvUnit = root.querySelector<HTMLElement>('[data-pv-unit]');
+		const pvSpecs = root.querySelector<HTMLElement>('[data-pv-specs]');
+
+		const filterScrim = root.querySelector<HTMLElement>('[data-filter-scrim]');
+		const filterSheet = root.querySelector<HTMLElement>('[data-filter-sheet]');
+		const applyFiltersBtn = root.querySelector<HTMLButtonElement>('[data-apply-filters]');
+		const priceChips = [...root.querySelectorAll<HTMLButtonElement>('[data-max-price]')];
+		const bedChips = [...root.querySelectorAll<HTMLButtonElement>('[data-bed]')];
+		const moveinSelect = root.querySelector<HTMLSelectElement>('[data-filter-movein]');
+		const sqftSelect = root.querySelector<HTMLSelectElement>('[data-filter-sqft]');
+
+		const unitScreen = root.querySelector<HTMLElement>('[data-unit-screen]');
+		const wtTitle = root.querySelector<HTMLElement>('[data-wt-title]');
+		const wtPrice = root.querySelector<HTMLElement>('[data-wt-price]');
+		const wtAvail = root.querySelector<HTMLElement>('[data-wt-avail]');
+		const wtSpecs = root.querySelector<HTMLElement>('[data-wt-specs]');
+		const wtDimWrap = root.querySelector<HTMLElement>('[data-wt-dim]');
+		const wtDimBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-set-wt-dim]')];
+		const wtLayers = [...root.querySelectorAll<HTMLElement>('[data-wt-layer]')];
+		const wtTransform = root.querySelector<HTMLElement>('[data-wt-transform]');
+		const wtRoomSelect = root.querySelector<HTMLSelectElement>('[data-wt-room]');
+		const styleSheet = root.querySelector<HTMLElement>('[data-style-sheet]');
+		const toggleSheetBtn = root.querySelector<HTMLButtonElement>('[data-toggle-style-sheet]');
+		const sheetHint = root.querySelector<HTMLElement>('[data-style-sheet-hint]');
+		const wtStyleBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-wt-style]')];
+		const wtToastEl = root.querySelector<HTMLElement>('[data-wt-toast-el]');
+
+		const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-jump-state]')];
+		const guideCards = [...root.querySelectorAll<HTMLElement>('[data-guide-card]')];
+
+		const getMatching = () =>
+			UNITS.filter((u) => {
+				if (u.price > state.maxPrice) return false;
+				if (state.beds.size > 0 && !state.beds.has(u.beds)) return false;
+				if (state.moveIn !== 'any' && u.availBucket !== state.moveIn) return false;
+				if (u.sqft < state.minSqft) return false;
+				return true;
+			});
+
+		const formatBedSummary = () => {
+			if (state.beds.size === 0 || state.beds.size === 5) return 'Any Beds';
+			const sorted = [...state.beds].sort((a, b) => a - b);
+			const labels = sorted.map((b) => (b === 0 ? 'Studio' : b === 4 ? '4+' : String(b)));
+			if (sorted.length === 2 && sorted[1] - sorted[0] === 1 && sorted[0] > 0 && sorted[1] < 4) {
+				return `${sorted[0]}–${sorted[1]} Beds`;
+			}
+			return `${labels.join(', ')} Bed${sorted.length === 1 && sorted[0] === 1 ? '' : 's'}`;
+		};
+
+		const syncStepIndicators = () => {
+			const activeStep = state.walkthroughOpen ? 'unit' : state.filtersOpen ? 'filters' : 'map';
+			jumpBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.jumpState === activeStep)));
+			guideCards.forEach((c) => {
+				c.dataset.active = String(c.dataset.guideCard === activeStep);
+			});
+		};
+
+		const renderPreview = () => {
+			const unit = UNITS.find((u) => u.id === state.selectedUnitId);
+			if (!previewCard) return;
+			const open = Boolean(unit);
+			previewCard.classList.toggle('is-open', open);
+			previewCard.setAttribute('aria-hidden', String(!open));
+			if (!unit) return;
+			if (pvAvail) pvAvail.textContent = unit.avail;
+			if (pvPrice) pvPrice.textContent = `$${unit.price.toLocaleString()}`;
+			if (pvUnit) pvUnit.textContent = unit.id === '2223' ? '#5000' : `#${unit.id}`;
+			if (pvSpecs) pvSpecs.textContent = `${unit.beds === 0 ? 'Studio' : `${unit.beds} Bed`} · ${unit.baths} Bath · ${unit.sqft.toLocaleString()} sq. ft.`;
+		};
+
+		const openWalkthrough = (unitId: string) => {
+			const unit = UNITS.find((u) => u.id === unitId) ?? UNITS[0];
+			state.walkthroughUnitId = unit.id;
+			state.walkthroughOpen = true;
+			state.filtersOpen = false;
+			if (wtTitle) wtTitle.textContent = unit.id === '2223' ? 'Unit 5000' : `Unit ${unit.id}`;
+			if (wtPrice) wtPrice.textContent = `$${unit.price.toLocaleString()}`;
+			if (wtAvail) wtAvail.textContent = unit.avail;
+			if (wtSpecs) wtSpecs.textContent = `${unit.beds === 0 ? 'Studio' : `${unit.beds} Bed`} · ${unit.baths} Bath · ${unit.sqft.toLocaleString()} sq. ft.`;
+			syncOverlays();
+		};
+
+		const renderUnits = () => {
+			const matching = getMatching();
+			const matchIds = new Set(matching.map((u) => u.id));
+
+			if (filterSummary) {
+				const priceLabel = state.maxPrice >= 3000 ? 'Any $' : `Max $${(state.maxPrice / 1000).toFixed(1)}k`;
+				const sqftLabel = state.minSqft > 0 ? `${state.minSqft}+ sq ft` : 'Any sq ft';
+				filterSummary.textContent = `${priceLabel} · ${formatBedSummary()} · ${sqftLabel}`;
+			}
+
+			if (applyFiltersBtn) {
+				applyFiltersBtn.textContent = matching.length === 1 ? 'See 1 Unit' : `See ${matching.length} Units`;
+			}
+
+			if (listCount) {
+				listCount.textContent = matching.length === 1 ? '1 Unit Available' : `${matching.length} Units Available`;
+			}
+
+			pins.forEach((pin) => {
+				const id = pin.dataset.unitId ?? '';
+				const isMatch = matchIds.has(id);
+				pin.classList.toggle('is-match', isMatch);
+				pin.classList.toggle('is-selected', id === state.selectedUnitId);
+			});
+
+			// Carousel cards
+			if (mapCarousel) {
+				if (matching.length === 0) {
+					mapCarousel.innerHTML = `<div class="rm-p2__empty-card">No units match current filters — adjust price or bedrooms.</div>`;
+				} else {
+					mapCarousel.innerHTML = matching
+						.map(
+							(u) => `
+						<button type="button" class="rm-p2__mini-card rm-press ${u.id === state.selectedUnitId ? 'is-selected' : ''}" data-pick-unit="${u.id}">
+							<span class="rm-p2__mini-avail">${u.avail}</span>
+							<span class="rm-p2__mini-row"><strong>$${u.price.toLocaleString()}</strong><span>${u.floor}</span></span>
+							<span class="rm-p2__mini-specs">${u.beds === 0 ? 'Studio' : `${u.beds} Bed`} · ${u.baths} Bath · ${u.sqft.toLocaleString()} sq. ft.</span>
+						</button>`,
+						)
+						.join('');
+				}
+			}
+
+			// List View rows
+			if (listScroll) {
+				if (matching.length === 0) {
+					listScroll.innerHTML = `<div class="rm-p2__empty-card">No matching units. Tap the filter pill above to widen your search.</div>`;
+				} else {
+					listScroll.innerHTML = matching
+						.map(
+							(u) => `
+						<div class="rm-p2__list-row">
+							<div class="rm-p2__list-info">
+								<span class="rm-p2__mini-avail">${u.avail}</span>
+								<div class="rm-p2__mini-row"><strong>$${u.price.toLocaleString()}</strong><span>${u.id === '2223' ? 'Unit 5000' : `Unit #${u.id}`}</span></div>
+								<span class="rm-p2__mini-specs">${u.beds === 0 ? 'Studio' : `${u.beds} Bed`} · ${u.baths} Bath · ${u.sqft.toLocaleString()} sq. ft.</span>
+							</div>
+							<button type="button" class="rm-p2__list-cta rm-press" data-list-walkthrough="${u.id}">View in 3D</button>
+						</div>`,
+						)
+						.join('');
+				}
+			}
+
+			if (state.selectedUnitId && !matchIds.has(state.selectedUnitId)) {
+				state.selectedUnitId = null;
+			}
+			renderPreview();
+		};
+
+		const syncOverlays = () => {
+			if (filterSheet && filterScrim) {
+				filterSheet.classList.toggle('is-open', state.filtersOpen);
+				filterSheet.setAttribute('aria-hidden', String(!state.filtersOpen));
+				filterSheet.inert = !state.filtersOpen;
+				filterScrim.classList.toggle('is-open', state.filtersOpen);
+				filterScrim.setAttribute('aria-hidden', String(!state.filtersOpen));
+			}
+			if (unitScreen) {
+				unitScreen.classList.toggle('is-open', state.walkthroughOpen);
+				unitScreen.setAttribute('aria-hidden', String(!state.walkthroughOpen));
+				unitScreen.inert = !state.walkthroughOpen;
+			}
+			syncStepIndicators();
+		};
+
+		const syncWalkthroughView = () => {
+			const activeLayer = state.wtDim === '2d' ? '2d' : state.wtStyle;
+			wtLayers.forEach((l) => l.classList.toggle('is-visible', l.dataset.wtLayer === activeLayer));
+			if (wtDimWrap) wtDimWrap.dataset.active = state.wtDim;
+			wtDimBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setWtDim === state.wtDim)));
+			wtStyleBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.wtStyle === state.wtStyle)));
+
+			const cam: Record<string, string> = {
+				living: 'translate3d(0%, 0%, 0) scale(1)',
+				bed1: 'translate3d(-7%, -4%, 0) scale(1.14)',
+				bath: 'translate3d(7%, 3%, 0) scale(1.14)',
+			};
+			if (wtTransform) {
+				wtTransform.style.transform = state.wtDim === '3d' && state.wtStyle === '3d' ? (cam[state.wtRoom] ?? cam.living) : 'translate3d(0,0,0) scale(1)';
+			}
+		};
+
+		const setSheetExpanded = (expanded: boolean) => {
+			state.sheetExpanded = expanded;
+			if (styleSheet) {
+				styleSheet.dataset.expanded = String(expanded);
+				styleSheet.style.transform = '';
+			}
+			toggleSheetBtn?.setAttribute('aria-expanded', String(expanded));
+			if (sheetHint) sheetHint.textContent = expanded ? 'Tap to collapse' : 'Tap or drag up';
+		};
+
+		// Map pins click + keyboard
+		pins.forEach((pin) => {
+			const pick = () => {
+				const id = pin.dataset.unitId ?? null;
+				state.selectedUnitId = id;
+				renderUnits();
+			};
+			pin.addEventListener('click', pick);
+			pin.addEventListener('keydown', (e) => {
+				if (e.key === 'Enter' || e.key === ' ') {
+					e.preventDefault();
+					pick();
+				}
+			});
+		});
+
+		mapCarousel?.addEventListener('click', (e) => {
+			const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pick-unit]');
+			if (!btn) return;
+			state.selectedUnitId = btn.dataset.pickUnit ?? null;
+			renderUnits();
+		});
+
+		listScroll?.addEventListener('click', (e) => {
+			const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-list-walkthrough]');
+			if (!btn) return;
+			openWalkthrough(btn.dataset.listWalkthrough ?? '2223');
+		});
+
+		root.querySelector<HTMLButtonElement>('[data-close-preview]')?.addEventListener('click', () => {
+			state.selectedUnitId = null;
+			renderUnits();
+		});
+
+		root.querySelector<HTMLButtonElement>('[data-open-walkthrough]')?.addEventListener('click', () => {
+			openWalkthrough(state.selectedUnitId ?? '2223');
+		});
+
+		// Mode Segmented Control (Map View | List View)
+		modeBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				state.mode = btn.dataset.setMode === 'list' ? 'list' : 'map';
+				if (modeSeg) modeSeg.dataset.mode = state.mode;
+				modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+				mapPane?.classList.toggle('is-active', state.mode === 'map');
+				listPane?.classList.toggle('is-active', state.mode === 'list');
+				listPane?.setAttribute('aria-hidden', String(state.mode !== 'list'));
+			});
+		});
+
+		// Filter Sheet Open / Close / Controls
+		root.querySelector<HTMLButtonElement>('[data-open-filters]')?.addEventListener('click', () => {
+			state.filtersOpen = true;
+			syncOverlays();
+		});
+		const closeFilters = () => {
+			state.filtersOpen = false;
+			syncOverlays();
+		};
+		root.querySelector<HTMLButtonElement>('[data-close-filters]')?.addEventListener('click', closeFilters);
+		filterScrim?.addEventListener('click', closeFilters);
+		applyFiltersBtn?.addEventListener('click', closeFilters);
+
+		priceChips.forEach((chip) => {
+			chip.addEventListener('click', () => {
+				state.maxPrice = Number(chip.dataset.maxPrice ?? 2400);
+				priceChips.forEach((c) => c.setAttribute('aria-pressed', String(c === chip)));
+				renderUnits();
+			});
+		});
+
+		bedChips.forEach((chip) => {
+			chip.addEventListener('click', () => {
+				const bed = Number(chip.dataset.bed ?? 2);
+				if (state.beds.has(bed)) {
+					if (state.beds.size > 1) state.beds.delete(bed);
+				} else {
+					state.beds.add(bed);
+				}
+				bedChips.forEach((c) => c.setAttribute('aria-pressed', String(state.beds.has(Number(c.dataset.bed)))));
+				renderUnits();
+			});
+		});
+
+		moveinSelect?.addEventListener('change', () => {
+			state.moveIn = (moveinSelect.value as 'any' | 'now' | 'soon') ?? 'any';
+			renderUnits();
+		});
+		sqftSelect?.addEventListener('change', () => {
+			state.minSqft = Number(sqftSelect.value ?? 0);
+			renderUnits();
+		});
+
+		// Walkthrough Back + Controls
+		root.querySelector<HTMLButtonElement>('[data-close-walkthrough]')?.addEventListener('click', () => {
+			state.walkthroughOpen = false;
+			syncOverlays();
+		});
+
+		wtDimBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				state.wtDim = btn.dataset.setWtDim === '2d' ? '2d' : '3d';
+				syncWalkthroughView();
+			});
+		});
+
+		wtRoomSelect?.addEventListener('change', () => {
+			state.wtRoom = wtRoomSelect.value;
+			syncWalkthroughView();
+		});
+
+		wtStyleBtns.forEach((btn) => {
+			btn.addEventListener('click', () => {
+				state.wtStyle = btn.dataset.wtStyle ?? '3d';
+				state.wtDim = '3d';
+				syncWalkthroughView();
+			});
+		});
+
+		// Tap + vertical pointer drag for Style This Room bottom sheet (GPU transform only)
+		let dragStartY = 0;
+		let dragging = false;
+		let moved = false;
+
+		toggleSheetBtn?.addEventListener('pointerdown', (e) => {
+			dragStartY = e.clientY;
+			dragging = true;
+			moved = false;
+			toggleSheetBtn.setPointerCapture(e.pointerId);
+		});
+
+		toggleSheetBtn?.addEventListener('pointermove', (e) => {
+			if (!dragging || !styleSheet) return;
+			const dy = e.clientY - dragStartY;
+			if (Math.abs(dy) > 6) moved = true;
+			if (!moved) return;
+			const baseY = state.sheetExpanded ? 0 : 122;
+			const nextY = Math.max(0, Math.min(132, baseY + dy));
+			styleSheet.style.transition = 'none';
+			styleSheet.style.transform = `translate3d(0, ${nextY}px, 0)`;
+		});
+
+		const endDrag = (e: PointerEvent) => {
+			if (!dragging || !styleSheet) return;
+			dragging = false;
+			styleSheet.style.transition = '';
+			const dy = e.clientY - dragStartY;
+			if (moved) {
+				setSheetExpanded(state.sheetExpanded ? dy < 36 : dy < -28);
+			}
+		};
+
+		toggleSheetBtn?.addEventListener('pointerup', endDrag);
+		toggleSheetBtn?.addEventListener('pointercancel', endDrag);
+		toggleSheetBtn?.addEventListener('click', () => {
+			if (moved) {
+				moved = false;
+				return;
+			}
+			setSheetExpanded(!state.sheetExpanded);
+		});
+
+		// Walkthrough inline toast
+		let wtTimer: number | undefined;
+		root.querySelectorAll<HTMLButtonElement>('[data-wt-toast]').forEach((btn) => {
+			btn.addEventListener('click', () => {
+				if (!wtToastEl) return;
+				wtToastEl.textContent = btn.dataset.wtToast ?? '';
+				wtToastEl.classList.add('is-visible');
+				window.clearTimeout(wtTimer);
+				wtTimer = window.setTimeout(() => wtToastEl.classList.remove('is-visible'), 2000);
+			});
+		});
+
+		// Top bar quick-jump pills & guide cards
+		const jumpTo = (target: string) => {
+			if (target === 'map') {
+				state.filtersOpen = false;
+				state.walkthroughOpen = false;
+				syncOverlays();
+			} else if (target === 'filters') {
+				state.walkthroughOpen = false;
+				state.filtersOpen = true;
+				syncOverlays();
+			} else if (target === 'unit') {
+				openWalkthrough(state.selectedUnitId ?? '2223');
+			}
+		};
+
+		jumpBtns.forEach((btn) => btn.addEventListener('click', () => jumpTo(btn.dataset.jumpState ?? 'map')));
+		guideCards.forEach((card) => {
+			card.addEventListener('click', () => jumpTo(card.dataset.guideCard ?? 'map'));
+		});
+
+		renderUnits();
+		syncOverlays();
+		syncWalkthroughView();
+	});
+</script>
+
+<style>
+	.rm-p2__step-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.375rem;
+	}
+
+	.rm-p2__step-pill {
+		min-height: 44px;
+		padding: 0 0.75rem;
+		border: 1px solid oklch(0 0 0 / 0.08);
+		border-radius: 999px;
+		background: #ffffff;
+		color: var(--color-fg);
+		font-size: 0.75rem;
+		font-weight: 500;
+		cursor: pointer;
+	}
+
+	.rm-p2__step-pill[aria-pressed='true'] {
+		border-color: #171717;
+		background: #171717;
+		color: #ffffff;
+	}
+
+	.rm-p2__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+		gap: 2rem;
+		align-items: center;
+		padding: 1.75rem 1.5rem;
+		background: #f3f5f4;
+	}
+
+	.rm-p2__phone-wrap {
+		display: flex;
+		justify-content: center;
+	}
+
+	.rm-p2__screen {
+		height: 628px;
+		display: flex;
+		flex-direction: column;
+		background: #a9d3b9;
+	}
+
+	.rm-p2__explorer {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.rm-p2__top-controls {
+		position: relative;
+		z-index: 10;
+		display: grid;
+		gap: 0.5rem;
+		padding: 0.25rem 0.75rem 0.5rem;
+	}
+
+	.rm-p2__filter-pill {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.45rem;
+		width: 100%;
+		min-height: 44px;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 12px;
+		background: #ffffff;
+		color: #243336;
+		font-size: 0.75rem;
+		font-weight: 500;
+		box-shadow: 0 2px 10px oklch(0 0 0 / 0.1);
+		cursor: pointer;
+	}
+
+	.rm-p2__filter-summary {
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		min-width: 0;
+	}
+
+	/* Map View | List View Segmented Pill (Slide 4E) */
+	.rm-p2__mode-seg {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		width: 214px;
+		height: 36px;
+		margin-inline: auto;
+		padding: 3px;
+		border-radius: 999px;
+		background: rgba(235, 240, 242, 0.92);
+		box-shadow: 0 2px 8px oklch(0 0 0 / 0.1);
+	}
+
+	.rm-p2__mode-thumb {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: calc(50% - 3px);
+		height: calc(100% - 6px);
+		border-radius: 999px;
+		background: #ffffff;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.12);
+		transform: translateX(0);
+		transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__mode-seg[data-mode='list'] .rm-p2__mode-thumb {
+		transform: translateX(100%);
+	}
+
+	.rm-p2__mode-btn {
+		position: relative;
+		z-index: 1;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.3rem;
+		border: 0;
+		background: transparent;
+		font-size: 0.7rem;
+		font-weight: 600;
+		color: #6b767c;
+		cursor: pointer;
+		transition: color 160ms ease-out;
+	}
+
+	.rm-p2__mode-btn::after {
+		content: '';
+		position: absolute;
+		inset: -8px 0;
+	}
+
+	.rm-p2__mode-btn[aria-pressed='true'] {
+		color: #213034;
+	}
+
+	.rm-p2__mode-btn[aria-pressed='true'] svg {
+		color: #00a39e;
+	}
+
+	/* Map & List Panes */
+	.rm-p2__map-pane,
+	.rm-p2__list-pane {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transform: translateY(6px);
+		pointer-events: none;
+		transition:
+			opacity 200ms ease-out,
+			transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__map-pane.is-active,
+	.rm-p2__list-pane.is-active {
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	.rm-p2__map-svg {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		display: block;
+	}
+
+	.rm-p2__unit-pin {
+		cursor: pointer;
+		outline: none;
+	}
+
+	.rm-p2__unit-pin :where(rect, path) {
+		fill: #c6d2d8;
+		stroke: #569e9c;
+		stroke-width: 1.4;
+		transition:
+			fill 180ms ease-out,
+			stroke 180ms ease-out,
+			opacity 180ms ease-out;
+	}
+
+	.rm-p2__unit-pin text {
+		fill: #3d4d53;
+		font-size: 8.5px;
+		font-weight: 600;
+		font-family: Inter, sans-serif;
+		text-anchor: middle;
+		pointer-events: none;
+	}
+
+	.rm-p2__unit-pin.is-match :where(rect, path) {
+		fill: #009c98;
+		stroke: #007470;
+		stroke-width: 1.6;
+	}
+
+	.rm-p2__unit-pin.is-match text {
+		fill: #ffffff;
+	}
+
+	.rm-p2__unit-pin.is-selected :where(rect, path) {
+		fill: #006e6a;
+		stroke: #ffffff;
+		stroke-width: 2.2;
+	}
+
+	.rm-p2__cube-badge {
+		position: absolute;
+		left: 0.65rem;
+		bottom: 6.4rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 30px;
+		height: 30px;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 2px 6px oklch(0 0 0 / 0.12);
+	}
+
+	/* Slide 4D Expanded Preview Card */
+	.rm-p2__preview-card {
+		position: absolute;
+		left: 0.65rem;
+		right: 0.65rem;
+		bottom: 6.4rem;
+		z-index: 12;
+		display: grid;
+		grid-template-columns: 98px minmax(0, 1fr);
+		gap: 0.65rem;
+		padding: 0.65rem;
+		border-radius: 16px;
+		background: #ffffff;
+		box-shadow: 0 10px 26px -6px oklch(0 0 0 / 0.22);
+		opacity: 0;
+		transform: translateY(14px) scale(0.97);
+		pointer-events: none;
+		transition:
+			opacity 180ms ease-out,
+			transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__preview-card.is-open {
+		opacity: 1;
+		transform: translateY(0) scale(1);
+		pointer-events: auto;
+	}
+
+	.rm-p2__preview-close {
+		position: absolute;
+		top: 0.1rem;
+		right: 0.15rem;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 999px;
+		background: transparent;
+		color: #5b686c;
+		font-size: 1.15rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.rm-p2__preview-thumb {
+		border-radius: 10px;
+		overflow: hidden;
+		background: #f3f5f7;
+	}
+
+	.rm-p2__preview-thumb img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.rm-p2__preview-body {
+		display: grid;
+		gap: 0.2rem;
+		padding-right: 1rem;
+	}
+
+	.rm-p2__preview-avail {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		color: #008d89;
+	}
+
+	.rm-p2__preview-row {
+		display: flex;
+		align-items: baseline;
+		gap: 0.4rem;
+		font-size: 0.875rem;
+		color: #1a2d2f;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rm-p2__preview-row span {
+		font-size: 0.75rem;
+		color: #4f5f63;
+	}
+
+	.rm-p2__preview-specs {
+		margin: 0;
+		font-size: 0.6875rem;
+		color: #4f5f63;
+	}
+
+	.rm-p2__walkthrough-btn {
+		margin-top: 0.25rem;
+		min-height: 44px;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 999px;
+		background: #00a39e;
+		color: #ffffff;
+		font-size: 0.72rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	/* Bottom Horizontal Unit Carousel */
+	.rm-p2__carousel {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 1.15rem;
+		z-index: 8;
+		display: flex;
+		gap: 0.55rem;
+		padding: 0 0.65rem;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+
+	.rm-p2__carousel::-webkit-scrollbar {
+		display: none;
+	}
+
+	:global(.rm-p2__mini-card) {
+		flex: 0 0 180px;
+		scroll-snap-align: start;
+		display: grid;
+		gap: 0.18rem;
+		padding: 0.6rem 0.7rem;
+		border: 1.5px solid transparent;
+		border-radius: 14px;
+		background: #ffffff;
+		text-align: left;
+		box-shadow: 0 4px 12px oklch(0 0 0 / 0.12);
+		cursor: pointer;
+	}
+
+	:global(.rm-p2__mini-card.is-selected) {
+		border-color: #00a39e;
+	}
+
+	:global(.rm-p2__mini-avail) {
+		font-size: 0.6875rem;
+		font-weight: 600;
+		color: #008d89;
+	}
+
+	:global(.rm-p2__mini-row) {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.4rem;
+		font-size: 0.8125rem;
+		color: #1c2c2f;
+		font-variant-numeric: tabular-nums;
+	}
+
+	:global(.rm-p2__mini-row span) {
+		font-size: 0.6875rem;
+		color: #5b6a6e;
+	}
+
+	:global(.rm-p2__mini-specs) {
+		font-size: 0.675rem;
+		color: #526266;
+	}
+
+	:global(.rm-p2__empty-card) {
+		width: 100%;
+		padding: 0.75rem;
+		border-radius: 12px;
+		background: #ffffff;
+		font-size: 0.75rem;
+		color: #4f5d60;
+		text-align: center;
+	}
+
+	/* List View Pane */
+	.rm-p2__list-pane {
+		padding: 6.3rem 0.75rem 1.4rem;
+		background: #f5f7f7;
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+	}
+
+	.rm-p2__list-header {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		font-size: 0.75rem;
+		color: #546266;
+	}
+
+	.rm-p2__list-header strong {
+		color: #192b2e;
+	}
+
+	.rm-p2__list-scroll {
+		flex: 1;
+		overflow-y: auto;
+		display: grid;
+		gap: 0.5rem;
+		align-content: start;
+	}
+
+	:global(.rm-p2__list-row) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.6rem;
+		padding: 0.65rem 0.75rem;
+		border-radius: 12px;
+		background: #ffffff;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.06);
+	}
+
+	:global(.rm-p2__list-info) {
+		display: grid;
+		gap: 0.12rem;
+		min-width: 0;
+	}
+
+	:global(.rm-p2__list-cta) {
+		flex-shrink: 0;
+		min-height: 36px;
+		padding: 0 0.7rem;
+		border: 0;
+		border-radius: 999px;
+		background: #00a39e;
+		color: #ffffff;
+		font-size: 0.7rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	/* Search Filters Sheet (Slide 4B) */
+	.rm-p2__scrim {
+		position: absolute;
+		inset: 0;
+		z-index: 18;
+		background: rgba(18, 30, 32, 0.35);
+		backdrop-filter: blur(5px);
+		opacity: 0;
+		pointer-events: none;
+		transition: opacity 200ms ease-out;
+	}
+
+	.rm-p2__scrim.is-open {
+		opacity: 1;
+		pointer-events: auto;
+	}
+
+	.rm-p2__filter-sheet {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 20;
+		display: grid;
+		gap: 0.85rem;
+		padding: 46px 0.95rem 1.05rem;
+		border-bottom-left-radius: 22px;
+		border-bottom-right-radius: 22px;
+		background: #ffffff;
+		box-shadow: 0 14px 32px oklch(0 0 0 / 0.18);
+		transform: translate3d(0, -108%, 0);
+		pointer-events: none;
+		transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__filter-sheet.is-open {
+		transform: translate3d(0, 0, 0);
+		pointer-events: auto;
+	}
+
+	.rm-p2__sheet-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		padding: 0.35rem 0.55rem;
+		border: 1px solid #d9e2e4;
+		border-radius: 10px;
+	}
+
+	.rm-p2__sheet-title {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.875rem;
+		font-weight: 500;
+		color: #2d3b3e;
+	}
+
+	.rm-p2__sheet-close {
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 8px;
+		background: transparent;
+		font-size: 1.25rem;
+		color: #465458;
+		cursor: pointer;
+	}
+
+	.rm-p2__filter-group {
+		display: grid;
+		gap: 0.45rem;
+	}
+
+	.rm-p2__filter-label {
+		font-size: 0.65rem;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: #008a86;
+	}
+
+	.rm-p2__chip-row {
+		display: grid;
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+		gap: 0.35rem;
+	}
+
+	.rm-p2__bed-row {
+		display: grid;
+		grid-template-columns: 1.35fr repeat(4, 1fr);
+		gap: 0.35rem;
+	}
+
+	.rm-p2__chip,
+	.rm-p2__bed-chip {
+		min-height: 44px;
+		padding: 0 0.3rem;
+		border: 1px solid #cdd7da;
+		border-radius: 8px;
+		background: #ffffff;
+		color: #455458;
+		font-size: 0.72rem;
+		font-weight: 500;
+		font-variant-numeric: tabular-nums;
+		cursor: pointer;
+	}
+
+	.rm-p2__chip[aria-pressed='true'],
+	.rm-p2__bed-chip[aria-pressed='true'] {
+		border-color: #00aca8;
+		background: #00aca8;
+		color: #ffffff;
+		font-weight: 600;
+	}
+
+	.rm-p2__filter-inline {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		padding-top: 0.55rem;
+		border-top: 1px solid #edf2f3;
+	}
+
+	.rm-p2__select {
+		min-height: 44px;
+		min-width: 130px;
+		padding: 0 0.55rem;
+		border: 1px solid #cdd7da;
+		border-radius: 8px;
+		background: #ffffff;
+		font: inherit;
+		font-size: 0.78rem;
+		color: #253336;
+		cursor: pointer;
+	}
+
+	.rm-p2__apply-filters {
+		min-height: 44px;
+		border: 0;
+		border-radius: 10px;
+		background: #00aca8;
+		color: #ffffff;
+		font-size: 0.875rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	/* Layer 3: 3D Unit Walkthrough (Slide 4C + 4F) */
+	.rm-p2__unit-screen {
+		position: absolute;
+		inset: 0;
+		padding-top: 36px;
+		z-index: 25;
+		display: flex;
+		flex-direction: column;
+		background: #eef1f5;
+		transform: translate3d(102%, 0, 0);
+		pointer-events: none;
+		transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__unit-screen.is-open {
+		transform: translate3d(0, 0, 0);
+		pointer-events: auto;
+	}
+
+	.rm-p2__unit-top {
+		position: relative;
+		z-index: 4;
+		display: grid;
+		gap: 0.5rem;
+		padding: 0.35rem 0.65rem 0.55rem;
+	}
+
+	.rm-p2__unit-card {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+		padding: 0.45rem 0.6rem 0.45rem 0.25rem;
+		border-radius: 14px;
+		background: #ffffff;
+		box-shadow: 0 2px 10px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p2__unit-back {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border: 0;
+		border-radius: 10px;
+		background: transparent;
+		cursor: pointer;
+		flex-shrink: 0;
+	}
+
+	.rm-p2__unit-meta {
+		flex: 1;
+		min-width: 0;
+		display: grid;
+		gap: 0.2rem;
+	}
+
+	.rm-p2__unit-line1 {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.35rem;
+		font-size: 0.78rem;
+		color: #1f2f32;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.rm-p2__unit-avail {
+		font-size: 0.675rem;
+		font-weight: 600;
+		color: #008e8a;
+	}
+
+	.rm-p2__unit-line2 {
+		font-size: 0.6875rem;
+		color: #516165;
+	}
+
+	.rm-p2__unit-actions {
+		display: flex;
+		gap: 0.4rem;
+	}
+
+	.rm-p2__pill-primary,
+	.rm-p2__pill-ghost {
+		position: relative;
+		min-height: 44px;
+		padding: 0 0.85rem;
+		border: 0;
+		border-radius: 999px;
+		font-size: 0.72rem;
+		font-weight: 600;
+		cursor: pointer;
+	}
+
+	.rm-p2__pill-primary {
+		background: #00aca8;
+		color: #ffffff;
+	}
+
+	.rm-p2__pill-ghost {
+		background: #ffffff;
+		color: #2c3b3e;
+		box-shadow: 0 1px 4px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p2__wt-viewport {
+		position: relative;
+		flex: 1;
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.rm-p2__wt-transform {
+		position: absolute;
+		inset: 0;
+		transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+		will-change: transform;
+	}
+
+	.rm-p2__wt-layer {
+		position: absolute;
+		inset: 0;
+		opacity: 0;
+		transition: opacity 220ms ease-out;
+		pointer-events: none;
+	}
+
+	.rm-p2__wt-layer.is-visible {
+		opacity: 1;
+	}
+
+	.rm-p2__wt-layer img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 75%;
+		display: block;
+	}
+
+	.rm-p2__wt-layer[data-wt-layer='3d'] img {
+		object-position: center;
+	}
+
+	.rm-p2__wt-layer[data-wt-layer='2d'] img {
+		object-fit: contain;
+		padding: 0.75rem 0.75rem 5rem;
+		background: #ffffff;
+	}
+
+	.rm-p2__wt-controls {
+		position: absolute;
+		left: 0.65rem;
+		right: 0.65rem;
+		bottom: 5.5rem;
+		z-index: 6;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+	}
+
+	.rm-p2__wt-room select {
+		min-height: 44px;
+		padding: 0 0.75rem;
+		border: 0;
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.94);
+		box-shadow: 0 2px 8px oklch(0 0 0 / 0.1);
+		font: inherit;
+		font-size: 0.72rem;
+		font-weight: 500;
+		color: #1f2f32;
+		cursor: pointer;
+	}
+
+	.rm-p2__wt-dim {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		width: 96px;
+		height: 44px;
+		padding: 3px;
+		border-radius: 10px;
+		background: #ffffff;
+		box-shadow: 0 2px 8px oklch(0 0 0 / 0.12);
+	}
+
+	.rm-p2__wt-dim-thumb {
+		position: absolute;
+		top: 3px;
+		left: 3px;
+		width: calc(50% - 3px);
+		height: calc(100% - 6px);
+		border-radius: 7px;
+		background: #00aca8;
+		transform: translateX(0);
+		transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__wt-dim[data-active='3d'] .rm-p2__wt-dim-thumb {
+		transform: translateX(100%);
+	}
+
+	.rm-p2__wt-dim button {
+		position: relative;
+		z-index: 1;
+		border: 0;
+		background: transparent;
+		font-size: 0.72rem;
+		font-weight: 600;
+		color: #465456;
+		cursor: pointer;
+	}
+
+	.rm-p2__wt-dim button::after {
+		content: '';
+		position: absolute;
+		inset: -4px 0;
+	}
+
+	.rm-p2__wt-dim button[aria-pressed='true'] {
+		color: #ffffff;
+	}
+
+	.rm-p2__wt-toast {
+		position: absolute;
+		left: 50%;
+		top: 0.65rem;
+		z-index: 10;
+		padding: 0.35rem 0.75rem;
+		border-radius: 999px;
+		background: rgba(20, 28, 30, 0.88);
+		color: #ffffff;
+		font-size: 0.7rem;
+		font-weight: 500;
+		opacity: 0;
+		transform: translate(-50%, -6px);
+		pointer-events: none;
+		transition:
+			opacity 160ms ease-out,
+			transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__wt-toast.is-visible {
+		opacity: 1;
+		transform: translate(-50%, 0);
+	}
+
+	/* Draggable Style This Room Bottom Sheet (Slide 4F) */
+	.rm-p2__style-sheet {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 12;
+		padding: 0.35rem 0.75rem 1.35rem;
+		border-top-left-radius: 20px;
+		border-top-right-radius: 20px;
+		background: #ffffff;
+		box-shadow: 0 -8px 24px oklch(0 0 0 / 0.14);
+		transform: translate3d(0, 122px, 0);
+		transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__style-sheet[data-expanded='true'] {
+		transform: translate3d(0, 0, 0);
+	}
+
+	.rm-p2__sheet-handle-btn {
+		display: grid;
+		gap: 0.35rem;
+		width: 100%;
+		padding: 0.25rem 0 0.55rem;
+		border: 0;
+		background: transparent;
+		text-align: left;
+		cursor: grab;
+		touch-action: none;
+	}
+
+	.rm-p2__grabber {
+		width: 34px;
+		height: 4px;
+		margin-inline: auto;
+		border-radius: 999px;
+		background: #d2dadc;
+	}
+
+	.rm-p2__style-sheet-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		font-size: 0.875rem;
+		color: #213034;
+	}
+
+	.rm-p2__style-sheet-head span {
+		font-size: 0.6875rem;
+		color: #008d89;
+		font-weight: 500;
+	}
+
+	.rm-p2__style-cards {
+		display: flex;
+		gap: 0.55rem;
+		overflow-x: auto;
+		padding-bottom: 0.25rem;
+		scrollbar-width: none;
+	}
+
+	.rm-p2__style-cards::-webkit-scrollbar {
+		display: none;
+	}
+
+	.rm-p2__style-card {
+		flex: 0 0 108px;
+		display: grid;
+		justify-items: center;
+		gap: 0.2rem;
+		padding: 0.35rem;
+		border: 1.5px solid transparent;
+		border-radius: 12px;
+		background: #f8fafa;
+		cursor: pointer;
+	}
+
+	.rm-p2__style-card[aria-pressed='true'] {
+		border-color: #00aca8;
+		background: #eaf7f7;
+	}
+
+	.rm-p2__style-img {
+		width: 92px;
+		height: 54px;
+		border-radius: 999px;
+		overflow: hidden;
+		display: block;
+	}
+
+	.rm-p2__style-img img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.rm-p2__style-card strong {
+		font-size: 0.7rem;
+		color: #1f3235;
+	}
+
+	.rm-p2__style-card span {
+		font-size: 0.64rem;
+		color: #008d89;
+	}
+
+	/* Editorial Guide Rail on Desktop */
+	.rm-p2__guide {
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.rm-p2__guide-card {
+		padding: 1rem 1.1rem;
+		border-radius: 12px;
+		background: rgba(255, 255, 255, 0.7);
+		border: 1px solid oklch(0 0 0 / 0.06);
+		cursor: pointer;
+		transition:
+			background-color 180ms ease-out,
+			border-color 180ms ease-out,
+			transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.rm-p2__guide-card[data-active='true'] {
+		background: #ffffff;
+		border-color: #00aca8;
+		box-shadow: 0 4px 14px -6px oklch(0 0 0 / 0.1);
+	}
+
+	.rm-p2__guide-num {
+		display: inline-block;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: #008e8a;
+		margin-bottom: 0.25rem;
+	}
+
+	.rm-p2__guide-card h3 {
+		margin: 0 0 0.3rem;
+		font-size: 0.9375rem;
+		font-weight: 600;
+		color: var(--color-headings);
+	}
+
+	.rm-p2__guide-card p {
+		margin: 0;
+		font-size: 0.8125rem;
+		line-height: 1.5;
+		color: var(--color-fg);
+	}
+
+	@media (max-width: 860px) {
+		.rm-p2__layout {
+			grid-template-columns: 1fr;
+			padding: 1.25rem 0.75rem;
+			gap: 1.25rem;
+		}
+	}
+</style>

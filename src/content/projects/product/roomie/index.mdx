@@ -1,0 +1,84 @@
+---
+title: Roomie
+category: product
+year: 2024
+client: Roomie
+role: Lead Designer
+timeline: "Nov 2023 – TODO: confirm end date"
+collaborators: "TODO: add engineering & product collaborators"
+tags:
+  - Product
+  - Ecommerce
+cover: ./images/cover.png
+coverBg: white
+summary: |-
+  Lead Designer at Roomie, creating a flexible design system and product experience spanning two distinct use cases: a white-labeled 3D leasing web embed for multifamily properties, and a dorm room planner & e-commerce shop for university students.
+featured: false
+order: 3
+---
+
+import '../../../../components/roomie/roomie-shared.css';
+import ColorEngineDemo from '../../../../components/roomie/ColorEngineDemo.astro';
+import MobilePropertyDemo from '../../../../components/roomie/MobilePropertyDemo.astro';
+import UniversityShopDemo from '../../../../components/roomie/UniversityShopDemo.astro';
+import RoomieGallery from '../../../../components/roomie/RoomieGallery.astro';
+
+<TextBlock>
+  <p>
+    Roomie operates across two products with very different users — prospective renters touring
+    apartments through a white-labeled multifamily web embed, and incoming university students
+    planning and shopping for their dorm rooms.
+  </p>
+  <p>
+    As Lead Designer, I designed the multifamily MVP and first public release in ~2 months while
+    refreshing the existing university student experience onto one shared component and theming
+    system. <span class="rm-todo">TODO: confirm team size, engineering partners, and final date range</span>
+  </p>
+</TextBlock>
+
+<Section title="01 · White-Label Single-Input Color Engine">
+  <p class="rm-lead">
+    Property managers needed the Roomie embed to reflect their building brand without breaking
+    legibility or layout consistency. One custom hex input automatically derives surface tints,
+    borders, accessible text tokens, and active controls across the unit header and 3D room styler.
+  </p>
+  <ColorEngineDemo />
+</Section>
+
+<Section title="02 · Mobile Property Map, Search Filters & 3D Walkthrough">
+  <p class="rm-lead">
+    On mobile, renters filter live availability by price, bedroom count, and square footage, switch
+    between spatial floorplan pins and list rows, and step straight into a 3D unit walkthrough with
+    curated interior presets.
+  </p>
+  <MobilePropertyDemo />
+</Section>
+
+<Section title="03 · University Dorm Shop, Live Cart & Move-In Delivery">
+  <p class="rm-lead">
+    For university students, the refreshed MVP brings catalog browsing, finish selection, curated
+    15-piece room bundles, and campus move-in delivery tiers into one responsive shopping flow.
+  </p>
+  <UniversityShopDemo />
+</Section>
+
+<Section title="Screens & System Pieces">
+  <p class="rm-lead">
+    Full desktop environments, mobile dorm room screens, and modular UI pieces spanning both
+    products.
+  </p>
+  <RoomieGallery />
+</Section>
+
+<Section title="Outcome">
+  <TextBlock>
+    <p>
+      The multifamily web embed shipped from MVP to first public release in ~2 months, converting at
+      <strong>11%</strong> — a <strong>2× improvement</strong> for customers who switched from a
+      competing product.
+    </p>
+    <p>
+      <span class="rm-todo">TODO: add university student conversion/AOV lift, total properties onboarded, or any post-launch metrics Moe wants to include</span>
+    </p>
+  </TextBlock>
+</Section>
