@@ -14,23 +14,25 @@ const presets = [
 ];
 ---
 
-<div class="rm-stage rm-p1" data-roomie-color-engine style="--rm-accent:#00ACA8;--rm-accent-dark:#008582;--rm-accent-text:#007370;--rm-accent-fg:#ffffff;--rm-tint:#eaf7f7;--rm-tint-strong:#d4efef;--rm-border:rgba(0,172,168,0.28);">
+<div class="rm-stage rm-p1" data-roomie-color-engine style="--rm-accent:#00ACA8;--rm-accent-dark:#008582;--rm-accent-text:#007370;--rm-accent-fg:#ffffff;--rm-cta-bg:#00827F;--rm-cta-hover:#006F6D;--rm-cta-fg:#ffffff;--rm-tint:#eaf7f7;--rm-tint-strong:#d4efef;--rm-border:rgba(0,172,168,0.28);">
 	<div class="rm-p1__canvas">
 		<!-- Slide 3A: Live White-Label Apartment Detail Header -->
 		<div class="rm-p1__header-card">
 			<div class="rm-p1__unit-left">
-				<button type="button" class="rm-p1__back rm-press" data-toast-trigger="Returned to Floor 3 building map" aria-label="Back to Floor 3">
-					<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-						<path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-					</svg>
-				</button>
-				<div class="rm-p1__unit-identity">
-					<span class="rm-p1__floor">FLOOR 3</span>
-					<div class="rm-p1__unit-title">
-						<strong>APT 1301</strong>
-						<span class="rm-p1__plan-code">B1</span>
+				<div class="rm-p1__unit-lead">
+					<button type="button" class="rm-p1__back rm-press" data-toast-trigger="Returned to Floor 3 building map" aria-label="Back to Floor 3">
+						<svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+							<path d="M12.5 15L7.5 10L12.5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+						</svg>
+					</button>
+					<div class="rm-p1__unit-identity">
+						<span class="rm-p1__floor">FLOOR 3</span>
+						<div class="rm-p1__unit-title">
+							<strong>APT 1301</strong>
+							<span class="rm-p1__plan-code">B1</span>
+						</div>
+						<span class="rm-p1__price">$1,402</span>
 					</div>
-					<span class="rm-p1__price">$1,402</span>
 				</div>
 
 				<div class="rm-p1__specs" aria-label="Unit specifications">
@@ -54,10 +56,28 @@ const presets = [
 			</div>
 
 			<div class="rm-p1__unit-right">
+				<div class="rm-p1__action-tray" role="group" aria-label="Unit leasing actions">
+					<button type="button" class="rm-p1__action-pill rm-press" data-header-action="call" data-toast-trigger="Calling leasing office · APT 1301">
+						<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 3.5h2.6l1.2 3.2-1.7 1.2a9.2 9.2 0 0 0 4.5 4.5l1.2-1.7 3.2 1.2v2.6a1.5 1.5 0 0 1-1.5 1.5C8.5 16 4 11.5 4 5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" /></svg>
+						<span>Call Now</span>
+					</button>
+					<button type="button" class="rm-p1__action-pill rm-press" data-header-action="contact" data-toast-trigger="Inquiry sent to leasing · APT 1301">
+						<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M3.5 6l6.5 4.5L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+						<span>Contact</span>
+					</button>
+					<button type="button" class="rm-p1__action-pill rm-press" data-header-action="share" data-toast-trigger="Walkthrough link copied · APT 1301">
+						<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M10 3.5v8.5M6.8 6.7L10 3.5l3.2 3.2" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 10.5v4.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-4.5" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/></svg>
+						<span>Share</span>
+					</button>
+				</div>
+
+				<span class="rm-p1__toolbar-divider" aria-hidden="true"></span>
+
 				<div class="rm-p1__movein-box">
-					<div class="rm-p1__movein-field">
-						<label class="rm-p1__movein-label" for="rm-p1-date">SELECT MOVE-IN DATE</label>
-						<select id="rm-p1-date" class="rm-p1__date-select" data-movein-select>
+					<div class="rm-p1__date-pill">
+						<svg class="rm-p1__date-icon" width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3.5" y="4.5" width="13" height="12" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M3.5 8.5h13M7 3v3m6-3v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+						<label class="rm-p1__movein-prefix" for="rm-p1-date">Move-in</label>
+						<select id="rm-p1-date" class="rm-p1__date-select" data-movein-select aria-label="Select move-in date">
 							<option value="12/14/2023" selected>12/14/2023</option>
 							<option value="01/01/2024">01/01/2024</option>
 							<option value="02/01/2024">02/01/2024</option>
@@ -66,21 +86,6 @@ const presets = [
 					</div>
 					<button type="button" class="rm-p1__apply-btn rm-press" data-apply-btn>
 						<span data-apply-label>Apply</span>
-					</button>
-				</div>
-
-				<div class="rm-p1__action-tray" role="group" aria-label="Unit leasing actions">
-					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Calling leasing office for APT 1301">
-						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5.5 3.5h2.6l1.2 3.2-1.7 1.2a9.2 9.2 0 0 0 4.5 4.5l1.2-1.7 3.2 1.2v2.6a1.5 1.5 0 0 1-1.5 1.5C8.5 16 4 11.5 4 5a1.5 1.5 0 0 1 1.5-1.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" /></svg>
-						<span>Call Now</span>
-					</button>
-					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Inquiry drawer opened for APT 1301">
-						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><rect x="3" y="4.5" width="14" height="11" rx="2" stroke="currentColor" stroke-width="1.4" /><path d="M3.5 6l6.5 4.5L16.5 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" /></svg>
-						<span>Contact</span>
-					</button>
-					<button type="button" class="rm-p1__action-card rm-press" data-toast-trigger="Shareable walkthrough link copied">
-						<svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="14.5" cy="5.5" r="2" stroke="currentColor" stroke-width="1.4" /><circle cx="5.5" cy="10" r="2" stroke="currentColor" stroke-width="1.4" /><circle cx="14.5" cy="14.5" r="2" stroke="currentColor" stroke-width="1.4" /><path d="M7.3 9.1l5.4-2.7M7.3 10.9l5.4 2.7" stroke="currentColor" stroke-width="1.4" /></svg>
-						<span>Share</span>
 					</button>
 				</div>
 			</div>
@@ -227,7 +232,10 @@ const presets = [
 		</div>
 
 		<!-- Subtle non-blocking toast -->
-		<div class="rm-p1__toast" data-toast role="status" aria-live="polite"></div>
+		<div class="rm-p1__toast" data-toast role="status" aria-live="polite">
+			<span class="rm-p1__toast-dot" aria-hidden="true"></span>
+			<span data-toast-text></span>
+		</div>
 	</div>
 </div>
 
@@ -286,6 +294,22 @@ const presets = [
 		const darkContrast = contrastRatio(baseLum, relLuminance(23, 23, 23));
 		const accentFg = whiteContrast >= darkContrast ? '#ffffff' : '#171717';
 
+		// Compute high-contrast CTA fill/foreground (always >= 4.6:1 WCAG AA across all presets)
+		let ctaBg = { ...base };
+		let ctaFg = '#ffffff';
+		if (baseLum >= 0.55) {
+			ctaFg = '#171717';
+		} else {
+			let ctaRatio = contrastRatio(1, relLuminance(ctaBg.r, ctaBg.g, ctaBg.b));
+			let ctaStep = 0;
+			while (ctaRatio < 4.6 && ctaStep < 22) {
+				ctaStep += 1;
+				ctaBg = mixRgb(base, dark, ctaStep * 0.04);
+				ctaRatio = contrastRatio(1, relLuminance(ctaBg.r, ctaBg.g, ctaBg.b));
+			}
+		}
+		const ctaHover = mixRgb(ctaBg, dark, 0.14);
+
 		// Iteratively darken text token until WCAG AA (>= 4.6:1) against soft tint
 		const tintLum = relLuminance(tint.r, tint.g, tint.b);
 		let textRgb = { ...base };
@@ -302,6 +326,9 @@ const presets = [
 			accentDark: rgbToHex(accentDark.r, accentDark.g, accentDark.b),
 			accentText: rgbToHex(textRgb.r, textRgb.g, textRgb.b),
 			accentFg,
+			ctaBg: rgbToHex(ctaBg.r, ctaBg.g, ctaBg.b),
+			ctaHover: rgbToHex(ctaHover.r, ctaHover.g, ctaHover.b),
+			ctaFg,
 			tint: rgbToHex(tint.r, tint.g, tint.b),
 			tintStrong: rgbToHex(tintStrong.r, tintStrong.g, tintStrong.b),
 			border: `rgba(${base.r}, ${base.g}, ${base.b}, 0.28)`,
@@ -315,14 +342,20 @@ const presets = [
 		const hexReadout = root.querySelector<HTMLElement>('[data-hex-readout]');
 		const contrastBadge = root.querySelector<HTMLElement>('[data-contrast-badge]');
 		const toast = root.querySelector<HTMLElement>('[data-toast]');
+		const toastText = root.querySelector<HTMLElement>('[data-toast-text]');
+		const headerActionBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-header-action]')];
 
 		let toastTimer: number | undefined;
-		const showToast = (msg: string) => {
-			if (!toast) return;
-			toast.textContent = msg;
+		const showToast = (msg: string, activeBtn?: HTMLButtonElement) => {
+			if (!toast || !toastText) return;
+			headerActionBtns.forEach((b) => b.classList.toggle('is-confirmed', b === activeBtn));
+			toastText.textContent = msg;
 			toast.classList.add('is-visible');
 			window.clearTimeout(toastTimer);
-			toastTimer = window.setTimeout(() => toast.classList.remove('is-visible'), 2200);
+			toastTimer = window.setTimeout(() => {
+				toast.classList.remove('is-visible');
+				headerActionBtns.forEach((b) => b.classList.remove('is-confirmed'));
+			}, 2200);
 		};
 
 		const applyHex = (hex: string, matchedPreset?: HTMLButtonElement) => {
@@ -331,6 +364,9 @@ const presets = [
 			root.style.setProperty('--rm-accent-dark', p.accentDark);
 			root.style.setProperty('--rm-accent-text', p.accentText);
 			root.style.setProperty('--rm-accent-fg', p.accentFg);
+			root.style.setProperty('--rm-cta-bg', p.ctaBg);
+			root.style.setProperty('--rm-cta-hover', p.ctaHover);
+			root.style.setProperty('--rm-cta-fg', p.ctaFg);
 			root.style.setProperty('--rm-tint', p.tint);
 			root.style.setProperty('--rm-tint-strong', p.tintStrong);
 			root.style.setProperty('--rm-border', p.border);
@@ -356,7 +392,7 @@ const presets = [
 			applyHex(colorInput.value);
 		});
 
-		// Apply button micro-interaction
+		// Apply button & Move-In Date micro-interactions
 		const applyBtn = root.querySelector<HTMLButtonElement>('[data-apply-btn]');
 		const applyLabel = root.querySelector<HTMLElement>('[data-apply-label]');
 		const moveinSelect = root.querySelector<HTMLSelectElement>('[data-movein-select]');
@@ -366,12 +402,19 @@ const presets = [
 			applyBtn.setAttribute('data-applied', String(applied));
 			if (applyLabel) applyLabel.textContent = applied ? 'Applied ✓' : 'Apply';
 			const dt = moveinSelect?.value ?? '12/14/2023';
-			showToast(applied ? `Application started for APT 1301 · Move-in ${dt}` : 'Application draft cleared');
+			showToast(applied ? `Application started · APT 1301 (${dt})` : 'Application draft cleared');
+		});
+
+		moveinSelect?.addEventListener('change', () => {
+			showToast(`Move-in date set to ${moveinSelect.value}`);
 		});
 
 		root.querySelectorAll<HTMLButtonElement>('[data-toast-trigger]').forEach((btn) => {
 			btn.addEventListener('click', () => {
-				showToast(btn.dataset.toastTrigger ?? '');
+				if (btn.dataset.headerAction === 'share' && navigator.clipboard?.writeText) {
+					navigator.clipboard.writeText(window.location.href).catch(() => {});
+				}
+				showToast(btn.dataset.toastTrigger ?? '', btn.dataset.headerAction ? btn : undefined);
 			});
 		});
 
@@ -572,26 +615,31 @@ const presets = [
 		padding: 1.5rem 1.5rem 1.35rem;
 	}
 
-	/* Slide 3A Apartment Header */
+	/* Slide 3A Apartment Header — Unified Slim Toolbar */
 	.rm-p1__header-card {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem;
-		padding: 0.75rem 0.9rem;
+		display: grid;
+		gap: 0.75rem;
+		padding: 0.85rem 1rem;
 		border-radius: 16px;
 		background: #ffffff;
 		box-shadow:
-			0 0 0 1px oklch(0 0 0 / 0.05),
+			0 0 0 1px oklch(0 0 0 / 0.055),
 			0 4px 14px -4px oklch(0 0 0 / 0.07);
 	}
 
 	.rm-p1__unit-left {
 		display: flex;
-		flex-wrap: wrap;
 		align-items: center;
+		justify-content: space-between;
 		gap: 0.9rem 1.25rem;
+		width: 100%;
+		min-width: 0;
+	}
+
+	.rm-p1__unit-lead {
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
 		min-width: 0;
 	}
 
@@ -601,11 +649,13 @@ const presets = [
 		justify-content: center;
 		width: 44px;
 		height: 44px;
+		margin-left: -0.35rem;
 		border: 0;
 		border-radius: 10px;
 		background: transparent;
 		color: var(--rm-accent-text);
 		cursor: pointer;
+		flex-shrink: 0;
 	}
 
 	.rm-p1__back:hover {
@@ -649,7 +699,8 @@ const presets = [
 	.rm-p1__specs {
 		display: grid;
 		grid-template-columns: repeat(2, auto);
-		gap: 0.35rem 1.15rem;
+		gap: 0.35rem 1.35rem;
+		justify-content: end;
 	}
 
 	.rm-p1__spec {
@@ -668,94 +719,178 @@ const presets = [
 
 	.rm-p1__unit-right {
 		display: flex;
-		flex-wrap: wrap;
-		align-items: stretch;
+		align-items: center;
 		gap: 0.5rem;
-		padding: 0.45rem;
+		width: 100%;
+		padding: 0.4rem 0.5rem;
 		border-radius: 12px;
 		background: var(--rm-tint);
-	}
-
-	.rm-p1__movein-box {
-		display: flex;
-		align-items: center;
-		gap: 0.75rem;
-		padding: 0.25rem 0.65rem 0.25rem 0.5rem;
-		border-right: 1px solid var(--rm-border);
-	}
-
-	.rm-p1__movein-field {
-		display: grid;
-		gap: 0.15rem;
-	}
-
-	.rm-p1__movein-label {
-		font-size: 0.625rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		color: var(--rm-accent-text);
-	}
-
-	.rm-p1__date-select {
-		appearance: none;
-		-webkit-appearance: none;
-		min-height: 44px;
-		padding: 0 32px 0.1rem 0;
-		border: 0;
-		border-bottom: 1.5px solid var(--rm-accent-text);
-		background-color: transparent;
-		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5L10 12l4.5-4.5' stroke='%232e3f42' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-		background-repeat: no-repeat;
-		background-position: right 6px center;
-		background-size: 13px 13px;
-		font: inherit;
-		font-size: 0.875rem;
-		font-weight: 500;
-		font-variant-numeric: tabular-nums;
-		color: #1c2b2d;
-		cursor: pointer;
-	}
-
-	.rm-p1__apply-btn {
-		min-height: 44px;
-		padding: 0 1.25rem;
-		border: 0;
-		border-radius: 999px;
-		background: var(--rm-accent);
-		color: var(--rm-accent-fg);
-		font-size: 0.8125rem;
-		font-weight: 600;
-		cursor: pointer;
-		white-space: nowrap;
-	}
-
-	.rm-p1__apply-btn:hover {
-		background: var(--rm-accent-dark);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--rm-accent) 14%, transparent);
 	}
 
 	.rm-p1__action-tray {
 		display: flex;
 		align-items: center;
 		gap: 0.4rem;
+		flex-shrink: 0;
 	}
 
-	.rm-p1__action-card {
-		display: flex;
-		flex-direction: column;
+	.rm-p1__action-pill {
+		position: relative;
+		display: inline-flex;
 		align-items: center;
 		justify-content: center;
-		gap: 0.2rem;
-		min-width: 64px;
-		min-height: 52px;
-		padding: 0.35rem 0.55rem;
+		gap: 0.38rem;
+		height: 36px;
+		padding: 0 0.78rem;
 		border: 0;
-		border-radius: 10px;
+		border-radius: 999px;
 		background: #ffffff;
+		color: #213134;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1;
+		white-space: nowrap;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.065),
+			0 1px 4px -1px oklch(0 0 0 / 0.08);
+		cursor: pointer;
+	}
+
+	.rm-p1__action-pill::after {
+		content: '';
+		position: absolute;
+		inset: -5px 0;
+	}
+
+	.rm-p1__action-pill svg {
 		color: var(--rm-accent-text);
+		flex-shrink: 0;
+	}
+
+	.rm-p1__action-pill.is-confirmed {
+		background: color-mix(in srgb, #ffffff 82%, var(--rm-tint-strong));
+		color: var(--rm-accent-text);
+		box-shadow:
+			0 0 0 1px color-mix(in srgb, var(--rm-accent) 42%, transparent),
+			0 2px 8px -2px color-mix(in srgb, var(--rm-accent) 22%, transparent);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.rm-p1__action-pill:hover {
+			background: color-mix(in srgb, #ffffff 88%, var(--rm-tint));
+			box-shadow:
+				0 0 0 1px color-mix(in srgb, var(--rm-accent) 28%, transparent),
+				0 2px 8px -2px oklch(0 0 0 / 0.1);
+		}
+	}
+
+	.rm-p1__toolbar-divider {
+		width: 1px;
+		height: 20px;
+		margin-inline: 0.3rem;
+		background: color-mix(in srgb, var(--rm-accent) 34%, transparent);
+		flex-shrink: 0;
+	}
+
+	.rm-p1__movein-box {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.5rem;
+		margin-left: auto;
+		min-width: 0;
+	}
+
+	.rm-p1__date-pill {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.38rem;
+		height: 36px;
+		padding-left: 0.72rem;
+		border-radius: 999px;
+		background: #ffffff;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.065),
+			0 1px 4px -1px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p1__date-pill:focus-within {
+		box-shadow:
+			0 0 0 1.5px var(--rm-accent),
+			0 2px 8px -2px oklch(0 0 0 / 0.1);
+	}
+
+	.rm-p1__date-icon {
+		color: var(--rm-accent-text);
+		flex-shrink: 0;
+	}
+
+	.rm-p1__movein-prefix {
 		font-size: 0.6875rem;
 		font-weight: 500;
-		box-shadow: 0 1px 3px oklch(0 0 0 / 0.06);
+		color: #5b6c70;
+		white-space: nowrap;
 		cursor: pointer;
+	}
+
+	.rm-p1__date-select {
+		appearance: none;
+		-webkit-appearance: none;
+		height: 44px;
+		margin-block: -4px;
+		padding: 0 32px 0 0.15rem;
+		border: 0;
+		border-radius: 0 999px 999px 0;
+		background-color: transparent;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M5.5 7.5L10 12l4.5-4.5' stroke='%232e3f42' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+		background-repeat: no-repeat;
+		background-position: right 12px center;
+		background-size: 13px 13px;
+		font: inherit;
+		font-size: 0.78rem;
+		font-weight: 600;
+		font-variant-numeric: tabular-nums;
+		color: #1c2b2d;
+		cursor: pointer;
+	}
+
+	.rm-p1__date-select:focus-visible {
+		outline: none;
+	}
+
+	.rm-p1__apply-btn {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		height: 36px;
+		padding: 0 1.2rem;
+		border: 0;
+		border-radius: 999px;
+		background: var(--rm-cta-bg);
+		color: var(--rm-cta-fg);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1;
+		white-space: nowrap;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.05),
+			0 3px 10px -3px color-mix(in srgb, var(--rm-cta-bg) 50%, transparent);
+		cursor: pointer;
+	}
+
+	.rm-p1__apply-btn::after {
+		content: '';
+		position: absolute;
+		inset: -5px 0;
+	}
+
+	.rm-p1__apply-btn:hover {
+		background: var(--rm-cta-hover);
 	}
 
 	/* Slide 3B 3D Viewport + Style This Room */
@@ -1091,14 +1226,22 @@ const presets = [
 		left: 50%;
 		bottom: 1rem;
 		z-index: 20;
-		padding: 0.5rem 0.9rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		max-width: calc(100% - 2rem);
+		padding: 0.48rem 0.9rem;
 		border-radius: 999px;
-		background: #1c2426;
+		background: rgba(19, 31, 34, 0.92);
 		color: #ffffff;
 		font-size: 0.75rem;
 		font-weight: 500;
+		white-space: nowrap;
+		box-shadow:
+			0 0 0 1px oklch(1 0 0 / 0.1),
+			0 8px 20px -4px oklch(0 0 0 / 0.26);
 		opacity: 0;
-		transform: translate(-50%, 8px);
+		transform: translate3d(-50%, 8px, 0) scale(0.96);
 		pointer-events: none;
 		transition:
 			opacity 180ms ease-out,
@@ -1107,7 +1250,15 @@ const presets = [
 
 	.rm-p1__toast.is-visible {
 		opacity: 1;
-		transform: translate(-50%, 0);
+		transform: translate3d(-50%, 0, 0) scale(1);
+	}
+
+	.rm-p1__toast-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: var(--rm-accent);
+		flex-shrink: 0;
 	}
 
 	@media (max-width: 900px) {
@@ -1124,28 +1275,69 @@ const presets = [
 		}
 	}
 
-	@media (max-width: 640px) {
+	@media (max-width: 680px) {
 		.rm-p1__canvas {
 			padding: 0.75rem;
 		}
 
-		.rm-p1__unit-right {
-			width: 100%;
-			justify-content: space-between;
+		.rm-p1__header-card {
+			padding: 0.75rem;
+			gap: 0.65rem;
 		}
 
-		.rm-p1__movein-box {
-			width: 100%;
-			justify-content: space-between;
-			border-right: 0;
-			border-bottom: 1px solid var(--rm-border);
-			padding: 0.25rem 0.25rem 0.6rem;
+		.rm-p1__unit-left {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0.6rem;
+		}
+
+		.rm-p1__specs {
+			justify-content: start;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.35rem 0.75rem;
+		}
+
+		.rm-p1__unit-right {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0.5rem;
+			padding: 0.45rem;
 		}
 
 		.rm-p1__action-tray {
 			width: 100%;
 			display: grid;
 			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 0.35rem;
+		}
+
+		.rm-p1__action-pill {
+			padding: 0 0.45rem;
+			font-size: 0.72rem;
+		}
+
+		.rm-p1__toolbar-divider {
+			width: 100%;
+			height: 1px;
+			margin: 0;
+		}
+
+		.rm-p1__movein-box {
+			width: 100%;
+			margin-left: 0;
+			justify-content: space-between;
+			gap: 0.45rem;
+		}
+
+		.rm-p1__date-pill {
+			flex: 1 1 auto;
+			min-width: 0;
+			justify-content: space-between;
+		}
+
+		.rm-p1__date-select {
+			flex: 1 1 auto;
+			min-width: 0;
 		}
 
 		.rm-p1__swatch-label {
