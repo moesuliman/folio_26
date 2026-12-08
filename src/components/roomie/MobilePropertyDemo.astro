@@ -9,18 +9,6 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 ---
 
 <div class="rm-stage rm-p2" data-roomie-mobile-demo>
-	<div class="rm-stage__bar">
-		<div class="rm-stage__eyebrow">
-			<span class="rm-stage__dot"></span>
-			<span>Interactive Prototype · Mobile Property Map, Filters &amp; 3D Walkthrough</span>
-		</div>
-		<div class="rm-p2__step-pills" role="group" aria-label="Jump to mobile prototype state">
-			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="map" aria-pressed="true">1. Map &amp; Units</button>
-			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="filters" aria-pressed="false">2. Search Filters</button>
-			<button type="button" class="rm-p2__step-pill rm-press" data-jump-state="unit" aria-pressed="false">3. 3D Walkthrough</button>
-		</div>
-	</div>
-
 	<div class="rm-p2__layout">
 		<div class="rm-p2__phone-wrap">
 			<div class="rm-iphone">
@@ -361,26 +349,11 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 			</div>
 		</div>
 
-		<!-- Editorial Interaction Guide beside iPhone on desktop -->
-		<aside class="rm-p2__guide" aria-label="Prototype walkthrough notes">
-			<div class="rm-p2__guide-card" data-guide-card="map" data-active="true">
-				<span class="rm-p2__guide-num">01</span>
-				<h3>Spatial Map &amp; List Toggle</h3>
-				<p>Tap any highlighted teal unit on the building floorplan, swipe the bottom unit strip, or flip between <strong>Map View</strong> and <strong>List View</strong>.</p>
-			</div>
-
-			<div class="rm-p2__guide-card" data-guide-card="filters" data-active="false">
-				<span class="rm-p2__guide-num">02</span>
-				<h3>Live-Count Search Filters</h3>
-				<p>Tap the top filter pill to toggle bedroom chips, max rent, move-in timing, and square footage. The CTA updates live with matching unit counts before closing.</p>
-			</div>
-
-			<div class="rm-p2__guide-card" data-guide-card="unit" data-active="false">
-				<span class="rm-p2__guide-num">03</span>
-				<h3>3D Walkthrough &amp; Style Sheet</h3>
-				<p>Open any unit card to step into <strong>Unit 5000</strong>. Switch between 2D/3D, change room focus, and tap or drag up the <strong>Style this room</strong> sheet to audition 12-piece layouts.</p>
-			</div>
-		</aside>
+		<div class="rm-dock" role="group" aria-label="Mobile view">
+			<button type="button" class="rm-dock__btn rm-press" data-jump-state="map" aria-pressed="true">Map</button>
+			<button type="button" class="rm-dock__btn rm-press" data-jump-state="filters" aria-pressed="false">Filters</button>
+			<button type="button" class="rm-dock__btn rm-press" data-jump-state="unit" aria-pressed="false">3D</button>
+		</div>
 	</div>
 </div>
 
@@ -470,7 +443,6 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		const wtToastEl = root.querySelector<HTMLElement>('[data-wt-toast-el]');
 
 		const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-jump-state]')];
-		const guideCards = [...root.querySelectorAll<HTMLElement>('[data-guide-card]')];
 
 		const getMatching = () =>
 			UNITS.filter((u) => {
@@ -494,9 +466,6 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		const syncStepIndicators = () => {
 			const activeStep = state.walkthroughOpen ? 'unit' : state.filtersOpen ? 'filters' : 'map';
 			jumpBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.jumpState === activeStep)));
-			guideCards.forEach((c) => {
-				c.dataset.active = String(c.dataset.guideCard === activeStep);
-			});
 		};
 
 		const renderPreview = () => {
@@ -827,9 +796,6 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		};
 
 		jumpBtns.forEach((btn) => btn.addEventListener('click', () => jumpTo(btn.dataset.jumpState ?? 'map')));
-		guideCards.forEach((card) => {
-			card.addEventListener('click', () => jumpTo(card.dataset.guideCard ?? 'map'));
-		});
 
 		renderUnits();
 		syncOverlays();
@@ -838,40 +804,16 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 </script>
 
 <style>
-	.rm-p2__step-pills {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.375rem;
-	}
-
-	.rm-p2__step-pill {
-		min-height: 44px;
-		padding: 0 0.75rem;
-		border: 1px solid oklch(0 0 0 / 0.08);
-		border-radius: 999px;
-		background: #ffffff;
-		color: var(--color-fg);
-		font-size: 0.75rem;
-		font-weight: 500;
-		cursor: pointer;
-	}
-
-	.rm-p2__step-pill[aria-pressed='true'] {
-		border-color: #171717;
-		background: #171717;
-		color: #ffffff;
-	}
-
 	.rm-p2__layout {
-		display: grid;
-		grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
-		gap: 2rem;
+		display: flex;
+		flex-direction: column;
 		align-items: center;
-		padding: 1.75rem 1.5rem;
-		background: #f3f5f4;
+		gap: 1.5rem;
+		padding: 2.5rem 1.25rem 2rem;
 	}
 
 	.rm-p2__phone-wrap {
+		width: 100%;
 		display: flex;
 		justify-content: center;
 	}
@@ -1804,57 +1746,9 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		color: #008d89;
 	}
 
-	/* Editorial Guide Rail on Desktop */
-	.rm-p2__guide {
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.rm-p2__guide-card {
-		padding: 1rem 1.1rem;
-		border-radius: 12px;
-		background: rgba(255, 255, 255, 0.7);
-		border: 1px solid oklch(0 0 0 / 0.06);
-		cursor: pointer;
-		transition:
-			background-color 180ms ease-out,
-			border-color 180ms ease-out,
-			transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
-	}
-
-	.rm-p2__guide-card[data-active='true'] {
-		background: #ffffff;
-		border-color: #00aca8;
-		box-shadow: 0 4px 14px -6px oklch(0 0 0 / 0.1);
-	}
-
-	.rm-p2__guide-num {
-		display: inline-block;
-		font-size: 0.6875rem;
-		font-weight: 600;
-		font-variant-numeric: tabular-nums;
-		color: #008e8a;
-		margin-bottom: 0.25rem;
-	}
-
-	.rm-p2__guide-card h3 {
-		margin: 0 0 0.3rem;
-		font-size: 0.9375rem;
-		font-weight: 600;
-		color: var(--color-headings);
-	}
-
-	.rm-p2__guide-card p {
-		margin: 0;
-		font-size: 0.8125rem;
-		line-height: 1.5;
-		color: var(--color-fg);
-	}
-
 	@media (max-width: 860px) {
 		.rm-p2__layout {
-			grid-template-columns: 1fr;
-			padding: 1.25rem 0.75rem;
+			padding: 1.5rem 0.75rem 1.35rem;
 			gap: 1.25rem;
 		}
 	}

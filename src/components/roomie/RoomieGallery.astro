@@ -10,209 +10,128 @@ import bannerDeliveryImg from '../../content/projects/product/roomie/images/gall
 ---
 
 <div class="rm-gallery">
-	<!-- Desktop Source Screens -->
-	<figure class="rm-gallery__frame">
-		<div class="rm-gallery__chrome" aria-hidden="true">
-			<span></span><span></span><span></span>
-			<small>Roomie · Multifamily Property Web Embed</small>
-		</div>
+	<div class="rm-stage rm-gallery__studio-desktop">
 		<Image
 			src={desktopMapImg}
-			alt="Roomie multifamily desktop web embed with property map, unit list, filter bar, and 3D unit preview card"
+			alt="Roomie multifamily property map and unit explorer"
 			widths={[720, 1080, 1440]}
 			sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
 			format="webp"
 			loading="lazy"
 			class="rm-gallery__desktop-img"
 		/>
-		<figcaption class="rm-caption">
-			Desktop multifamily web embed: interactive site plan, floor &amp; availability filters, unit list with 3D thumbnails, and floating 3D walkthrough callouts.
-		</figcaption>
-	</figure>
+	</div>
 
-	<figure class="rm-gallery__frame">
-		<div class="rm-gallery__chrome" aria-hidden="true">
-			<span></span><span></span><span></span>
-			<small>Roomie · University Student Split-Pane Shop &amp; 3D Dorm Builder</small>
-		</div>
+	<div class="rm-stage rm-gallery__studio-desktop">
 		<Image
 			src={desktopUniShopImg}
-			alt="Roomie university student desktop web app pairing the dorm product catalog with a live 3D dorm room builder"
+			alt="Roomie university student split-pane dorm shop and 3D room builder"
 			widths={[720, 1080, 1440]}
 			sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
 			format="webp"
 			loading="lazy"
 			class="rm-gallery__desktop-img"
 		/>
-		<figcaption class="rm-caption">
-			University student desktop web app: split-screen catalog and live 3D dorm builder where items can be dropped, rotated, duplicated, and added to cart in context.
-		</figcaption>
-	</figure>
+	</div>
 
-	<!-- Mobile University Story Sequence (2-up matching iPhone frames) -->
-	<div class="rm-gallery__phones-stage">
+	<div class="rm-stage rm-gallery__phones-stage">
 		<div class="rm-gallery__phones-grid">
-			<figure class="rm-gallery__phone-item">
-				<div class="rm-iphone rm-gallery__iphone">
-					<div class="rm-iphone__screen rm-gallery__phone-screen">
-						<Image
-							src={mobileRoomsHomeImg}
-							alt="Roomie mobile Rooms home dashboard with dorm room cards, essentials checklist banner, and bottom navigation"
-							widths={[400, 720]}
-							sizes="(max-width: 720px) 85vw, 320px"
-							format="webp"
-							loading="lazy"
-						/>
-					</div>
+			<div class="rm-iphone rm-gallery__iphone">
+				<div class="rm-iphone__screen rm-gallery__phone-screen">
+					<Image
+						src={mobileRoomsHomeImg}
+						alt="Roomie mobile Rooms home dashboard"
+						widths={[400, 720]}
+						sizes="(max-width: 720px) 85vw, 310px"
+						format="webp"
+						loading="lazy"
+					/>
 				</div>
-				<figcaption class="rm-caption">
-					<strong>Rooms Home Hub:</strong> Logged-in mobile dashboard surfacing assigned dorm layouts, quick entry into 3D editing, and the move-in essentials checklist.
-				</figcaption>
-			</figure>
+			</div>
 
-			<figure class="rm-gallery__phone-item">
-				<div class="rm-iphone rm-gallery__iphone">
-					<div class="rm-iphone__screen rm-gallery__phone-screen rm-gallery__phone-screen--preview">
-						<Image
-							src={mobileRoomPreviewImg}
-							alt="Roomie mobile 3D Room Preview editor showing selected lamps, object manipulation toolbar, and room product tray"
-							widths={[400, 720]}
-							sizes="(max-width: 720px) 85vw, 320px"
-							format="webp"
-							loading="lazy"
-						/>
-					</div>
+			<div class="rm-iphone rm-gallery__iphone">
+				<div class="rm-iphone__screen rm-gallery__phone-screen">
+					<Image
+						src={mobileRoomPreviewImg}
+						alt="Roomie mobile 3D Room Preview editor"
+						widths={[400, 720]}
+						sizes="(max-width: 720px) 85vw, 310px"
+						format="webp"
+						loading="lazy"
+					/>
 				</div>
-				<figcaption class="rm-caption">
-					<strong>Room Preview 3D Editor:</strong> Touch-first object manipulation bar (info, duplicate, rotate) paired with a scrollable tray of placed items in the room.
-				</figcaption>
-			</figure>
+			</div>
 		</div>
 	</div>
 
-	<!-- Captioned System & Merchandising Strips -->
 	<div class="rm-gallery__strips">
-		<figure class="rm-gallery__strip-card">
-			<div class="rm-gallery__icon-wrap">
-				<Image
-					src={iconStripImg}
-					alt="Custom Roomie university dorm shopping category iconography strip"
-					widths={[640, 1080]}
-					sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
-					format="webp"
-					loading="lazy"
-				/>
-			</div>
-			<figcaption class="rm-caption">
-				Custom category iconography built for the student catalog: Bundles, Furniture, Bedding, Closet, Decor, Wall Decor, Lighting, Kitchenware, Storage, and Rugs.
-			</figcaption>
-		</figure>
+		<div class="rm-gallery__icon-wrap">
+			<Image
+				src={iconStripImg}
+				alt="Roomie university dorm shopping category iconography"
+				widths={[640, 1080]}
+				sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
+				format="webp"
+				loading="lazy"
+			/>
+		</div>
 
-		<figure class="rm-gallery__strip-card">
-			<div class="rm-gallery__banners-grid">
-				<Image
-					src={bannerChecklistImg}
-					alt="Roomie Dorm Checklist illustrated promo banner"
-					widths={[480, 720]}
-					sizes="(max-width: 720px) 100vw, 48vw"
-					format="webp"
-					loading="lazy"
-				/>
-				<Image
-					src={bannerDeliveryImg}
-					alt="In Room Delivery is Available illustrated promo banner"
-					widths={[480, 720]}
-					sizes="(max-width: 720px) 100vw, 48vw"
-					format="webp"
-					loading="lazy"
-				/>
-			</div>
-			<figcaption class="rm-caption">
-				Inline merchandising banners highlighting the move-in dorm checklist and campus in-room delivery fulfillment.
-			</figcaption>
-		</figure>
+		<div class="rm-gallery__banners-grid">
+			<Image
+				src={bannerChecklistImg}
+				alt="Roomie Dorm Checklist promo banner"
+				widths={[480, 720]}
+				sizes="(max-width: 720px) 100vw, 48vw"
+				format="webp"
+				loading="lazy"
+			/>
+			<Image
+				src={bannerDeliveryImg}
+				alt="In Room Delivery promo banner"
+				widths={[480, 720]}
+				sizes="(max-width: 720px) 100vw, 48vw"
+				format="webp"
+				loading="lazy"
+			/>
+		</div>
 	</div>
 </div>
 
 <style>
 	.rm-gallery {
 		display: grid;
-		gap: var(--space-5);
+		gap: var(--space-4);
 	}
 
-	.rm-gallery__frame {
-		margin: 0;
-		display: grid;
-		gap: 0;
-	}
-
-	.rm-gallery__chrome {
-		display: flex;
-		align-items: center;
-		gap: 0.4rem;
-		padding: 0.65rem 0.95rem;
-		background: #ffffff;
-		border: 1px solid oklch(0 0 0 / 0.07);
-		border-bottom: 0;
-		border-top-left-radius: 12px;
-		border-top-right-radius: 12px;
-	}
-
-	.rm-gallery__chrome span {
-		width: 9px;
-		height: 9px;
-		border-radius: 999px;
-		background: #dedede;
-	}
-
-	.rm-gallery__chrome small {
-		margin-left: 0.45rem;
-		font-size: 0.72rem;
-		font-weight: 500;
-		color: var(--color-muted);
+	.rm-gallery__studio-desktop {
+		padding: 1.5rem;
 	}
 
 	.rm-gallery__desktop-img {
 		width: 100%;
 		height: auto;
 		display: block;
-		border-radius: 0 0 12px 12px !important;
-		border: 1px solid oklch(0 0 0 / 0.07);
-		outline: none !important;
+		border-radius: 12px !important;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.06),
+			0 12px 32px -12px oklch(0 0 0 / 0.12);
 	}
 
-	/* Mobile 2-up iPhone Story Sequence */
 	.rm-gallery__phones-stage {
-		padding: 2rem 1.25rem;
-		border-radius: 14px;
-		background: #ffffff;
-		box-shadow: 0 0 0 1px oklch(0 0 0 / 0.06);
+		padding: 2.5rem 1.5rem;
 	}
 
 	.rm-gallery__phones-grid {
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 2rem;
-		align-items: start;
-		max-width: 48rem;
+		gap: 2.25rem;
+		align-items: center;
+		max-width: 46rem;
 		margin-inline: auto;
 	}
 
-	.rm-gallery__phone-item {
-		margin: 0;
-		display: grid;
-		justify-items: center;
-		gap: 0.85rem;
-	}
-
-	.rm-gallery__phone-item .rm-caption {
-		margin: 0;
-		text-align: center;
-		max-width: 20rem;
-	}
-
 	.rm-gallery__iphone {
-		max-width: 296px;
+		max-width: 300px;
 	}
 
 	.rm-gallery__phone-screen {
@@ -226,25 +145,17 @@ import bannerDeliveryImg from '../../content/projects/product/roomie/images/gall
 		object-fit: cover;
 		object-position: left top;
 		display: block;
-		outline: none !important;
 		border-radius: 0 !important;
 	}
 
-	/* Strips */
 	.rm-gallery__strips {
 		display: grid;
 		gap: var(--space-4);
 	}
 
-	.rm-gallery__strip-card {
-		margin: 0;
-		display: grid;
-		gap: 0.25rem;
-	}
-
 	.rm-gallery__icon-wrap {
-		padding: 1.1rem;
-		border-radius: 12px;
+		padding: 1.25rem;
+		border-radius: 14px;
 		background: #5b6a64;
 		box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.08);
 	}
@@ -273,8 +184,12 @@ import bannerDeliveryImg from '../../content/projects/product/roomie/images/gall
 	}
 
 	@media (max-width: 760px) {
+		.rm-gallery__studio-desktop {
+			padding: 0.75rem;
+		}
+
 		.rm-gallery__phones-stage {
-			padding: 1.35rem 0.85rem;
+			padding: 1.5rem 0.85rem;
 		}
 
 		.rm-gallery__phones-grid,

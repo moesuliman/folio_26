@@ -1,76 +1,54 @@
-/* Shared editorial framing and motion primitives for the Roomie case study */
+/* Studio canvas, floating control dock, and motion primitives for Roomie */
 
 .rm-stage {
-	background: #ffffff;
-	border-radius: 14px;
-	box-shadow:
-		0 0 0 1px oklch(0 0 0 / 0.06),
-		0 2px 6px -2px oklch(0 0 0 / 0.05),
-		0 10px 24px -8px oklch(0 0 0 / 0.04);
+	background: radial-gradient(ellipse 85% 65% at 50% 38%, #fbfbf9 0%, #f1f1ee 100%);
+	border-radius: 16px;
+	border: 1px solid oklch(0 0 0 / 0.055);
 	overflow: hidden;
 }
 
-.rm-stage__bar {
-	display: flex;
+/* Quiet floating control dock centered below live prototypes */
+.rm-dock {
+	display: inline-flex;
 	flex-wrap: wrap;
 	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem 1rem;
-	padding: 0.875rem 1.125rem;
-	background: var(--palette-50);
-	border-bottom: 1px solid oklch(0 0 0 / 0.06);
+	justify-content: center;
+	gap: 0.25rem;
+	padding: 4px;
+	border-radius: 999px;
+	background: oklch(0 0 0 / 0.05);
 }
 
-.rm-stage__eyebrow {
+.rm-dock__btn {
 	display: inline-flex;
 	align-items: center;
-	gap: 0.45rem;
-	font-size: 0.75rem;
-	font-weight: 500;
-	letter-spacing: -0.01em;
-	color: var(--color-muted);
-}
-
-.rm-stage__dot {
-	width: 7px;
-	height: 7px;
+	justify-content: center;
+	gap: 0.4rem;
+	min-height: 44px;
+	padding: 0 0.95rem;
+	border: 0;
 	border-radius: 999px;
-	background: #00aca8;
-	flex-shrink: 0;
-}
-
-.rm-stage__hint {
-	font-size: 0.75rem;
+	background: transparent;
 	color: var(--color-muted);
-	margin: 0;
-}
-
-.rm-caption {
-	margin: 0.625rem 0 0;
-	font-size: 0.8125rem;
-	line-height: 1.45;
-	color: var(--color-muted);
-	max-width: var(--prose-width);
-}
-
-.rm-lead {
-	margin: 0;
-	font-size: 0.9375rem;
-	line-height: 1.55;
-	color: var(--color-fg);
-	max-width: var(--prose-width);
-	text-wrap: pretty;
-}
-
-.rm-todo {
-	display: inline-block;
-	font-size: 0.75rem;
+	font-size: 0.78rem;
 	font-weight: 500;
-	padding: 0.12rem 0.45rem;
-	border-radius: 6px;
-	background: color-mix(in srgb, #d45484 10%, var(--palette-100));
-	color: #8c2d52;
-	vertical-align: baseline;
+	cursor: pointer;
+	transition:
+		color 160ms ease-out,
+		background-color 160ms ease-out,
+		transform 160ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.rm-dock__btn:hover {
+	color: var(--color-headings);
+}
+
+.rm-dock__btn[aria-pressed='true'] {
+	background: #ffffff;
+	color: var(--color-headings);
+	box-shadow:
+		0 1px 2px oklch(0 0 0 / 0.07),
+		0 0 0 1px oklch(0 0 0 / 0.04);
 }
 
 /* Override content.css generic img outline inside interactive UI prototypes */
@@ -95,7 +73,7 @@
 	outline-offset: 2px;
 }
 
-/* Crisp hardware iPhone frame used for Prototype 2 and mobile gallery screens */
+/* Crisp hardware iPhone frame used for Mobile prototype and gallery screens */
 .rm-iphone {
 	position: relative;
 	width: 100%;
@@ -105,9 +83,9 @@
 	border-radius: 44px;
 	background: #1a1b1d;
 	box-shadow:
-		0 0 0 1px oklch(0 0 0 / 0.16),
-		0 18px 40px -14px oklch(0 0 0 / 0.22),
-		inset 0 0 0 1.5px oklch(1 0 0 / 0.12);
+		0 0 0 1px oklch(0 0 0 / 0.14),
+		0 22px 46px -16px oklch(0 0 0 / 0.22),
+		inset 0 0 0 1.5px oklch(1 0 0 / 0.11);
 }
 
 .rm-iphone__screen {

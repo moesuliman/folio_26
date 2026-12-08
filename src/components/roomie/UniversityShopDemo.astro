@@ -154,21 +154,6 @@ const categories = [
 ---
 
 <div class="rm-stage rm-p3" data-roomie-shop-demo>
-	<div class="rm-stage__bar">
-		<div class="rm-stage__eyebrow">
-			<span class="rm-stage__dot"></span>
-			<span>Interactive Prototype · University Dorm Shop, Cart &amp; Delivery Tiers</span>
-		</div>
-		<div class="rm-p3__bar-badges">
-			<span class="rm-p3__stat-pill">
-				Wishlist <strong data-wishlist-count>12</strong>
-			</span>
-			<span class="rm-p3__stat-pill rm-p3__stat-pill--cart">
-				Cart <strong data-cart-count>2</strong>
-			</span>
-		</div>
-	</div>
-
 	<div class="rm-p3__shell">
 		<!-- Left Rail (Slide 5A) -->
 		<nav class="rm-p3__rail" aria-label="Roomie University navigation">
@@ -683,31 +668,10 @@ const categories = [
 </script>
 
 <style>
-	.rm-p3__bar-badges {
-		display: flex;
-		align-items: center;
-		gap: 0.5rem;
+	.rm-p3 {
+		padding: 1.25rem;
 	}
 
-	.rm-p3__stat-pill {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.35rem;
-		padding: 0.3rem 0.65rem;
-		border-radius: 999px;
-		background: #eaf7f7;
-		color: #007470;
-		font-size: 0.75rem;
-		font-weight: 500;
-		font-variant-numeric: tabular-nums;
-	}
-
-	.rm-p3__stat-pill--cart {
-		background: #fff3e6;
-		color: #b45309;
-	}
-
-	.rm-p3__stat-pill strong,
 	.rm-p3__rail-badge {
 		display: inline-block;
 		transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -733,6 +697,11 @@ const categories = [
 		display: grid;
 		grid-template-columns: 74px minmax(0, 1.3fr) minmax(290px, 0.92fr);
 		background: #ffffff;
+		border-radius: 14px;
+		overflow: hidden;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.06),
+			0 12px 32px -12px oklch(0 0 0 / 0.1);
 	}
 
 	/* Left Icon Rail */
@@ -1377,6 +1346,10 @@ const categories = [
 	}
 
 	@media (max-width: 640px) {
+		.rm-p3 {
+			padding: 0.65rem;
+		}
+
 		.rm-p3__catalog,
 		.rm-p3__checkout {
 			padding: 0.85rem;
