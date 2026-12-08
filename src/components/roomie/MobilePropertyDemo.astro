@@ -263,10 +263,33 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 								</div>
 							</div>
 
-							<div class="rm-p2__unit-actions">
-								<button type="button" class="rm-p2__pill-primary rm-press" data-wt-toast="Application started">Apply Now</button>
-								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-toast="Calling leasing team">Call</button>
-								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-toast="Message thread opened">Message</button>
+							<div class="rm-p2__unit-actions" role="group" aria-label="Unit actions">
+								<button type="button" class="rm-p2__pill-primary rm-press" data-wt-action="apply">
+									<svg class="rm-p2__action-icon" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+										<path d="M13.5 3.5l3 3-8.5 8.5H5v-3l8.5-8.5Z" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+										<path d="M4.5 17h11" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+									</svg>
+									<span>Apply Now</span>
+								</button>
+								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-action="call">
+									<svg class="rm-p2__action-icon" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+										<path d="M4.5 4.75c0-.69.56-1.25 1.25-1.25h2.1c.58 0 1.08.4 1.21.97l.55 2.4c.12.53-.1 1.07-.56 1.36l-1.18.74a9.2 9.2 0 0 0 3.16 3.16l.74-1.18c.29-.46.83-.68 1.36-.56l2.4.55c.57.13.97.63.97 1.21v2.1c0 .69-.56 1.25-1.25 1.25h-.75C8.56 15.5 4.5 11.44 4.5 6.5v-1.75Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+									<span>Call</span>
+								</button>
+								<button type="button" class="rm-p2__pill-ghost rm-press" data-wt-action="message">
+									<svg class="rm-p2__action-icon" width="13" height="13" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+										<rect x="3" y="4.75" width="14" height="10.5" rx="1.8" stroke="currentColor" stroke-width="1.6"/>
+										<path d="M3.6 6.2 10 10.7l6.4-4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+									<span>Message</span>
+								</button>
+								<button type="button" class="rm-p2__pill-icon rm-press" data-wt-action="share" aria-label="Share unit">
+									<svg width="14" height="14" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+										<path d="M10 3.5v8.5M6.8 6.7L10 3.5l3.2 3.2" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+										<path d="M5 10.5v4.5a1.5 1.5 0 0 0 1.5 1.5h7a1.5 1.5 0 0 0 1.5-1.5v-4.5" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+									</svg>
+								</button>
 							</div>
 						</div>
 
@@ -306,7 +329,10 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 								</div>
 							</div>
 
-							<div class="rm-p2__wt-toast" data-wt-toast-el role="status" aria-live="polite"></div>
+							<div class="rm-p2__wt-toast" data-wt-toast-el role="status" aria-live="polite">
+								<span class="rm-p2__wt-toast-dot" aria-hidden="true"></span>
+								<span data-wt-toast-text></span>
+							</div>
 						</div>
 
 						<!-- Draggable / Tappable "Style this room" Bottom Sheet (Slide 4F) -->
@@ -441,6 +467,8 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		const sheetHint = root.querySelector<HTMLElement>('[data-style-sheet-hint]');
 		const wtStyleBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-wt-style]')];
 		const wtToastEl = root.querySelector<HTMLElement>('[data-wt-toast-el]');
+		const wtToastText = root.querySelector<HTMLElement>('[data-wt-toast-text]');
+		const wtActionBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-wt-action]')];
 
 		const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-jump-state]')];
 
@@ -481,12 +509,23 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 			if (pvSpecs) pvSpecs.textContent = `${unit.beds === 0 ? 'Studio' : `${unit.beds} Bed`} · ${unit.baths} Bath · ${unit.sqft.toLocaleString()} sq. ft.`;
 		};
 
+		const getActiveUnitLabel = () =>
+			state.walkthroughUnitId === '2223' ? 'Unit 5000' : `Unit ${state.walkthroughUnitId}`;
+
+		let wtTimer: number | undefined;
+		const clearWalkthroughFeedback = () => {
+			window.clearTimeout(wtTimer);
+			wtToastEl?.classList.remove('is-visible');
+			wtActionBtns.forEach((b) => b.classList.remove('is-confirmed'));
+		};
+
 		const openWalkthrough = (unitId: string) => {
 			const unit = UNITS.find((u) => u.id === unitId) ?? UNITS[0];
 			state.walkthroughUnitId = unit.id;
 			state.walkthroughOpen = true;
 			state.filtersOpen = false;
-			if (wtTitle) wtTitle.textContent = unit.id === '2223' ? 'Unit 5000' : `Unit ${unit.id}`;
+			clearWalkthroughFeedback();
+			if (wtTitle) wtTitle.textContent = getActiveUnitLabel();
 			if (wtPrice) wtPrice.textContent = `$${unit.price.toLocaleString()}`;
 			if (wtAvail) wtAvail.textContent = unit.avail;
 			if (wtSpecs) wtSpecs.textContent = `${unit.beds === 0 ? 'Studio' : `${unit.beds} Bed`} · ${unit.baths} Bath · ${unit.sqft.toLocaleString()} sq. ft.`;
@@ -768,15 +807,31 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 			setSheetExpanded(!state.sheetExpanded);
 		});
 
-		// Walkthrough inline toast
-		let wtTimer: number | undefined;
-		root.querySelectorAll<HTMLButtonElement>('[data-wt-toast]').forEach((btn) => {
+		// Walkthrough inline action feedback
+		wtActionBtns.forEach((btn) => {
 			btn.addEventListener('click', () => {
-				if (!wtToastEl) return;
-				wtToastEl.textContent = btn.dataset.wtToast ?? '';
+				if (!wtToastEl || !wtToastText) return;
+				const unitLabel = getActiveUnitLabel();
+				const action = btn.dataset.wtAction ?? '';
+				const messages: Record<string, string> = {
+					apply: `Application started · ${unitLabel}`,
+					call: `Calling leasing office · ${unitLabel}`,
+					message: `Message sent to leasing · ${unitLabel}`,
+					share: `Unit link copied · ${unitLabel}`,
+				};
+				const msg = messages[action];
+				if (!msg) return;
+				if (action === 'share' && navigator.clipboard?.writeText) {
+					navigator.clipboard.writeText(window.location.href).catch(() => {});
+				}
+				wtActionBtns.forEach((b) => b.classList.toggle('is-confirmed', b === btn));
+				wtToastText.textContent = msg;
 				wtToastEl.classList.add('is-visible');
 				window.clearTimeout(wtTimer);
-				wtTimer = window.setTimeout(() => wtToastEl.classList.remove('is-visible'), 2000);
+				wtTimer = window.setTimeout(() => {
+					wtToastEl.classList.remove('is-visible');
+					btn.classList.remove('is-confirmed');
+				}, 2200);
 			});
 		});
 
@@ -1407,6 +1462,7 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 
 	/* Layer 3: 3D Unit Walkthrough (Slide 4C + 4F) */
 	.rm-p2__unit-screen {
+		--rm-p2-rail: 0.75rem;
 		position: absolute;
 		inset: 0;
 		padding-top: 48px;
@@ -1428,14 +1484,16 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		position: relative;
 		z-index: 4;
 		display: grid;
-		gap: 0.55rem;
-		padding: 0.3rem 0.75rem 0.65rem;
+		gap: 0.5rem;
+		padding: 0.3rem var(--rm-p2-rail) 0.6rem;
 	}
 
 	.rm-p2__unit-card {
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
+		width: 100%;
+		margin: 0;
 		padding: 0.45rem 0.75rem 0.45rem 0.25rem;
 		border-radius: 16px;
 		background: #ffffff;
@@ -1487,35 +1545,124 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 
 	.rm-p2__unit-actions {
 		display: flex;
-		gap: 0.4rem;
+		align-items: center;
+		gap: 0.375rem;
+		width: 100%;
+		margin: 0;
 	}
 
 	.rm-p2__pill-primary,
-	.rm-p2__pill-ghost {
+	.rm-p2__pill-ghost,
+	.rm-p2__pill-icon {
 		position: relative;
-		min-height: 44px;
-		padding: 0 0.85rem;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.3rem;
+		height: 36px;
 		border: 0;
 		border-radius: 999px;
-		font-size: 0.72rem;
+		font-size: 0.7rem;
 		font-weight: 600;
+		letter-spacing: -0.01em;
+		line-height: 1;
+		white-space: nowrap;
 		cursor: pointer;
+		transition:
+			transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
+			opacity 150ms ease-out;
+	}
+
+	.rm-p2__pill-primary::after,
+	.rm-p2__pill-ghost::after {
+		content: '';
+		position: absolute;
+		inset: -5px 0;
+	}
+
+	.rm-p2__pill-icon::after {
+		content: '';
+		position: absolute;
+		inset: -5px -5px;
+	}
+
+	.rm-p2__pill-primary:active,
+	.rm-p2__pill-ghost:active,
+	.rm-p2__pill-icon:active {
+		transform: scale(0.97);
+	}
+
+	.rm-p2__action-icon {
+		flex-shrink: 0;
 	}
 
 	.rm-p2__pill-primary {
+		flex: 1 1 auto;
+		min-width: 0;
+		padding: 0 0.7rem;
 		background: #00aca8;
 		color: #ffffff;
 		box-shadow:
-			0 0 0 1px oklch(0 0 0 / 0.04),
-			0 3px 10px -3px rgba(0, 172, 168, 0.38);
+			0 0 0 1px oklch(0 0 0 / 0.045),
+			0 3px 10px -3px rgba(0, 172, 168, 0.42);
+	}
+
+	.rm-p2__pill-primary.is-confirmed {
+		background: #00928e;
+		box-shadow:
+			0 0 0 1px rgba(0, 146, 142, 0.35),
+			0 4px 12px -3px rgba(0, 172, 168, 0.48);
 	}
 
 	.rm-p2__pill-ghost {
+		flex: 0 0 auto;
+		padding: 0 0.65rem;
 		background: #ffffff;
 		color: #2c3b3e;
 		box-shadow:
-			0 0 0 1px oklch(0 0 0 / 0.055),
-			0 2px 6px -2px oklch(0 0 0 / 0.07);
+			0 0 0 1px oklch(0 0 0 / 0.065),
+			0 2px 6px -2px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p2__pill-ghost .rm-p2__action-icon {
+		color: #00aca8;
+	}
+
+	.rm-p2__pill-icon {
+		flex: 0 0 36px;
+		width: 36px;
+		padding: 0;
+		background: #ffffff;
+		color: #3d4c50;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.065),
+			0 2px 6px -2px oklch(0 0 0 / 0.08);
+	}
+
+	.rm-p2__pill-ghost.is-confirmed,
+	.rm-p2__pill-icon.is-confirmed {
+		background: #eefaf9;
+		color: #007d79;
+		box-shadow:
+			0 0 0 1px rgba(0, 172, 168, 0.34),
+			0 3px 8px -2px rgba(0, 172, 168, 0.16);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.rm-p2__pill-primary:hover {
+			background: #009b97;
+			box-shadow:
+				0 0 0 1px oklch(0 0 0 / 0.05),
+				0 4px 12px -3px rgba(0, 172, 168, 0.48);
+		}
+
+		.rm-p2__pill-ghost:hover,
+		.rm-p2__pill-icon:hover {
+			background: #f3fbfa;
+			box-shadow:
+				0 0 0 1px rgba(0, 172, 168, 0.26),
+				0 3px 8px -2px rgba(0, 172, 168, 0.14);
+		}
 	}
 
 	.rm-p2__wt-viewport {
@@ -1564,18 +1711,26 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 
 	.rm-p2__wt-controls {
 		position: absolute;
-		left: 0.75rem;
-		right: 0.75rem;
+		left: var(--rm-p2-rail);
+		right: var(--rm-p2-rail);
 		bottom: 6.1rem;
 		z-index: 6;
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		margin: 0;
+	}
+
+	.rm-p2__wt-room {
+		display: inline-flex;
+		margin: 0;
 	}
 
 	.rm-p2__wt-room select {
 		appearance: none;
 		-webkit-appearance: none;
+		display: block;
+		margin: 0;
 		min-height: 44px;
 		padding: 0 40px 0 16px;
 		border: 0;
@@ -1601,6 +1756,7 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		grid-template-columns: repeat(2, 1fr);
 		width: 96px;
 		height: 44px;
+		margin: 0;
 		padding: 3px;
 		border-radius: 999px;
 		background: rgba(255, 255, 255, 0.96);
@@ -1651,23 +1807,48 @@ import styleTraditional from '../../content/projects/product/roomie/images/proto
 		left: 50%;
 		top: 0.65rem;
 		z-index: 10;
-		padding: 0.35rem 0.75rem;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		max-width: calc(100% - 1.5rem);
+		padding: 0.42rem 0.8rem;
 		border-radius: 999px;
-		background: rgba(20, 28, 30, 0.88);
+		background: rgba(19, 31, 34, 0.92);
 		color: #ffffff;
 		font-size: 0.7rem;
 		font-weight: 500;
+		letter-spacing: -0.01em;
+		white-space: nowrap;
+		box-shadow:
+			0 0 0 1px oklch(1 0 0 / 0.1),
+			0 8px 20px -4px oklch(0 0 0 / 0.28);
 		opacity: 0;
-		transform: translate(-50%, -6px);
+		transform: translate3d(-50%, -8px, 0) scale(0.96);
 		pointer-events: none;
 		transition:
-			opacity 160ms ease-out,
-			transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+			opacity 180ms ease-out,
+			transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 	}
 
 	.rm-p2__wt-toast.is-visible {
 		opacity: 1;
-		transform: translate(-50%, 0);
+		transform: translate3d(-50%, 0, 0) scale(1);
+	}
+
+	.rm-p2__wt-toast-dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 999px;
+		background: #4ad5d0;
+		flex-shrink: 0;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.rm-p2__pill-primary:active,
+		.rm-p2__pill-ghost:active,
+		.rm-p2__pill-icon:active {
+			transform: none;
+		}
 	}
 
 	/* Draggable Style This Room Bottom Sheet (Slide 4F) */
