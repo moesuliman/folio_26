@@ -617,6 +617,8 @@ const presets = [
 
 	/* Slide 3A Apartment Header — Unified Slim Toolbar */
 	.rm-p1__header-card {
+		container-type: inline-size;
+		container-name: rm-header;
 		display: grid;
 		gap: 0.75rem;
 		padding: 0.85rem 1rem;
@@ -629,9 +631,10 @@ const presets = [
 
 	.rm-p1__unit-left {
 		display: flex;
+		flex-wrap: nowrap;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.9rem 1.25rem;
+		gap: 1rem;
 		width: 100%;
 		min-width: 0;
 	}
@@ -1275,28 +1278,57 @@ const presets = [
 		}
 	}
 
-	@media (max-width: 680px) {
-		.rm-p1__canvas {
-			padding: 0.75rem;
-		}
-
-		.rm-p1__header-card {
-			padding: 0.75rem;
-			gap: 0.65rem;
-		}
-
-		.rm-p1__unit-left {
-			flex-direction: column;
-			align-items: stretch;
-			gap: 0.6rem;
-		}
-
+	@container rm-header (max-width: 630px) {
 		.rm-p1__specs {
-			justify-content: start;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0.35rem 0.75rem;
+			gap: 0.3rem 0.95rem;
 		}
 
+		.rm-p1__spec {
+			font-size: 0.78rem;
+			gap: 0.35rem;
+		}
+
+		.rm-p1__unit-right {
+			gap: 0.4rem;
+			padding: 0.38rem 0.45rem;
+		}
+
+		.rm-p1__action-tray {
+			gap: 0.32rem;
+		}
+
+		.rm-p1__action-pill {
+			padding: 0 0.62rem;
+			gap: 0.3rem;
+			font-size: 0.72rem;
+		}
+
+		.rm-p1__toolbar-divider {
+			margin-inline: 0.12rem;
+		}
+
+		.rm-p1__movein-box {
+			gap: 0.38rem;
+		}
+
+		.rm-p1__date-pill {
+			padding-left: 0.6rem;
+			gap: 0.3rem;
+		}
+
+		.rm-p1__date-select {
+			padding: 0 28px 0 0.1rem;
+			background-position: right 10px center;
+			font-size: 0.74rem;
+		}
+
+		.rm-p1__apply-btn {
+			padding: 0 0.95rem;
+			font-size: 0.74rem;
+		}
+	}
+
+	@container rm-header (max-width: 534px) {
 		.rm-p1__unit-right {
 			flex-direction: column;
 			align-items: stretch;
@@ -1338,6 +1370,31 @@ const presets = [
 		.rm-p1__date-select {
 			flex: 1 1 auto;
 			min-width: 0;
+		}
+	}
+
+	@container rm-header (max-width: 459px) {
+		.rm-p1__unit-left {
+			flex-direction: column;
+			align-items: stretch;
+			gap: 0.6rem;
+		}
+
+		.rm-p1__specs {
+			justify-content: start;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.35rem 0.75rem;
+		}
+	}
+
+	@media (max-width: 680px) {
+		.rm-p1__canvas {
+			padding: 0.75rem;
+		}
+
+		.rm-p1__header-card {
+			padding: 0.75rem;
+			gap: 0.65rem;
 		}
 
 		.rm-p1__swatch-label {
