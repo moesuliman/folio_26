@@ -1,0 +1,28 @@
+---
+title: KYD GA Event Page
+category: product
+year: 2026
+client: KYD Labs
+role: Founding Designer
+timeline: '2026'
+collaborators: Solo designer
+tags:
+  - Product
+  - Music
+cover: ./images/cover.png
+coverBg: white
+summary: Mobile general admission event page for KYD Labs — poster-led discovery, lineup exploration, and fast checkout.
+featured: false
+order: 1
+---
+
+import '../../../../components/kyd-ga/kyd-ga-shared.css';
+import KydGaPrototype from '../../../../components/kyd-ga/KydGaPrototype.astro';
+import KydGaAvatars from '../../../../components/kyd-ga/KydGaAvatars.astro';
+
+<KydGaPrototype />
+
+<Section title="Lineup Avatars">
+  <p class="kg-blurb">Fallback explorations for when an artist has no image to pull.</p>
+  <KydGaAvatars />
+</Section>

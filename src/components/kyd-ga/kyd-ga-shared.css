@@ -1,0 +1,131 @@
+/* Shared editorial framing and tactile primitives for KYD GA Event Page */
+
+:root {
+	--kg-shadow-border:
+		0px 0px 0px 1px oklch(0 0 0 / 0.06),
+		0px 1px 2px -1px oklch(0 0 0 / 0.06),
+		0px 2px 4px 0px oklch(0 0 0 / 0.04);
+	--kg-shadow-border-hover:
+		0px 0px 0px 1px oklch(0 0 0 / 0.08),
+		0px 1px 2px -1px oklch(0 0 0 / 0.08),
+		0px 2px 4px 0px oklch(0 0 0 / 0.06);
+	--kg-shadow-pill:
+		0px 0px 0px 1px oklch(0 0 0 / 0.07),
+		0px 1px 2px -1px oklch(0 0 0 / 0.07),
+		0px 4px 10px -2px oklch(0 0 0 / 0.06);
+}
+
+.kg-stage {
+	background: #f4f4f2;
+	border-radius: 16px;
+	box-shadow: var(--kg-shadow-border);
+	overflow: hidden;
+}
+
+.kg-blurb {
+	margin: -0.25rem 0 0;
+	font-size: 0.9375rem;
+	line-height: 1.5;
+	color: var(--color-muted);
+	max-width: var(--prose-width);
+	text-wrap: pretty;
+}
+
+/* Override content.css generic img outline inside interactive UI prototypes */
+.kg-stage img {
+	outline: none !important;
+	border-radius: 0;
+}
+
+/* Tactile button press and focus primitives */
+.kg-press {
+	transition-property: transform, opacity;
+	transition-duration: 160ms;
+	transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.kg-press:active {
+	transform: scale(0.96);
+}
+
+.kg-stage :where(button, a, input):focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--color-accent) 60%, transparent);
+	outline-offset: 2px;
+}
+
+/* Minimal floating segmented pill control */
+.kg-dock {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+}
+
+.kg-seg {
+	display: inline-flex;
+	gap: 2px;
+	padding: 3px;
+	border-radius: 999px;
+	background: oklch(0 0 0 / 0.055);
+}
+
+.kg-seg__btn {
+	min-height: 32px;
+	padding: 0 0.8rem;
+	border: 0;
+	border-radius: 999px;
+	background: transparent;
+	font-family: inherit;
+	font-size: 0.75rem;
+	font-weight: 500;
+	letter-spacing: -0.01em;
+	color: var(--color-muted);
+	cursor: pointer;
+	transition-property: background-color, color, box-shadow, transform;
+	transition-duration: 150ms;
+	transition-timing-function: ease-out;
+}
+
+.kg-seg__btn:hover {
+	color: var(--color-headings);
+}
+
+.kg-seg__btn[aria-pressed='true'] {
+	background: #ffffff;
+	color: var(--color-headings);
+	font-weight: 600;
+	box-shadow: var(--kg-shadow-border);
+}
+
+/* Hardware iPhone bezel framing the 375x844 prototype */
+.kg-iphone {
+	position: relative;
+	width: 395px;
+	padding: 10px;
+	box-sizing: border-box;
+	border-radius: 46px;
+	background: #17181a;
+	box-shadow:
+		0 0 0 1px oklch(0 0 0 / 0.2),
+		0 28px 60px -20px oklch(0 0 0 / 0.28),
+		0 8px 20px -8px oklch(0 0 0 / 0.14),
+		inset 0 0 0 1.5px oklch(1 0 0 / 0.12);
+}
+
+.kg-iphone__screen {
+	position: relative;
+	width: 375px;
+	height: 844px;
+	border-radius: 36px;
+	background: #fafafa;
+	overflow: hidden;
+	box-shadow: inset 0 0 0 1px oklch(0 0 0 / 0.08);
+	isolation: isolate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.kg-press:active {
+		transform: none;
+	}
+}

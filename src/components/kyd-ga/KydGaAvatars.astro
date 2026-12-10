@@ -1,0 +1,642 @@
+---
+import artist1Img from '../../content/projects/product/kyd-ga/images/artist-1.png';
+import artist2Img from '../../content/projects/product/kyd-ga/images/artist-2.png';
+import artist3Img from '../../content/projects/product/kyd-ga/images/artist-3.png';
+import artist4Img from '../../content/projects/product/kyd-ga/images/artist-4.png';
+import artist5Img from '../../content/projects/product/kyd-ga/images/artist-5.png';
+
+const artists = [
+	{ name: 'Kehlani', time: '10:00PM', letter: 'K', img: artist1Img.src, pat: 0, offset: -10 },
+	{ name: 'Durand Bernarr', time: '9:00PM', letter: 'D', img: artist2Img.src, pat: 1, offset: 14 },
+	{ name: 'TheARTi$t', time: '8:00PM', letter: 'T', img: artist3Img.src, pat: 2, offset: -10 },
+	{ name: 'WASEEL', time: '7:30PM', letter: 'W', img: artist4Img.src, pat: 3, offset: 14 },
+	{ name: 'Dixson', time: '7:00PM', letter: 'D', img: artist5Img.src, pat: 4, offset: -8 },
+];
+
+const clusterFour = [
+	{ artist: artists[3], left: 108, top: 20, z: 1 },
+	{ artist: artists[2], left: 72, top: 0, z: 2 },
+	{ artist: artists[1], left: 36, top: 20, z: 3 },
+	{ artist: artists[0], left: 0, top: 0, z: 4 },
+];
+
+const miniPill = [
+	{ artist: artists[3], left: 48, top: 10, z: 1 },
+	{ artist: artists[2], left: 32, top: 0, z: 2 },
+	{ artist: artists[1], left: 16, top: 10, z: 3 },
+	{ artist: artists[0], left: 0, top: 0, z: 4 },
+];
+
+const triptychModes = [
+	{ id: 'photos', label: 'Photos' },
+	{ id: 'letters', label: 'Letters' },
+	{ id: 'pattern', label: 'Pattern' },
+] as const;
+---
+
+<div class="kg-av" data-kyd-avatars data-mode="letters">
+	<!-- Interactive Hero Bubble Stage -->
+	<div class="kg-stage kg-av-hero">
+		<div class="kg-av-hero__orbit" role="group" aria-label="Lineup avatars">
+			{
+				artists.map((a, i) => (
+					<button
+						type="button"
+						class={`kg-av-orb kg-av-pat-${a.pat}`}
+						style={`--y: ${a.offset}px; --z: ${artists.length - i};`}
+						data-av-orb={i}
+						data-name={a.name}
+						data-time={a.time}
+						aria-label={`${a.name}, ${a.time}`}
+					>
+						<img src={a.img} alt={a.name} width="92" height="92" class="kg-av-orb__img" />
+						<span class="kg-av-orb__letter" aria-hidden="true">
+							{a.letter}
+						</span>
+						<span class="kg-av-orb__gloss" aria-hidden="true" />
+					</button>
+				))
+			}
+		</div>
+
+		<p class="kg-av-hero__readout" data-av-readout aria-live="polite">
+			<span>Kehlani</span>
+			<span class="kg-av-hero__sep" aria-hidden="true">·</span>
+			<span class="kg-av-hero__time">10:00PM</span>
+		</p>
+
+		<!-- Live real-scale pill preview -->
+		<div class="kg-av-pill-wrap" aria-hidden="true">
+			<div class="kg-av-pill">
+				<span class="kg-av-pill__lead">
+					<svg width="14" height="14" viewBox="0 0 256 256" fill="currentColor">
+						<path
+							d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm16-40a8,8,0,0,1-8,8,16,16,0,0,1-16-16V128a8,8,0,0,1,0-16,16,16,0,0,1,16,16v40A8,8,0,0,1,144,176ZM112,84a12,12,0,1,1,12,12A12,12,0,0,1,112,84Z"
+						></path>
+					</svg>
+					<span>Event Details, Line-up</span>
+				</span>
+
+				<span class="kg-av-pill__stack">
+					{
+						miniPill.map(({ artist, left, top, z }) => (
+							<span
+								class={`kg-av-mini kg-av-pat-${artist.pat}`}
+								style={`left: ${left}px; top: ${top}px; z-index: ${z};`}
+							>
+								<img src={artist.img} alt="" width="32" height="32" class="kg-av-orb__img" />
+								<span class="kg-av-orb__letter">{artist.letter}</span>
+								<span class="kg-av-orb__gloss" />
+							</span>
+						))
+					}
+				</span>
+
+				<span class="kg-av-pill__cta">
+					<span>See all</span>
+					<svg width="11" height="11" viewBox="0 0 256 256" fill="currentColor">
+						<path
+							d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"
+						></path>
+					</svg>
+				</span>
+			</div>
+		</div>
+
+		<div class="kg-dock">
+			<div class="kg-seg" role="group" aria-label="Avatar treatment">
+				{
+					triptychModes.map((m) => (
+						<button
+							type="button"
+							class="kg-seg__btn kg-press"
+							data-av-set={m.id}
+							aria-pressed={m.id === 'letters' ? 'true' : 'false'}
+						>
+							{m.label}
+						</button>
+					))
+				}
+			</div>
+		</div>
+	</div>
+
+	<!-- 3-Up Visual Macro Studies -->
+	<div class="kg-av-triptych">
+		{
+			triptychModes.map((m) => (
+				<button
+					type="button"
+					class="kg-stage kg-av-card kg-press"
+					data-av-card={m.id}
+					data-mode={m.id}
+					aria-pressed={m.id === 'letters' ? 'true' : 'false'}
+				>
+					<div class="kg-av-card__cluster" aria-hidden="true">
+						{clusterFour.map(({ artist, left, top, z }) => (
+							<span
+								class={`kg-av-macro kg-av-pat-${artist.pat}`}
+								style={`left: ${left}px; top: ${top}px; z-index: ${z};`}
+							>
+								<img src={artist.img} alt="" width="68" height="68" class="kg-av-orb__img" />
+								<span class="kg-av-orb__letter">{artist.letter}</span>
+								<span class="kg-av-orb__gloss" />
+							</span>
+						))}
+					</div>
+					<span class="kg-av-card__label">{m.label}</span>
+				</button>
+			))
+		}
+	</div>
+</div>
+
+<script>
+	function initKydAvatars() {
+		const roots = document.querySelectorAll<HTMLElement>('[data-kyd-avatars]');
+		for (const root of roots) {
+			if (root.dataset.initialized === 'true') continue;
+			root.dataset.initialized = 'true';
+
+			const modeBtns = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-av-set]'));
+			const cards = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-av-card]'));
+			const orbs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-av-orb]'));
+			const readout = root.querySelector<HTMLElement>('[data-av-readout]');
+
+			let activeOrb = 0;
+
+			function setMode(mode: string) {
+				root.dataset.mode = mode;
+				for (const btn of modeBtns) {
+					btn.setAttribute('aria-pressed', String(btn.dataset.avSet === mode));
+				}
+				for (const card of cards) {
+					card.setAttribute('aria-pressed', String(card.dataset.avCard === mode));
+				}
+			}
+
+			function setOrb(idx: number) {
+				activeOrb = idx;
+				const orb = orbs[idx];
+				for (const o of orbs) {
+					o.dataset.active = String(o === orb);
+				}
+				if (readout && orb) {
+					const nameEl = readout.children[0] as HTMLElement | undefined;
+					const timeEl = readout.children[2] as HTMLElement | undefined;
+					if (nameEl) nameEl.textContent = orb.dataset.name ?? '';
+					if (timeEl) timeEl.textContent = orb.dataset.time ?? '';
+				}
+			}
+
+			for (const btn of modeBtns) {
+				btn.addEventListener('click', () => {
+					const m = btn.dataset.avSet;
+					if (m) setMode(m);
+				});
+			}
+
+			for (const card of cards) {
+				card.addEventListener('click', () => {
+					const m = card.dataset.avCard;
+					if (m) setMode(m);
+				});
+			}
+
+			for (const orb of orbs) {
+				const idx = Number(orb.dataset.avOrb ?? 0);
+				orb.addEventListener('mouseenter', () => setOrb(idx));
+				orb.addEventListener('focus', () => setOrb(idx));
+				orb.addEventListener('click', () => setOrb(idx));
+			}
+
+			setOrb(activeOrb);
+		}
+	}
+
+	initKydAvatars();
+</script>
+
+<style>
+	.kg-av {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	/* Top Interactive Studio Stage — crisp #fafafa ground matching the app surface */
+	.kg-av-hero {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		padding: 3.5rem 1.5rem 2.25rem;
+		gap: 1.75rem;
+		background:
+			radial-gradient(ellipse 52% 48% at 50% 24%, rgba(40, 112, 154, 0.08), transparent 68%),
+			radial-gradient(ellipse 40% 42% at 60% 34%, rgba(203, 214, 166, 0.12), transparent 68%),
+			#fafafa;
+		transition-property: background;
+		transition-duration: 300ms;
+		transition-timing-function: ease;
+	}
+
+	[data-kyd-avatars][data-mode='photos'] .kg-av-hero {
+		background:
+			radial-gradient(ellipse 50% 44% at 50% 26%, rgba(0, 0, 0, 0.03), transparent 68%),
+			#fafafa;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero {
+		background:
+			radial-gradient(ellipse 52% 46% at 50% 24%, rgba(40, 112, 154, 0.09), transparent 68%),
+			#fafafa;
+	}
+
+	.kg-av-hero__orbit {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding: 1.75rem 0 1.5rem;
+		overflow: visible;
+	}
+
+	.kg-av-orb {
+		position: relative;
+		width: 92px;
+		height: 92px;
+		margin-left: -18px;
+		border-radius: 50%;
+		overflow: hidden;
+		padding: 0;
+		border: 3px solid #ffffff;
+		background: #e5e5e5;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.06),
+			0 12px 26px -10px rgba(0, 0, 0, 0.24),
+			0 2px 6px rgba(0, 0, 0, 0.1);
+		cursor: pointer;
+		z-index: var(--z, 1);
+		transform: translateY(var(--y, 0px)) scale(1);
+		transition-property: transform, box-shadow;
+		transition-duration: 240ms;
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.kg-av-orb:first-child {
+		margin-left: 0;
+	}
+
+	.kg-av-orb:hover,
+	.kg-av-orb[data-active='true'] {
+		z-index: 10;
+		transform: translateY(calc(var(--y, 0px) - 10px)) scale(1.09);
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.08),
+			0 22px 38px -12px rgba(0, 0, 0, 0.28),
+			0 4px 10px rgba(0, 0, 0, 0.12);
+	}
+
+	.kg-av-hero__readout {
+		margin: -0.5rem 0 0;
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		font-size: 0.8125rem;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		color: var(--color-headings);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.kg-av-hero__sep,
+	.kg-av-hero__time {
+		color: var(--color-muted);
+		font-weight: 400;
+	}
+
+	/* Real-scale floating pill preview — exact 1:1 match to .kyd-details-bar in prototype */
+	.kg-av-pill-wrap {
+		display: flex;
+		justify-content: center;
+		width: 100%;
+	}
+
+	.kg-av-pill {
+		position: relative;
+		width: min(351px, 100%);
+		height: 32px;
+		box-sizing: border-box;
+		padding: 0 12px;
+		border-radius: 33px;
+		background-color: rgba(0, 0, 0, 0.06);
+		box-shadow: var(--kg-shadow-border);
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 1;
+		letter-spacing: -0.12px;
+		color: #111111;
+	}
+
+	.kg-av-pill__lead {
+		flex: 1;
+		min-width: 0;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		white-space: nowrap;
+	}
+
+	.kg-av-pill__stack {
+		position: relative;
+		flex: none;
+		width: 80px;
+		height: 42px;
+	}
+
+	.kg-av-mini {
+		position: absolute;
+		width: 32px;
+		height: 32px;
+		border-radius: 50%;
+		overflow: hidden;
+		box-sizing: border-box;
+		border: 2px solid #ffffff;
+		box-shadow:
+			0 0 0 0.5px oklch(0 0 0 / 0.06),
+			0 1px 3px rgba(0, 0, 0, 0.24);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.kg-av-pill__cta {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		gap: 4px;
+		font-size: 12px;
+		font-weight: 500;
+		opacity: 0.7;
+		color: #111111;
+		white-space: nowrap;
+	}
+
+	/* 3-Up Macro Triptych */
+	.kg-av-triptych {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.kg-av-card {
+		position: relative;
+		border: 0;
+		padding: 2.75rem 1.25rem 3.25rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		background: #f4f4f2;
+		box-shadow: var(--kg-shadow-border);
+		transition-property: box-shadow, transform, background-color;
+		transition-duration: 180ms;
+		transition-timing-function: ease-out;
+	}
+
+	.kg-av-card:hover {
+		background: #f1f1ee;
+		box-shadow: var(--kg-shadow-border-hover);
+	}
+
+	.kg-av-card[aria-pressed='true'] {
+		background: #f7f7f5;
+		box-shadow:
+			0px 0px 0px 1px oklch(0 0 0 / 0.14),
+			0px 2px 4px -1px oklch(0 0 0 / 0.08),
+			0px 8px 18px -8px oklch(0 0 0 / 0.1);
+	}
+
+	.kg-av-card__cluster {
+		position: relative;
+		width: 176px;
+		height: 88px;
+		overflow: visible;
+	}
+
+	.kg-av-macro {
+		position: absolute;
+		width: 68px;
+		height: 68px;
+		border-radius: 50%;
+		overflow: hidden;
+		box-sizing: border-box;
+		border: 2.5px solid #ffffff;
+		box-shadow:
+			0 0 0 1px oklch(0 0 0 / 0.06),
+			0 10px 22px -8px rgba(0, 0, 0, 0.24),
+			0 2px 5px rgba(0, 0, 0, 0.1);
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		transition-property: transform;
+		transition-duration: 260ms;
+		transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.kg-av-card:hover .kg-av-macro:nth-child(odd) {
+		transform: translateY(-4px);
+	}
+
+	.kg-av-card:hover .kg-av-macro:nth-child(even) {
+		transform: translateY(3px);
+	}
+
+	.kg-av-card__label {
+		position: absolute;
+		left: 1.125rem;
+		bottom: 0.9rem;
+		font-family: inherit;
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		color: var(--color-muted);
+	}
+
+	.kg-av-card[aria-pressed='true'] .kg-av-card__label {
+		color: var(--color-headings);
+	}
+
+	/* Shared Avatar Internals */
+	.kg-av-orb__img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.kg-av-orb__letter {
+		display: none;
+		position: absolute;
+		inset: 0;
+		align-items: center;
+		justify-content: center;
+		font-family: 'Inter', system-ui, -apple-system, sans-serif;
+		font-weight: 700;
+		line-height: 1;
+		color: rgba(255, 255, 255, 0.72);
+	}
+
+	.kg-av-orb .kg-av-orb__letter {
+		font-size: 2.35rem;
+		letter-spacing: -0.03em;
+	}
+
+	.kg-av-macro .kg-av-orb__letter {
+		font-size: 1.7rem;
+		letter-spacing: -0.03em;
+	}
+
+	.kg-av-mini .kg-av-orb__letter {
+		font-size: 12px;
+		letter-spacing: -0.02em;
+	}
+
+	.kg-av-orb__gloss {
+		display: none;
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		pointer-events: none;
+	}
+
+	.kg-av-orb .kg-av-orb__gloss {
+		box-shadow:
+			inset 0 -3px 4px 2px rgba(0, 0, 0, 0.12),
+			inset 0 10px 11px 0 rgba(255, 255, 255, 0.72);
+	}
+
+	.kg-av-macro .kg-av-orb__gloss {
+		box-shadow:
+			inset 0 -2px 3px 1.5px rgba(0, 0, 0, 0.11),
+			inset 0 8px 8px 0 rgba(255, 255, 255, 0.72);
+	}
+
+	.kg-av-mini .kg-av-orb__gloss {
+		box-shadow:
+			inset 0 -1px 1px 1px rgba(0, 0, 0, 0.1),
+			inset 0 4px 4px 0 rgba(255, 255, 255, 0.73);
+	}
+
+	/* Mode switching (applies to Hero via [data-kyd-avatars][data-mode] AND each Card via [data-av-card][data-mode]) */
+	[data-kyd-avatars][data-mode='letters'] .kg-av-hero .kg-av-orb__img,
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-orb__img,
+	[data-av-card][data-mode='letters'] .kg-av-orb__img,
+	[data-av-card][data-mode='pattern'] .kg-av-orb__img {
+		display: none;
+	}
+
+	[data-kyd-avatars][data-mode='letters'] .kg-av-hero .kg-av-orb__letter,
+	[data-av-card][data-mode='letters'] .kg-av-orb__letter {
+		display: flex;
+	}
+
+	[data-kyd-avatars][data-mode='letters'] .kg-av-hero .kg-av-orb__gloss,
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-orb__gloss,
+	[data-av-card][data-mode='letters'] .kg-av-orb__gloss,
+	[data-av-card][data-mode='pattern'] .kg-av-orb__gloss {
+		display: block;
+	}
+
+	[data-kyd-avatars][data-mode='letters'] .kg-av-hero :is(.kg-av-orb, .kg-av-mini),
+	[data-av-card][data-mode='letters'] .kg-av-macro {
+		background: linear-gradient(180deg, #28709a 0%, #cbd6a6 100%);
+		background-origin: border-box;
+		background-repeat: no-repeat;
+		border: 0;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero :is(.kg-av-orb, .kg-av-mini),
+	[data-av-card][data-mode='pattern'] .kg-av-macro {
+		border: 0;
+	}
+
+	/* Procedural CSS Patterns */
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-pat-0,
+	[data-av-card][data-mode='pattern'] .kg-av-pat-0 {
+		background:
+			radial-gradient(circle closest-side, #28709a 68%, transparent 74%) 0 0 / 25% 25%,
+			#d5d5d5;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-pat-1,
+	[data-av-card][data-mode='pattern'] .kg-av-pat-1 {
+		background:
+			conic-gradient(
+					from 0deg,
+					#28709a 0deg 45deg,
+					transparent 45deg 180deg,
+					#28709a 180deg 225deg,
+					transparent 225deg 360deg
+				)
+				0 0 / 50% 50%,
+			#d5d5d5;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-pat-2,
+	[data-av-card][data-mode='pattern'] .kg-av-pat-2 {
+		background:
+			radial-gradient(circle at 0% 0%, #d5d5d5 0 30%, transparent 31%),
+			radial-gradient(circle at 100% 0%, #d5d5d5 0 30%, transparent 31%),
+			radial-gradient(circle at 0% 100%, #d5d5d5 0 30%, transparent 31%),
+			radial-gradient(circle at 100% 100%, #d5d5d5 0 30%, transparent 31%),
+			radial-gradient(circle at 50% 50%, #28709a 0 46%, transparent 47%),
+			#d5d5d5;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-pat-3,
+	[data-av-card][data-mode='pattern'] .kg-av-pat-3 {
+		background:
+			linear-gradient(135deg, #28709a 50%, transparent 50%) 0 0 / 25% 25%,
+			#d5d5d5;
+	}
+
+	[data-kyd-avatars][data-mode='pattern'] .kg-av-hero .kg-av-pat-4,
+	[data-av-card][data-mode='pattern'] .kg-av-pat-4 {
+		background:
+			radial-gradient(circle closest-side, #28709a 52%, transparent 58%) 0 0 / 20% 20%,
+			#d5d5d5;
+	}
+
+	@media (max-width: 780px) {
+		.kg-av-triptych {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.kg-av-hero {
+			padding: 2.5rem 1rem 1.75rem;
+		}
+
+		.kg-av-orb {
+			width: 66px;
+			height: 66px;
+			margin-left: -13px;
+		}
+
+		.kg-av-orb .kg-av-orb__letter {
+			font-size: 1.65rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.kg-av-orb,
+		.kg-av-card,
+		.kg-av-macro {
+			transition: none;
+		}
+	}
+</style>
