@@ -1,0 +1,41 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Item {
+	image: ImageMetadata;
+	alt: string;
+	step: string;
+	label: string;
+	note?: string;
+}
+
+interface Props {
+	items: Item[];
+	caption?: string;
+}
+
+const { items, caption } = Astro.props;
+---
+
+<figure class="kc-fig kc-fig--panel kc-fig--strip">
+	<div class="kc-fig__stage">
+		<ol class="kc-strip" role="list" tabindex="0" aria-label="Screens in order. Scroll sideways to see all of them.">
+			{
+				items.map((item) => (
+					<li class="kc-strip__item">
+						<p class="kc-strip__head">
+							<span class="kc-strip__step">{item.step}</span>
+							<span class="kc-strip__label">{item.label}</span>
+							{item.note && <span class="kc-strip__note">{item.note}</span>}
+						</p>
+						<div class="kc-shot kc-shot--card">
+							<Image src={item.image} alt={item.alt} widths={[480, 960]} sizes="440px" loading="lazy" />
+						</div>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+	{caption && <figcaption class="kc-cap">{caption}</figcaption>}
+</figure>

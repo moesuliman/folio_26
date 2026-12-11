@@ -1,0 +1,14 @@
+---
+interface Props {
+	label?: string;
+	title?: string;
+}
+
+const { label, title } = Astro.props;
+---
+
+<div class="kc-note">
+	{label && <p class="kc-eyebrow">{label}</p>}
+	{title && <h3 class="kc-note__title">{title}</h3>}
+	<div class="kc-note__body"><slot /></div>
+</div>

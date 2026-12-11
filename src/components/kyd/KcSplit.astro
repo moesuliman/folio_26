@@ -1,0 +1,15 @@
+---
+interface Props {
+	/** Put the text column on the right */
+	reverse?: boolean;
+	/** Vertical alignment of the two columns */
+	align?: 'start' | 'center';
+}
+
+const { reverse = false, align = 'center' } = Astro.props;
+---
+
+<div class:list={['kc-split', `kc-split--${align}`, { 'kc-split--reverse': reverse }]}>
+	<div class="kc-split__text"><slot name="text" /></div>
+	<div class="kc-split__media"><slot /></div>
+</div>

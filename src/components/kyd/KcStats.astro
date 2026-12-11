@@ -1,0 +1,23 @@
+---
+interface Stat {
+	value: string;
+	label: string;
+}
+
+interface Props {
+	items: Stat[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="kc-stats">
+	{
+		items.map((item) => (
+			<div>
+				<dt>{item.label}</dt>
+				<dd>{item.value}</dd>
+			</div>
+		))
+	}
+</dl>

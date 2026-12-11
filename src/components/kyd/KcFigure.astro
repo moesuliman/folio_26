@@ -1,0 +1,46 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	image: ImageMetadata;
+	alt: string;
+	caption?: string;
+	/** Stage background */
+	tone?: 'panel' | 'dark' | 'plain';
+	/** Frame drawn around the screenshot */
+	frame?: 'window' | 'card' | 'phone' | 'none';
+	/** Max width of the screenshot inside the stage (any CSS length) */
+	width?: string;
+	/** Let the screenshot run off the bottom edge of the stage */
+	crop?: boolean;
+	/** Stage padding */
+	pad?: 'sm' | 'md' | 'lg';
+}
+
+const {
+	image,
+	alt,
+	caption,
+	tone = 'panel',
+	frame = 'window',
+	width,
+	crop = false,
+	pad = 'md',
+} = Astro.props;
+---
+
+<figure class:list={['kc-fig', `kc-fig--${tone}`, `kc-fig--pad-${pad}`, { 'kc-fig--crop': crop }]}>
+	<div class="kc-fig__stage">
+		<div class:list={['kc-shot', `kc-shot--${frame}`]} style={width ? `max-width:${width}` : undefined}>
+			<Image
+				src={image}
+				alt={alt}
+				widths={[640, 960, 1440, image.width]}
+				sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
+				loading="lazy"
+			/>
+		</div>
+	</div>
+	{caption && <figcaption class="kc-cap">{caption}</figcaption>}
+</figure>

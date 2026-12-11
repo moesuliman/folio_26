@@ -1,0 +1,47 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Item {
+	href: string;
+	n: string;
+	title: string;
+	text: string;
+	image: ImageMetadata;
+	alt: string;
+}
+
+interface Props {
+	title: string;
+	note?: string;
+	items: Item[];
+}
+
+const { title, note, items } = Astro.props;
+---
+
+<nav class="kc kc-index" aria-label="Parts of this project">
+	<div class="kc-index__head">
+		<p class="kc-index__title">{title}</p>
+		{note && <p class="kc-index__note">{note}</p>}
+	</div>
+	<ul class="kc-index__grid" role="list">
+		{
+			items.map((item) => (
+				<li>
+					<a class="kc-tile" href={item.href}>
+						<div class="kc-tile__media">
+							<Image src={item.image} alt={item.alt} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 360px" loading="lazy" />
+						</div>
+						<p class="kc-tile__title">
+							<span class="kc-tile__n">{item.n}</span>
+							{item.title}
+							<span class="kc-tile__arrow" aria-hidden="true">↓</span>
+						</p>
+						<p class="kc-tile__text">{item.text}</p>
+					</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>

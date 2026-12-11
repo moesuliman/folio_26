@@ -1,0 +1,65 @@
+---
+interface Item {
+	href: string;
+	label: string;
+}
+
+interface Props {
+	items: Item[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav class="kc-nav" aria-label="Sections on this page" data-kc-nav>
+	<ul role="list">
+		{
+			items.map((item) => (
+				<li>
+					<a href={item.href}>{item.label}</a>
+				</li>
+			))
+		}
+	</ul>
+</nav>
+
+<script>
+	// Shows the nav after the hero and marks the section in view.
+	const nav = document.querySelector<HTMLElement>('[data-kc-nav]');
+	if (nav) {
+		const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a'));
+		const sections = links
+			.map((link) => document.getElementById(link.hash.slice(1)))
+			.filter((el): el is HTMLElement => el !== null);
+
+		const update = () => {
+			const line = window.innerHeight * 0.35;
+			let current = sections[0];
+			for (const section of sections) {
+				if (section.getBoundingClientRect().top <= line) current = section;
+			}
+			for (const link of links) {
+				const on = current !== undefined && link.hash === `#${current.id}`;
+				link.toggleAttribute('data-current', on);
+				if (on) link.setAttribute('aria-current', 'true');
+				else link.removeAttribute('aria-current');
+			}
+			const first = sections[0]?.getBoundingClientRect().top ?? 0;
+			const last = sections[sections.length - 1]?.getBoundingClientRect().bottom ?? 0;
+			nav.toggleAttribute('data-visible', first < window.innerHeight * 0.6 && last > window.innerHeight * 0.5);
+		};
+
+		let queued = false;
+		const onScroll = () => {
+			if (queued) return;
+			queued = true;
+			requestAnimationFrame(() => {
+				queued = false;
+				update();
+			});
+		};
+		window.addEventListener('scroll', onScroll, { passive: true });
+		window.addEventListener('resize', onScroll);
+		update();
+	}
+</script>

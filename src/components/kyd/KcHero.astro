@@ -1,0 +1,39 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+interface Props {
+	desktop: ImageMetadata;
+	desktopAlt: string;
+	phone: ImageMetadata;
+	phoneAlt: string;
+	card?: ImageMetadata;
+	cardAlt?: string;
+}
+
+const { desktop, desktopAlt, phone, phoneAlt, card, cardAlt = '' } = Astro.props;
+---
+
+<div class="kc kc-hero">
+	<div class="kc-hero__stage">
+		<div class="kc-hero__desktop kc-shot kc-shot--window">
+			<Image
+				src={desktop}
+				alt={desktopAlt}
+				widths={[960, 1440, 1920, desktop.width]}
+				sizes="(max-width: 72rem) 90vw, 60rem"
+				loading="eager"
+			/>
+		</div>
+		{
+			card && (
+				<div class="kc-hero__card kc-shot kc-shot--float">
+					<Image src={card} alt={cardAlt} widths={[480, 820]} sizes="(max-width: 72rem) 34vw, 24rem" loading="eager" />
+				</div>
+			)
+		}
+		<div class="kc-hero__phone kc-shot kc-shot--phone">
+			<Image src={phone} alt={phoneAlt} widths={[390, 780]} sizes="(max-width: 72rem) 22vw, 15rem" loading="eager" />
+		</div>
+	</div>
+</div>

@@ -1,0 +1,24 @@
+---
+interface Props {
+	id: string;
+	/** Two-digit index shown in the label, for example "01" */
+	n: string;
+	label: string;
+	title: string;
+}
+
+const { id, n, label, title } = Astro.props;
+---
+
+<section class="kc kc-section" id={id} data-kc-section>
+	<header class="kc-section__head">
+		<p class="kc-eyebrow"><span class="kc-eyebrow__n">{n}</span>{label}</p>
+		<div class="kc-section__intro">
+			<h2 class="kc-section__title">{title}</h2>
+			<slot name="lede" />
+		</div>
+	</header>
+	<div class="kc-section__body">
+		<slot />
+	</div>
+</section>

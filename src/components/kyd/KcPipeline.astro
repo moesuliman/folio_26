@@ -1,0 +1,29 @@
+---
+interface Step {
+	label: string;
+	title: string;
+	text: string;
+}
+
+interface Props {
+	steps: Step[];
+	caption?: string;
+}
+
+const { steps, caption } = Astro.props;
+---
+
+<figure class="kc-fig kc-fig--pipeline">
+	<ol class="kc-pipe" role="list">
+		{
+			steps.map((step) => (
+				<li class="kc-pipe__step">
+					<p class="kc-pipe__label">{step.label}</p>
+					<p class="kc-pipe__title">{step.title}</p>
+					<p class="kc-pipe__text">{step.text}</p>
+				</li>
+			))
+		}
+	</ol>
+	{caption && <figcaption class="kc-cap">{caption}</figcaption>}
+</figure>
