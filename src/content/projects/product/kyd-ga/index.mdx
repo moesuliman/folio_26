@@ -9,7 +9,7 @@ collaborators: Solo designer
 tags: [Product, Music]
 cover: ./images/cover.png
 coverBg: white
-summary: Product design for KYD Labs, a ticketing platform for venues. The work covers the venue dashboard, self-serve onboarding, marketing setup and the fan event page.
+summary: Product design for KYD Labs, a ticketing platform for venues. The work covers the venue dashboard, the fan event page and the component system.
 featured: false
 order: 1
 ---
@@ -26,14 +26,15 @@ import KcFigure from '../../../../components/kyd/KcFigure.astro';
 import KcNote from '../../../../components/kyd/KcNote.astro';
 import KcSplit from '../../../../components/kyd/KcSplit.astro';
 import KcGrid from '../../../../components/kyd/KcGrid.astro';
-import KcPhones from '../../../../components/kyd/KcPhones.astro';
-import KcStrip from '../../../../components/kyd/KcStrip.astro';
 import KcOptions from '../../../../components/kyd/KcOptions.astro';
 import KcPipeline from '../../../../components/kyd/KcPipeline.astro';
 import KcStats from '../../../../components/kyd/KcStats.astro';
+import KcTicket from '../../../../components/kyd/KcTicket.astro';
 
 import heroDesktop from './images/case/hero-desktop.webp';
 import mOverviewSales from './images/case/m-overview-sales.webp';
+import mTicketTypes from './images/case/m-ticket-types.webp';
+import mModalTiered from './images/case/m-modal-tiered.webp';
 import ttEventDetail from './images/case/tt-event-detail.webp';
 import optA from './images/case/opt-a.webp';
 import optB from './images/case/opt-b.webp';
@@ -54,36 +55,6 @@ import navA from './images/case/nav-a.webp';
 import navB from './images/case/nav-b.webp';
 import navC from './images/case/nav-c.webp';
 import navB2 from './images/case/nav-b2.webp';
-import ob0 from './images/case/ob-0-welcome.webp';
-import ob1 from './images/case/ob-1-account.webp';
-import ob2 from './images/case/ob-2-organization.webp';
-import ob3 from './images/case/ob-3-payouts.webp';
-import ob4 from './images/case/ob-4-team.webp';
-import ob5 from './images/case/ob-5-event-page.webp';
-import ob6 from './images/case/ob-6-all-set.webp';
-import ob7 from './images/case/ob-7-overview.webp';
-import mObWelcome from './images/case/m-ob-welcome.webp';
-import mObPayouts from './images/case/m-ob-payouts.webp';
-import mObEventPage from './images/case/m-ob-event-page.webp';
-import mObAllSet from './images/case/m-ob-all-set.webp';
-import wizardCta from './images/case/sys-wizard-cta.webp';
-import payoutStates from './images/case/spec-payout-states.webp';
-import flowMap from './images/case/flow-map.webp';
-import ads0 from './images/case/ads-0-empty.webp';
-import ads1 from './images/case/ads-1-connect.webp';
-import ads2 from './images/case/ads-2-account.webp';
-import ads3 from './images/case/ads-3-pixel.webp';
-import ads4 from './images/case/ads-4-audiences.webp';
-import ads5 from './images/case/ads-5-billing.webp';
-import adsDone from './images/case/ads-done.webp';
-import email0 from './images/case/email-0-empty.webp';
-import email1 from './images/case/email-1-domain.webp';
-import email2 from './images/case/email-2-address.webp';
-import email3 from './images/case/email-3-billing.webp';
-import email4 from './images/case/email-4-dns.webp';
-import emailDone from './images/case/email-done.webp';
-import settingsMarketing from './images/case/settings-marketing.webp';
-import settingsBilling from './images/case/settings-billing.webp';
 import sysTokens from './images/case/sys-tokens.webp';
 import sysPrimitives from './images/case/sys-primitives.webp';
 import sysTableStates from './images/case/sys-table-states.webp';
@@ -94,10 +65,9 @@ import poster from './images/cover.png';
 	items={[
 		{ href: '#overview', label: 'Overview' },
 		{ href: '#ticket-types', label: 'Ticket types' },
-		{ href: '#onboarding', label: 'Onboarding' },
-		{ href: '#marketing', label: 'Marketing' },
-		{ href: '#system', label: 'System' },
 		{ href: '#event-page', label: 'Event page' },
+		{ href: '#system', label: 'System' },
+		{ href: '#other-work', label: 'Other work' },
 	]}
 />
 
@@ -110,7 +80,7 @@ import poster from './images/cover.png';
 
 <KcIntro
 	facts={[
-		{ label: 'Scope', value: 'Venue dashboard, onboarding, marketing setup, event page' },
+		{ label: 'Scope', value: 'Venue dashboard, fan event page, component system' },
 		{ label: 'Platforms', value: 'Desktop and mobile web' },
 		{ label: 'Design tools', value: 'Figma, Claude Design' },
 		{ label: 'Built with', value: 'React, Chakra UI' },
@@ -119,12 +89,12 @@ import poster from './images/cover.png';
 
 KYD Labs sells tickets for venues. Venue staff use the dashboard to set up events, price tickets, receive payouts and reach fans. Fans buy tickets on the event page.
 
-I am the founding designer. This page shows five parts of the product work: ticket types, self-serve onboarding, marketing setup, the component system and the fan event page.
+I am the founding designer. This page shows three parts of the product work: ticket types on the venue dashboard, the fan event page and the component system.
 
 </KcIntro>
 
 <KcIndex
-	title="Five parts of the product"
+	title="Three parts of the product"
 	note="Select a part to go to it."
 	items={[
 		{
@@ -136,36 +106,20 @@ I am the founding designer. This page shows five parts of the product work: tick
 			alt: 'Ticket types table',
 		},
 		{
-			href: '#onboarding',
-			n: '02',
-			title: 'Onboarding',
-			text: 'A wizard that takes a venue from invite link to Overview.',
-			image: ob3,
-			alt: 'Payouts step of the onboarding wizard',
-		},
-		{
-			href: '#marketing',
-			n: '03',
-			title: 'Marketing setup',
-			text: 'Setup for Meta ads and email sending.',
-			image: email4,
-			alt: 'DNS records step of the email setup',
-		},
-		{
-			href: '#system',
-			n: '04',
-			title: 'System',
-			text: 'Tokens, primitives and the path from design to code.',
-			image: sysPrimitives,
-			alt: 'Primitive components with their states',
-		},
-		{
 			href: '#event-page',
-			n: '05',
+			n: '02',
 			title: 'Event page',
 			text: 'The page where fans buy general admission tickets.',
 			image: poster,
 			alt: 'Mobile event page',
+		},
+		{
+			href: '#system',
+			n: '03',
+			title: 'System',
+			text: 'Tokens, primitives and the path from design to code.',
+			image: sysPrimitives,
+			alt: 'Primitive components with their states',
 		},
 	]}
 />
@@ -178,6 +132,8 @@ I am the founding designer. This page shows five parts of the product work: tick
 	image={ttEventDetail}
 	alt="Event detail page with ticket metrics, a sales chart, a timeline and the ticket types table"
 	frame="window"
+	mobile={mTicketTypes}
+	mobileAlt="Event detail page on a phone, with ticket metrics and payouts"
 	caption="Event detail page. Ticket metrics, sales, the timeline and ticket types sit on one page."
 />
 
@@ -191,11 +147,11 @@ The page had one button, which created a ticket type. Holds, access codes, promo
 	cols={2}
 	caption="Six options for where the add actions live."
 	items={[
-		{ image: optA, alt: 'Option A', tag: 'A', title: 'Split button with a TIX banner', note: 'The other actions sit in a menu on the main button.' },
-		{ image: optB, alt: 'Option B', tag: 'B', title: 'Main button, TIX button and overflow menu', note: 'TIX gets its own button in the header.' },
+		{ image: optA, alt: 'Option A', panStart: 'end', tag: 'A', title: 'Split button with a TIX banner', note: 'The other actions sit in a menu on the main button.' },
+		{ image: optB, alt: 'Option B', panStart: 'end', tag: 'B', title: 'Main button, TIX button and overflow menu', note: 'TIX gets its own button in the header.' },
 		{ image: optC, alt: 'Option C', tag: 'C', title: 'Actions on each ticket type', note: 'Each card has a row of add actions at the bottom.' },
 		{ image: optD, alt: 'Option D', tag: 'D', title: 'TIX nudge in the table', note: 'One row suggests TIX. The other actions are links below.' },
-		{ image: optE, alt: 'Option E', tag: 'E', title: 'Overflow menu with a TIX banner', note: 'All secondary actions sit in one menu.' },
+		{ image: optE, alt: 'Option E', panStart: 'end', tag: 'E', title: 'Overflow menu with a TIX banner', note: 'All secondary actions sit in one menu.' },
 		{ image: optF, alt: 'Option F', tag: 'F', title: 'First-run TIX spotlight', note: 'A popover explains TIX once. After that an info icon remains.', chosen: true },
 	]}
 />
@@ -212,7 +168,7 @@ Edit actions stay on each card, next to the tiers they change.
 
 </div>
 
-<KcFigure image={ttTable} alt="Approved ticket types table with the TIX spotlight open" frame="card" tone="panel" pad="md" />
+<KcFigure image={ttTable} alt="Approved ticket types table with the TIX spotlight open" frame="card" tone="panel" pad="md" panStart="end" />
 
 </KcSplit>
 
@@ -241,7 +197,7 @@ A tier can be sold out before every ticket is sold on KYD. In this example the A
 />
 
 <KcGrid cols={3}>
-	<KcFigure image={modalTiered} alt="Create ticket type modal with two price tiers" frame="card" tone="panel" pad="sm" crop caption="Create ticket type, tiered." />
+	<KcFigure image={modalTiered} alt="Create ticket type modal with two price tiers" frame="card" tone="panel" pad="sm" crop mobile={mModalTiered} mobileAlt="Create ticket type modal on a phone" caption="Create ticket type, tiered." />
 	<KcFigure image={modalTix} alt="Allocate to TIX modal" frame="card" tone="panel" pad="sm" crop caption="Allocate to TIX." />
 	<KcFigure image={modalHold} alt="Create hold modal" frame="card" tone="panel" pad="sm" crop caption="Create hold." />
 </KcGrid>
@@ -287,140 +243,17 @@ The desktop dashboard has a side navigation and, inside an event, nine tabs. On 
 
 </KcSection>
 
-<KcSection id="onboarding" n="02" label="Self-serve onboarding" title="From an invite link to a live venue">
+<KcSection id="event-page" n="02" label="Fan side" title="General admission event page">
 
-<p slot="lede">A new venue starts from an invite link and finishes on the Overview page. The wizard has five steps: account, organization, payouts, team and event page. The last two can be skipped.</p>
+<p slot="lede">The event page is where fans buy tickets. It is designed for phones first. The poster leads the page, the lineup is one tap away and checkout stays on the same page.</p>
 
-<KcFigure
-	image={ob0}
-	alt="Welcome screen of the onboarding wizard for a venue named El Club"
-	frame="window"
-	caption="Welcome screen, opened from the invite email."
-/>
+<p class="kc-proto-note">Live prototype. Use the controls below it to switch between tickets and lineup.</p>
 
-<KcStrip
-	caption="The wizard on desktop. A step rail on the left shows progress. A bar at the bottom holds the one forward button."
-	items={[
-		{ image: ob1, alt: 'Account step', step: '1', label: 'Account' },
-		{ image: ob2, alt: 'Organization step', step: '2', label: 'Organization' },
-		{ image: ob3, alt: 'Payouts step', step: '3', label: 'Payouts', note: 'Stripe Connect' },
-		{ image: ob4, alt: 'Team step', step: '4', label: 'Team', note: 'Can be skipped' },
-		{ image: ob5, alt: 'Event page step', step: '5', label: 'Event page', note: 'Can be skipped' },
-		{ image: ob6, alt: 'All set screen', step: '6', label: 'All set' },
-	]}
-/>
-
-<KcSplit align="center">
-
-<div slot="text">
-
-### One forward button per step
-
-A required step uses the primary button. A step that can be skipped and is still empty uses a secondary button that names the next step, for example "Skip to Event page". Once the venue enters something, the button becomes primary and names the action. A blocked step shows the primary button disabled.
-
-The button is 44px tall on desktop and 48px tall on mobile.
-
-</div>
-
-<KcFigure image={wizardCta} alt="Table of the six states of the wizard button on desktop and mobile" frame="card" tone="panel" pad="md" />
-
-</KcSplit>
-
-<KcFigure
-	image={payoutStates}
-	alt="Specification of the payouts step in four states"
-	frame="card"
-	caption="Payouts step after the venue returns from Stripe. The step has three states: in review, action needed and verified."
-/>
-
-<KcFigure
-	image={ob5}
-	alt="Event page step with a header editor and a live preview"
-	frame="window"
-	caption="Event page step. The venue edits the page header in place and sees the result."
-/>
-
-<KcPhones
-	caption="The wizard on mobile. The step rail becomes a bar with dots. The bar expands to show all steps."
-	items={[
-		{ image: mObWelcome, alt: 'Welcome screen on mobile', label: 'Welcome' },
-		{ image: mObPayouts, alt: 'Payouts step on mobile', label: 'Payouts' },
-		{ image: mObEventPage, alt: 'Event page step on mobile', label: 'Event page' },
-		{ image: mObAllSet, alt: 'All set screen on mobile', label: 'All set' },
-	]}
-/>
-
-<KcFigure
-	image={flowMap}
-	alt="Flow map of the onboarding wizard with each step, its requirements and its exits"
-	frame="card"
-	pad="md"
-	caption="Flow map of the wizard, version 3."
-/>
-
-<KcSplit reverse align="center">
-
-<div slot="text">
-
-### After the wizard
-
-The venue lands on Overview. A checklist in the side navigation lists the steps that were skipped. Rows on the page link to email setup and ads setup.
-
-</div>
-
-<KcFigure image={ob7} alt="Overview page after the wizard, with a setup checklist" frame="card" tone="panel" pad="md" crop />
-
-</KcSplit>
+<KydGaPrototype />
 
 </KcSection>
 
-<KcSection id="marketing" n="03" label="Engage" title="Setting up ads and email">
-
-<p slot="lede">Engage is the marketing part of the dashboard. Ads and email both need setup before first use. Each tab starts with an empty state that explains the feature. A short wizard follows, and it uses the same layout as onboarding.</p>
-
-<KcGrid cols={2}>
-	<KcFigure image={ads0} alt="Ads tab before setup" frame="card" tone="panel" pad="sm" caption="Ads tab before setup." />
-	<KcFigure image={email0} alt="Emails tab before setup" frame="card" tone="panel" pad="sm" caption="Emails tab before setup." />
-</KcGrid>
-
-<KcStrip
-	caption="Ads setup. The venue connects Meta, then picks an ad account, a pixel, audiences and a payment method."
-	items={[
-		{ image: ads1, alt: 'Connect Meta step', step: '1', label: 'Connect Meta' },
-		{ image: ads2, alt: 'Ad account step', step: '2', label: 'Ad account' },
-		{ image: ads3, alt: 'Pixel step', step: '3', label: 'Pixel' },
-		{ image: ads4, alt: 'Audiences step', step: '4', label: 'Audiences' },
-		{ image: ads5, alt: 'Billing step', step: '5', label: 'Billing' },
-		{ image: adsDone, alt: 'Ads setup complete', step: '6', label: 'Done' },
-	]}
-/>
-
-<KcStrip
-	caption="Email setup. The venue adds a sending domain, a business address, a payment method and DNS records."
-	items={[
-		{ image: email1, alt: 'Sending domain step', step: '1', label: 'Sending domain' },
-		{ image: email2, alt: 'Business address step', step: '2', label: 'Business address' },
-		{ image: email3, alt: 'Billing step', step: '3', label: 'Billing' },
-		{ image: email4, alt: 'DNS records step', step: '4', label: 'DNS records' },
-		{ image: emailDone, alt: 'Email setup complete', step: '5', label: 'Done' },
-	]}
-/>
-
-<KcFigure
-	image={email4}
-	alt="DNS records step with a list of records, copy buttons and a status for each record"
-	frame="window"
-	caption="DNS records step. Each record has a copy button and its own status."
-/>
-
-<KcGrid cols={2}>
-	<KcFigure image={settingsMarketing} alt="Marketing settings page" frame="card" tone="panel" pad="sm" crop caption="Settings, Marketing. This page holds configuration." />
-	<KcFigure image={settingsBilling} alt="Billing settings page" frame="card" tone="panel" pad="sm" crop caption="Settings, Billing. This page holds payment methods and usage." />
-</KcGrid>
-
-</KcSection>
-
-<KcSection id="system" n="04" label="System and handoff" title="One set of components for design and code">
+<KcSection id="system" n="03" label="System and handoff" title="One set of components for design and code">
 
 <p slot="lede">The live app is built with React and Chakra UI. An audit of the code found the same patterns styled inline in many files. The design file now holds one version of each pattern, and each one has a matching name in code.</p>
 
@@ -466,12 +299,24 @@ The venue lands on Overview. A checklist in the side navigation lists the steps 
 
 </KcSection>
 
-<KcSection id="event-page" n="05" label="Fan side" title="General admission event page">
+<KcSection id="other-work" n="04" label="Other work" title="Onboarding, ads and email">
 
-<p slot="lede">The event page is where fans buy tickets. It is designed for phones first. The poster leads the page, the lineup is one tap away and checkout stays on the same page.</p>
+<p slot="lede">I also designed self-serve onboarding for new venues and the setup steps for Meta ads and email. The ad manager and the email builder are separate projects.</p>
 
-<p class="kc-proto-note">Live prototype. Use the controls below it to switch between tickets and lineup.</p>
+<KcSplit align="center">
 
-<KydGaPrototype />
+<div slot="text">
+
+### Welcome screen
+
+A new venue opens an invite link and sees a ticket with its own name on it. Get started tears the ticket off the page, and setup begins.
+
+Press Get started to play the animation. With a mouse, the ticket lifts while the pointer is on the button.
+
+</div>
+
+<KcTicket />
+
+</KcSplit>
 
 </KcSection>

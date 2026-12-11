@@ -16,6 +16,11 @@ interface Props {
 	crop?: boolean;
 	/** Stage padding */
 	pad?: 'sm' | 'md' | 'lg';
+	/** Phone screen shown in place of the screenshot at phone widths */
+	mobile?: ImageMetadata;
+	mobileAlt?: string;
+	/** Where a wide screenshot starts when it scrolls sideways at phone widths */
+	panStart?: 'start' | 'end';
 }
 
 const {
@@ -27,20 +32,64 @@ const {
 	width,
 	crop = false,
 	pad = 'md',
+	mobile,
+	mobileAlt,
+	panStart = 'start',
 } = Astro.props;
+
+// Screenshots are exported at 2x. At phone widths a wide screenshot is shown
+// at 70% of its real size and scrolls sideways.
+const cssWidth = image.width / 2;
+const pan = !mobile && frame !== 'phone' && cssWidth >= 800;
+const panWidth = Math.round(cssWidth * 0.7);
+
+const shotStyle = [width ? `max-width:${width}` : '', pan ? `--kc-pan-w:${panWidth}px` : ''].filter(Boolean).join(';');
 ---
 
-<figure class:list={['kc-fig', `kc-fig--${tone}`, `kc-fig--pad-${pad}`, { 'kc-fig--crop': crop }]}>
+<figure
+	class:list={[
+		'kc-fig',
+		`kc-fig--${tone}`,
+		`kc-fig--pad-${pad}`,
+		{ 'kc-fig--crop': crop, 'kc-fig--pan': pan, 'kc-fig--has-mobile': mobile },
+	]}
+	data-kc-pan-host={pan ? '' : undefined}
+>
 	<div class="kc-fig__stage">
-		<div class:list={['kc-shot', `kc-shot--${frame}`]} style={width ? `max-width:${width}` : undefined}>
-			<Image
-				src={image}
-				alt={alt}
-				widths={[640, 960, 1440, image.width]}
-				sizes="(max-width: 72rem) calc(100vw - 2rem), 72rem"
-				loading="lazy"
-			/>
+		<div class="kc-fig__scroll" data-kc-pan={pan ? panStart : undefined}>
+			<div class:list={['kc-shot', `kc-shot--${frame}`]} style={shotStyle || undefined}>
+				<Image
+					src={image}
+					alt={alt}
+					widths={[640, 960, 1440, image.width]}
+					sizes={pan
+						? `(max-width: 720px) ${panWidth}px, (max-width: 72rem) calc(100vw - 2rem), 72rem`
+						: '(max-width: 72rem) calc(100vw - 2rem), 72rem'}
+					loading="lazy"
+				/>
+			</div>
 		</div>
+		{
+			mobile && (
+				<div class="kc-fig__mobile">
+					<div class="kc-shot kc-shot--phone">
+						<Image src={mobile} alt={mobileAlt ?? alt} widths={[390, 780]} sizes="17rem" loading="lazy" />
+					</div>
+				</div>
+			)
+		}
+		{
+			pan && (
+				<span class="kc-pan-chip" aria-hidden="true">
+					<svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 4 1.5 7l3 3M9.5 4l3 3-3 3M1.5 7h11" /></svg>
+					Swipe
+				</span>
+			)
+		}
 	</div>
 	{caption && <figcaption class="kc-cap">{caption}</figcaption>}
 </figure>
+
+<script>
+	import './pan.ts';
+</script>

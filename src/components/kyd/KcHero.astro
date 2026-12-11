@@ -7,33 +7,25 @@ interface Props {
 	desktopAlt: string;
 	phone: ImageMetadata;
 	phoneAlt: string;
-	card?: ImageMetadata;
-	cardAlt?: string;
 }
 
-const { desktop, desktopAlt, phone, phoneAlt, card, cardAlt = '' } = Astro.props;
+const { desktop, desktopAlt, phone, phoneAlt } = Astro.props;
 ---
 
 <div class="kc kc-hero">
 	<div class="kc-hero__stage">
 		<div class="kc-hero__desktop kc-shot kc-shot--window">
+			{/* Lazy, so phones do not download a picture they do not show. */}
 			<Image
 				src={desktop}
 				alt={desktopAlt}
 				widths={[960, 1440, 1920, desktop.width]}
-				sizes="(max-width: 72rem) 90vw, 60rem"
-				loading="eager"
+				sizes="(max-width: 72rem) 68vw, 50rem"
+				loading="lazy"
 			/>
 		</div>
-		{
-			card && (
-				<div class="kc-hero__card kc-shot kc-shot--float">
-					<Image src={card} alt={cardAlt} widths={[480, 820]} sizes="(max-width: 72rem) 34vw, 24rem" loading="eager" />
-				</div>
-			)
-		}
 		<div class="kc-hero__phone kc-shot kc-shot--phone">
-			<Image src={phone} alt={phoneAlt} widths={[390, 780]} sizes="(max-width: 72rem) 22vw, 15rem" loading="eager" />
+			<Image src={phone} alt={phoneAlt} widths={[390, 780]} sizes="(max-width: 720px) 60vw, 15rem" loading="eager" />
 		</div>
 	</div>
 </div>

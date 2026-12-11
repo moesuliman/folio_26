@@ -25,13 +25,13 @@ const { title, note, items } = Astro.props;
 		<p class="kc-index__title">{title}</p>
 		{note && <p class="kc-index__note">{note}</p>}
 	</div>
-	<ul class="kc-index__grid" role="list">
+	<ul class="kc-index__grid" role="list" style={`--kc-index-cols:${items.length}`}>
 		{
 			items.map((item) => (
 				<li>
 					<a class="kc-tile" href={item.href}>
 						<div class="kc-tile__media">
-							<Image src={item.image} alt={item.alt} widths={[480, 800]} sizes="(max-width: 720px) 100vw, 360px" loading="lazy" />
+							<Image src={item.image} alt={item.alt} widths={[480, 800]} sizes="(max-width: 720px) 9rem, 24rem" loading="lazy" />
 						</div>
 						<p class="kc-tile__title">
 							<span class="kc-tile__n">{item.n}</span>
