@@ -1,0 +1,38 @@
+---
+interface Item {
+	title: string;
+	text: string;
+}
+
+interface Props {
+	label?: string;
+	value: string;
+	unit?: string;
+	/** Sentence that explains the number */
+	lead: string;
+	/** Smaller sentence that says what the number covers */
+	scope?: string;
+	items: Item[];
+}
+
+const { label = 'Outcomes', value, unit, lead, scope, items } = Astro.props;
+---
+
+<section class="kc kc-outcome" aria-label={label}>
+	<div class="kc-outcome__lead">
+		<p class="kc-eyebrow">{label}</p>
+		<p class="kc-outcome__num">{value}{unit && <span>{unit}</span>}</p>
+		<p class="kc-outcome__text">{lead}</p>
+		{scope && <p class="kc-outcome__scope">{scope}</p>}
+	</div>
+	<ul class="kc-outcome__list">
+		{
+			items.map((item) => (
+				<li>
+					<h3>{item.title}</h3>
+					<p>{item.text}</p>
+				</li>
+			))
+		}
+	</ul>
+</section>

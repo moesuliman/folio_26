@@ -10,7 +10,8 @@ const place = () => {
 		if (el.dataset.kcPanPlaced) continue;
 		el.dataset.kcPanPlaced = '1';
 		const max = el.scrollWidth - el.clientWidth;
-		const start = el.dataset.kcPan === 'end' ? max : 0;
+		const where = el.dataset.kcPan;
+		const start = where === 'end' ? max : where === 'center' ? max / 2 : 0;
 		el.scrollLeft = start;
 		el.addEventListener(
 			'scroll',

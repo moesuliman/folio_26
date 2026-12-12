@@ -1,0 +1,71 @@
+---
+interface Props {
+	caption?: string;
+}
+
+const { caption } = Astro.props;
+
+const parts = [
+	{ key: 'sold', label: 'Sold', n: 80 },
+	{ key: 'hold', label: 'On hold', n: 10 },
+	{ key: 'tix', label: 'On TIX', n: 10 },
+];
+---
+
+<figure class="kc-fig kc-pool">
+	<div class="kc-fig__stage">
+		<div class="kc-pool__inner">
+			<div class="kc-pool__card">
+				<div class="kc-pool__head">
+					<div>
+						<p class="kc-pool__kicker">Ticket type</p>
+						<p class="kc-pool__name">General Admission</p>
+					</div>
+					<p class="kc-pool__total"><b>100</b> tickets in the pool</p>
+				</div>
+				<div class="kc-pool__bar" role="img" aria-label="80 tickets sold, 10 on hold, 10 on TIX, 0 left to sell">
+					{parts.map((p) => <span class={`kc-pool__seg kc-pool__seg--${p.key}`} style={`flex:${p.n}`} />)}
+				</div>
+				<dl class="kc-pool__legend">
+					{
+						parts.map((p) => (
+							<div>
+								<dt>
+									<i class={`kc-pool__dot kc-pool__dot--${p.key}`} />
+									{p.label}
+								</dt>
+								<dd>{p.n}</dd>
+							</div>
+						))
+					}
+					<div>
+						<dt>
+							<i class="kc-pool__dot kc-pool__dot--left" />
+							Left to sell
+						</dt>
+						<dd>0</dd>
+					</div>
+				</dl>
+			</div>
+
+			<div class="kc-pool__acts">
+				<div class="kc-pool__act">
+					<p class="kc-pool__act-title">Tiers</p>
+					<p class="kc-pool__act-text">Tiers set the prices inside the pool.</p>
+					<p class="kc-pool__chips"><span>Advance · $40</span><span>General · $45</span></p>
+				</div>
+				<div class="kc-pool__act">
+					<p class="kc-pool__act-title">Holds and TIX</p>
+					<p class="kc-pool__act-text">Both take tickets out of the pool. Released tickets go back in.</p>
+					<p class="kc-pool__chips"><span><i class="kc-pool__dot kc-pool__dot--hold" />Agent hold · 10</span><span><i class="kc-pool__dot kc-pool__dot--tix" />TIX · 10</span></p>
+				</div>
+				<div class="kc-pool__act">
+					<p class="kc-pool__act-title">Codes</p>
+					<p class="kc-pool__act-text">Codes do not change the count. An access code unlocks a tier. A promo code lowers the price.</p>
+					<p class="kc-pool__chips"><span class="kc-pool__mono">PRESALE</span><span class="kc-pool__mono">AFTERDARK</span></p>
+				</div>
+			</div>
+		</div>
+	</div>
+	{caption && <figcaption class="kc-cap">{caption}</figcaption>}
+</figure>

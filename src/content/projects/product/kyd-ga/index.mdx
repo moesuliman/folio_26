@@ -1,5 +1,5 @@
 ---
-title: KYD Labs Product
+title: KYD Event Dashboard
 category: product
 year: 2026
 client: KYD Labs
@@ -9,7 +9,7 @@ collaborators: Solo designer
 tags: [Product, Music]
 cover: ./images/cover.png
 coverBg: white
-summary: Product design for KYD Labs, a ticketing platform for venues. The work covers the venue dashboard, the fan event page and the component system.
+summary: A redesign of the event page in the KYD venue dashboard. It covers event setup, sales stats, the timeline, and ticket types with holds, codes and TIX.
 featured: false
 order: 1
 ---
@@ -20,9 +20,11 @@ import KydGaPrototype from '../../../../components/kyd-ga/KydGaPrototype.astro';
 import KcNav from '../../../../components/kyd/KcNav.astro';
 import KcHero from '../../../../components/kyd/KcHero.astro';
 import KcIntro from '../../../../components/kyd/KcIntro.astro';
-import KcIndex from '../../../../components/kyd/KcIndex.astro';
+import KcOutcome from '../../../../components/kyd/KcOutcome.astro';
 import KcSection from '../../../../components/kyd/KcSection.astro';
 import KcFigure from '../../../../components/kyd/KcFigure.astro';
+import KcVideo from '../../../../components/kyd/KcVideo.astro';
+import KcPool from '../../../../components/kyd/KcPool.astro';
 import KcNote from '../../../../components/kyd/KcNote.astro';
 import KcSplit from '../../../../components/kyd/KcSplit.astro';
 import KcGrid from '../../../../components/kyd/KcGrid.astro';
@@ -31,11 +33,34 @@ import KcPipeline from '../../../../components/kyd/KcPipeline.astro';
 import KcStats from '../../../../components/kyd/KcStats.astro';
 import KcTicket from '../../../../components/kyd/KcTicket.astro';
 
-import heroDesktop from './images/case/hero-desktop.webp';
-import mOverviewSales from './images/case/m-overview-sales.webp';
+import launchVideo from './video/launch.mp4?url';
+import tourVideo from './video/tour.mp4?url';
+import holdVideo from './video/hold.mp4?url';
+import tixVideo from './video/tix.mp4?url';
+import vidLaunch from './images/case/vid-launch.webp';
+import vidTour from './images/case/vid-tour.webp';
+import vidHold from './images/case/vid-hold.webp';
+import vidTix from './images/case/vid-tix.webp';
+
+import evPageTop from './images/case/ev-page-top.webp';
 import mTicketTypes from './images/case/m-ticket-types.webp';
-import mModalTiered from './images/case/m-modal-tiered.webp';
-import ttEventDetail from './images/case/tt-event-detail.webp';
+import launch1 from './images/case/launch-1.webp';
+import launch4 from './images/case/launch-4.webp';
+import evMetrics from './images/case/ev-metrics.webp';
+import evSales from './images/case/ev-sales.webp';
+import evTimeline from './images/case/ev-timeline.webp';
+import tlOptA from './images/case/tl-opt-a.webp';
+import tlOptB from './images/case/tl-opt-b.webp';
+import tlColors from './images/case/tl-colors.webp';
+import evTicketTypes from './images/case/ev-ticket-types.webp';
+import evHoldsCodes from './images/case/ev-holds-codes.webp';
+import supplyD1 from './images/case/supply-d1.webp';
+import supplyD2 from './images/case/supply-d2.webp';
+import supplyD3 from './images/case/supply-d3.webp';
+import supplyHover from './images/case/supply-hover.webp';
+import modalTiered from './images/case/modal-tiered.webp';
+import modalHold from './images/case/modal-hold.webp';
+import modalAccess from './images/case/modal-access.webp';
 import optA from './images/case/opt-a.webp';
 import optB from './images/case/opt-b.webp';
 import optC from './images/case/opt-c.webp';
@@ -43,174 +68,267 @@ import optD from './images/case/opt-d.webp';
 import optE from './images/case/opt-e.webp';
 import optF from './images/case/opt-f.webp';
 import ttTable from './images/case/tt-table.webp';
-import ttH4 from './images/case/tt-h4.webp';
-import supplyD1 from './images/case/supply-d1.webp';
-import supplyD2 from './images/case/supply-d2.webp';
-import supplyD3 from './images/case/supply-d3.webp';
-import modalTiered from './images/case/modal-tiered.webp';
-import modalTix from './images/case/modal-tix.webp';
-import modalHold from './images/case/modal-hold.webp';
 import failureStates from './images/case/failure-states.webp';
+import evHowTix from './images/case/ev-how-tix.webp';
+import modalTix from './images/case/modal-tix.webp';
 import navA from './images/case/nav-a.webp';
 import navB from './images/case/nav-b.webp';
 import navC from './images/case/nav-c.webp';
 import navB2 from './images/case/nav-b2.webp';
-import sysTokens from './images/case/sys-tokens.webp';
 import sysPrimitives from './images/case/sys-primitives.webp';
 import sysTableStates from './images/case/sys-table-states.webp';
-import sysNavMobile from './images/case/sys-nav-mobile.webp';
-import poster from './images/cover.png';
 
 <KcNav
 	items={[
 		{ href: '#overview', label: 'Overview' },
-		{ href: '#ticket-types', label: 'Ticket types' },
-		{ href: '#event-page', label: 'Event page' },
+		{ href: '#setup', label: 'Setup' },
+		{ href: '#glance', label: 'At a glance' },
+		{ href: '#pool', label: 'One pool' },
+		{ href: '#tix', label: 'TIX' },
 		{ href: '#system', label: 'System' },
-		{ href: '#other-work', label: 'Other work' },
 	]}
 />
 
 <KcHero
-	desktop={heroDesktop}
-	desktopAlt="KYD dashboard Overview page with upcoming events, a sales chart and top events"
-	phone={mOverviewSales}
-	phoneAlt="The same Overview page on a phone"
+	desktop={evPageTop}
+	desktopAlt="Event page in the KYD dashboard with the event header, ticket metrics, payouts and attendance"
+	phone={mTicketTypes}
+	phoneAlt="The same event page on a phone"
 />
 
 <KcIntro
 	facts={[
-		{ label: 'Scope', value: 'Venue dashboard, fan event page, component system' },
-		{ label: 'Platforms', value: 'Desktop and mobile web' },
-		{ label: 'Design tools', value: 'Figma, Claude Design' },
-		{ label: 'Built with', value: 'React, Chakra UI' },
+		{ label: 'Role', value: 'Founding designer, working alone on design' },
+		{ label: 'Scope', value: 'Event page in the venue dashboard, desktop and mobile web' },
+		{ label: 'Status', value: 'The event page is live. TIX has not launched yet.' },
+		{ label: 'Tools', value: 'Figma, Claude Design, React, Chakra UI' },
 	]}
 >
 
-KYD Labs sells tickets for venues. Venue staff use the dashboard to set up events, price tickets, receive payouts and reach fans. Fans buy tickets on the event page.
+KYD Labs sells tickets for venues. Venue staff build each event on one page of the dashboard, the event page. They set the venue and the dates there, create the tickets, and follow sales until the show.
 
-I am the founding designer. This page shows three parts of the product work: ticket types on the venue dashboard, the fan event page and the component system.
+Two things were hard on this page. A venue could not see what an event needs before it can go on sale. A venue also could not see how ticket types, holds, codes and TIX relate to each other.
+
+I redesigned the page around those two problems. Setup now follows a fixed order. Sales stats and the timeline sit at the top. Ticket types, holds, codes and TIX are shown as parts of one pool of tickets.
 
 </KcIntro>
 
-<KcIndex
-	title="Three parts of the product"
-	note="Select a part to go to it."
+<KcOutcome
+	value="30"
+	unit="%"
+	lead="more tickets sold on average, compared with the venue's previous platform."
+	scope="This figure covers three KYD features together: event management, email campaigns and the ad manager. It is not a figure for the event page alone."
 	items={[
-		{
-			href: '#ticket-types',
-			n: '01',
-			title: 'Ticket types',
-			text: 'Tiers, holds, codes and TIX on the event detail page.',
-			image: ttTable,
-			alt: 'Ticket types table',
-		},
-		{
-			href: '#event-page',
-			n: '02',
-			title: 'Event page',
-			text: 'The page where fans buy general admission tickets.',
-			image: poster,
-			alt: 'Mobile event page',
-		},
-		{
-			href: '#system',
-			n: '03',
-			title: 'System',
-			text: 'Tokens, primitives and the path from design to code.',
-			image: sysPrimitives,
-			alt: 'Primitive components with their states',
-		},
+		{ title: 'Venues know what an event needs to launch', text: 'Setup asks for four things in order. The page shows which one is next.' },
+		{ title: 'Venues understand how inventory fits together', text: 'Ticket types, holds, codes and TIX read as parts of one pool, with one count of what is left to sell.' },
+		{ title: 'TIX has no results yet', text: 'TIX is designed and built into the page. It has not launched, so this page reports no numbers for it.' },
 	]}
 />
 
-<KcSection id="ticket-types" n="01" label="Venue dashboard" title="Ticket types on the event detail page">
+<KcSection id="setup" n="01" label="Event setup" title="Four steps to launch an event">
 
-<p slot="lede">The event detail page is where a venue sets up what it sells. A ticket type holds one pool of tickets. A pool can have price tiers, access codes, promo codes and holds. A venue can also list part of a pool on TIX, which sells tickets on partner ticketing sites.</p>
+<p slot="lede">An event needs four things before it can go on sale: a venue, dates, a description and one ticket type. The new page asks for them in that order. Everything else on the page is optional and can wait.</p>
 
-<KcFigure
-	image={ttEventDetail}
-	alt="Event detail page with ticket metrics, a sales chart, a timeline and the ticket types table"
-	frame="window"
-	mobile={mTicketTypes}
-	mobileAlt="Event detail page on a phone, with ticket metrics and payouts"
-	caption="Event detail page. Ticket metrics, sales, the timeline and ticket types sit on one page."
+<KcVideo
+	src={launchVideo}
+	panStart="end"
+	poster={vidLaunch}
+	label="Recording of a new event being set up: venue, dates, description, first ticket type, then launch"
+	caption="Recording of the prototype. A new event goes from empty to launched in four steps."
 />
 
-<KcNote label="Problem" title="Five add actions and one button">
+<div class="kc-textrow">
 
-The page had one button, which created a ticket type. Holds, access codes, promo codes and TIX each needed an entry point. TIX was new, so the page also had to explain it to venues on their first visit.
+<KcNote label="Decision 1" title="One primary button at a time">
+
+The black button marks the next required step. Every other add button on the page is outlined. When a step is done, the black button moves to the next one.
 
 </KcNote>
 
-<KcOptions
-	cols={2}
-	caption="Six options for where the add actions live."
-	items={[
-		{ image: optA, alt: 'Option A', panStart: 'end', tag: 'A', title: 'Split button with a TIX banner', note: 'The other actions sit in a menu on the main button.' },
-		{ image: optB, alt: 'Option B', panStart: 'end', tag: 'B', title: 'Main button, TIX button and overflow menu', note: 'TIX gets its own button in the header.' },
-		{ image: optC, alt: 'Option C', tag: 'C', title: 'Actions on each ticket type', note: 'Each card has a row of add actions at the bottom.' },
-		{ image: optD, alt: 'Option D', tag: 'D', title: 'TIX nudge in the table', note: 'One row suggests TIX. The other actions are links below.' },
-		{ image: optE, alt: 'Option E', panStart: 'end', tag: 'E', title: 'Overflow menu with a TIX banner', note: 'All secondary actions sit in one menu.' },
-		{ image: optF, alt: 'Option F', tag: 'F', title: 'First-run TIX spotlight', note: 'A popover explains TIX once. After that an info icon remains.', chosen: true },
-	]}
+<KcNote label="Decision 2" title="Later steps are locked, with a reason">
+
+The timeline is locked until the venue is set, because the venue sets the time zone. Holds and codes are locked until a ticket type exists. Each locked row says what to add first.
+
+</KcNote>
+
+<KcNote label="Decision 3" title="Optional sections take one row">
+
+Lineup, genres and story are optional. Each one is a single row with an add button. The required sections are open and say what is missing.
+
+</KcNote>
+
+</div>
+
+<KcGrid cols={2}>
+	<KcFigure image={launch1} alt="New event page at step 1. Set venue is the only black button and the timeline is locked." frame="card" tone="panel" pad="sm" caption="Step 1. Set venue is the only primary button. The line under it gives the reason: the venue sets the time zone." />
+	<KcFigure image={launch4} alt="New event page at step 4. Ticket type is the primary button. Holds and codes are locked with the text Add a ticket type first." frame="card" tone="panel" pad="sm" caption="Step 4. Holds and codes stay locked until the first ticket type exists." />
+</KcGrid>
+
+</KcSection>
+
+<KcSection id="glance" n="02" label="Running an event" title="The state of an event at the top of the page">
+
+<p slot="lede">After launch, a venue opens the event page to answer a few questions. How many tickets are sold? How much money is coming? When do sales open and close? The answers now sit at the top of the page, above the setup sections.</p>
+
+<KcVideo
+	src={tourVideo}
+	panStart="end"
+	poster={vidTour}
+	label="Recording that scrolls the event page from ticket metrics to sales, the timeline, ticket types and codes"
+	caption="Recording of the prototype. The page runs from stats to sales, the timeline, ticket types and codes."
 />
 
 <KcSplit align="center">
 
 <div slot="text">
 
-### Result
+### Stats in three groups
 
-The approved table keeps two buttons in the header: Sell on TIX and Ticket type. The spotlight from option F appears on the first visit. After the venue closes it, an info icon next to Sell on TIX opens the same explanation.
+The numbers are grouped by the question they answer. Ticket metrics show sales and deductions. Payouts show what the venue will receive and what is on hold. Attendance shows who checked in.
 
-Edit actions stay on each card, next to the tiers they change.
+Each group has a label on the left, so a venue can find a number without reading every box.
 
 </div>
 
-<KcFigure image={ttTable} alt="Approved ticket types table with the TIX spotlight open" frame="card" tone="panel" pad="md" panStart="end" />
+<KcFigure image={evMetrics} alt="Ticket metrics, payouts and attendance in three labelled rows" frame="card" tone="panel" pad="md" />
 
 </KcSplit>
-
-<KcFigure
-	image={ttH4}
-	alt="Ticket types page with access codes and promo codes, and a New menu grouped by tickets, inventory and codes"
-	frame="card"
-	width="52rem"
-	caption="A layout for events with many codes. One New menu groups every add action under tickets, inventory and codes."
-/>
-
-<KcNote label="Detail" title="Showing why a tier is sold out">
-
-A tier can be sold out before every ticket is sold on KYD. In this example the Advance tier has 100 tickets. 80 are sold, 10 are on TIX and 10 are on hold. Nothing is left to sell, and the table has to say why.
-
-</KcNote>
-
-<KcOptions
-	cols={3}
-	caption="Three ways to show reserved tickets without a tooltip."
-	items={[
-		{ image: supplyD1, alt: 'Option D1', tag: 'D1', title: 'Name the reserve with the same icons', note: 'One short line under Sold, plus "0 left to sell" under the status.', chosen: true, badge: 'Recommended' },
-		{ image: supplyD2, alt: 'Option D2', tag: 'D2', title: 'Sold against what is sellable', note: 'The main number becomes 80/80. A second line shows the full pool.' },
-		{ image: supplyD3, alt: 'Option D3', tag: 'D3', title: 'One pool summary per ticket type', note: 'A strip at the bottom of the card shows how the pool is split.' },
-	]}
-/>
-
-<KcGrid cols={3}>
-	<KcFigure image={modalTiered} alt="Create ticket type modal with two price tiers" frame="card" tone="panel" pad="sm" crop mobile={mModalTiered} mobileAlt="Create ticket type modal on a phone" caption="Create ticket type, tiered." />
-	<KcFigure image={modalTix} alt="Allocate to TIX modal" frame="card" tone="panel" pad="sm" crop caption="Allocate to TIX." />
-	<KcFigure image={modalHold} alt="Create hold modal" frame="card" tone="panel" pad="sm" crop caption="Create hold." />
-</KcGrid>
 
 <KcSplit reverse align="center">
 
 <div slot="text">
 
-### Failure states
+### Sales by source
 
-Supply updates and TIX listings finish after the venue leaves the modal. Each of these actions ends in one of three ways: done, failed or cancelled.
+The chart shows tickets sold per day, week or month. Each bar is split by source: affiliates, referral, Meta and direct. A venue can see which channel sold tickets on a given day.
 
-All failures look the same. The row gets a tint and a red status pill. One line says what happened and where the tickets are. A button lets the venue try again.
+</div>
+
+<KcFigure image={evSales} alt="Ticket sales bar chart split by source, with a tooltip for one day" frame="card" tone="panel" pad="md" />
+
+</KcSplit>
+
+<KcNote label="Timeline" title="Five dates that control an event">
+
+An event has five dates: announce, on sale, event start, off sale and event end. The old blocks used emoji to tell them apart. I compared two layouts that keep a color per date and add a text label, so color is never the only cue.
+
+</KcNote>
+
+<KcOptions
+	cols={2}
+	items={[
+		{ image: tlOptA, alt: 'Timeline option A', tag: 'A', title: 'Tinted icon tiles', note: 'Closest to the old layout. The icon sits on a colored tile. The full date is one line of text.' },
+		{ image: tlOptB, alt: 'Timeline option B', tag: 'B', title: 'Calendar date tile', note: 'The day is the largest element. Two dates on the same day are easy to spot, for example off sale and event end.', chosen: true },
+	]}
+/>
+
+<KcFigure
+	image={tlColors}
+	alt="Four color sets for the five timeline dates"
+	frame="card"
+	tone="panel"
+	pad="md"
+	width="60rem"
+	caption="Color sets for the five dates. The second set follows the order of a sale: amber for announce, green for on sale, blue for the event, rose for off sale and indigo for the end."
+/>
+
+<KcFigure
+	image={evTimeline}
+	alt="Final timeline with five date tiles and a colored icon on each"
+	frame="card"
+	tone="panel"
+	pad="md"
+	width="56rem"
+	caption="Result. The date tile stays neutral and the icon carries the color. Each block also says how far the date is from the event."
+/>
+
+</KcSection>
+
+<KcSection id="pool" n="03" label="Inventory" title="One pool of tickets">
+
+<p slot="lede">A ticket type is one pool of tickets. Tiers set prices inside the pool. Holds and TIX take tickets out of it. Codes control who can buy and at what price. The redesign shows these as parts of one thing and uses one count of what is left to sell.</p>
+
+<KcPool caption="The model behind the page. Example: 100 tickets, 80 sold, 10 on hold and 10 on TIX. Nothing is left to sell." />
+
+<KcVideo
+	src={holdVideo}
+	poster={vidHold}
+	label="Recording of a hold being created from the General Admission pool"
+	panStart="center"
+	caption="Recording of the prototype. The hold form names the pool and shows how many tickets are available. The quantity cannot be higher than that number."
+/>
+
+<KcSplit align="center">
+
+<div slot="text">
+
+### One card per pool
+
+Each ticket type is one card. Its tiers are rows in that card. Edit tiers sits on the card it changes.
+
+Holds, access codes and promo codes follow directly below. Each row names the ticket types it applies to.
+
+</div>
+
+<KcFigure image={evTicketTypes} alt="Ticket types section with four cards. Each card lists its tiers with price, sold count, revenue and status." frame="card" tone="panel" pad="md" crop />
+
+</KcSplit>
+
+<KcNote label="Detail" title="Saying why a tier is sold out">
+
+A tier can be sold out before every ticket is sold on KYD. In the example above, 80 tickets are sold, 10 are on hold and 10 are on TIX. The status says sold out, and the venue needs to know where the other 20 tickets are.
+
+</KcNote>
+
+<KcOptions
+	cols={3}
+	caption="Three ways to show reserved tickets in the table."
+	items={[
+		{ image: supplyD1, alt: 'Option D1', tag: 'D1', title: 'Name the reserve with the same icons', note: 'One short line under Sold, plus "0 left to sell" under the status. It adds no new element to the table.', chosen: true, badge: 'Recommended' },
+		{ image: supplyD2, alt: 'Option D2', tag: 'D2', title: 'Sold against what is sellable', note: 'The main number becomes 80/80. The pool size moves to a second line, which makes it easy to miss.' },
+		{ image: supplyD3, alt: 'Option D3', tag: 'D3', title: 'One pool summary per ticket type', note: 'A strip at the bottom of each card shows the split. It adds a row to every card, including cards with no reserve.' },
+	]}
+/>
+
+<KcSplit reverse align="center">
+
+<div slot="text">
+
+### The full split on hover
+
+The status also opens a small panel. It lists sold, on TIX and on hold, then the number left to sell. One line says how to get more tickets to sell: release a hold or pull tickets back from TIX.
+
+</div>
+
+<KcFigure image={supplyHover} alt="Panel titled Where the 300 tickets are, listing sold, on TIX, on hold and left to sell" frame="card" tone="panel" pad="md" panStart="end" />
+
+</KcSplit>
+
+<KcGrid cols={3}>
+	<KcFigure image={modalTiered} alt="Create ticket type form with two price tiers" frame="card" tone="panel" pad="sm" crop caption="Ticket type with tiers." />
+	<KcFigure image={modalHold} alt="Create hold form" frame="card" tone="panel" pad="sm" crop caption="Hold." />
+	<KcFigure image={modalAccess} alt="Create access code form with tiers grouped by ticket type" frame="card" tone="panel" pad="sm" crop caption="Access code. Tiers are grouped by ticket type." />
+</KcGrid>
+
+<KcFigure
+	image={evHoldsCodes}
+	alt="Holds row and access codes table. Each code names the tiers it unlocks."
+	frame="card"
+	tone="panel"
+	pad="md"
+	width="56rem"
+	caption="Codes sit under ticket types. Each code names the tiers it unlocks."
+/>
+
+<KcSplit align="center">
+
+<div slot="text">
+
+### When an update fails
+
+Supply updates and TIX listings finish after the venue closes the form. Each one ends as done, failed or cancelled.
+
+All failures look the same. The row gets a tint and a red status. One line says what happened and where the tickets are now. A button lets the venue try again.
 
 </div>
 
@@ -218,17 +336,57 @@ All failures look the same. The row gets a tint and a red status pill. One line 
 
 </KcSplit>
 
-<KcNote label="Mobile" title="Navigation under 640px">
+</KcSection>
 
-The desktop dashboard has a side navigation and, inside an event, nine tabs. On a phone both have to fit in one place. I compared three directions and then refined the second one.
+<KcSection id="tix" n="04" label="TIX" title="Selling part of a pool on partner sites">
+
+<p slot="lede">TIX lists part of a ticket pool on partner ticketing sites. For the venue it works like a hold: tickets leave the pool while they are on TIX and can be pulled back. TIX is built into the event page and has not launched yet.</p>
+
+<p class="kc-status">Not launched yet</p>
+
+<KcVideo
+	src={tixVideo}
+	poster={vidTix}
+	label="Recording of three tickets from the General Admission pool being allocated to TIX"
+	panStart="center"
+	caption="Recording of the prototype. Before the venue confirms, the form says how the sell-out number of the pool changes."
+/>
+
+<KcNote label="Problem" title="A new action on a page with one button">
+
+The ticket types header had one button, which created a ticket type. TIX needed an entry point there. Venues had never seen TIX, so the page also had to explain it on the first visit.
 
 </KcNote>
 
 <KcOptions
 	cols={3}
+	caption="Six options for the TIX entry point and the other add actions."
+	items={[
+		{ image: optA, alt: 'Option A', panStart: 'end', tag: 'A', title: 'Split button with a TIX banner', note: 'The other actions sit in a menu on the main button. The banner takes a full row on every visit.' },
+		{ image: optB, alt: 'Option B', panStart: 'end', tag: 'B', title: 'Main button, TIX button and overflow menu', note: 'TIX gets its own button. Nothing explains what TIX is.' },
+		{ image: optC, alt: 'Option C', tag: 'C', title: 'Actions on each ticket type', note: 'Each card has a row of add actions. The row repeats on every card.' },
+		{ image: optD, alt: 'Option D', tag: 'D', title: 'TIX nudge in the table', note: 'One row suggests TIX. It looks like a ticket tier.' },
+		{ image: optE, alt: 'Option E', panStart: 'end', tag: 'E', title: 'Overflow menu with a TIX banner', note: 'All secondary actions sit in one menu, so TIX is one click further away.' },
+		{ image: optF, alt: 'Option F', tag: 'F', title: 'First-run TIX spotlight', note: 'A popover explains TIX once. After that an info icon remains.', chosen: true },
+	]}
+/>
+
+<KcGrid cols={2}>
+	<KcFigure image={ttTable} alt="Ticket types table with the TIX spotlight open on the first visit" frame="card" tone="panel" pad="sm" panStart="end" caption="First visit. The spotlight points at Sell on TIX and explains it in two lines." />
+	<KcFigure image={evHowTix} alt="How TIX works panel with three points: reach more fans, keep your price, pull back anytime" frame="card" tone="panel" pad="md" width="24rem" caption="The info icon opens the same explanation later." />
+</KcGrid>
+
+</KcSection>
+
+<KcSection id="mobile" n="05" label="Mobile" title="Nine event tabs on a phone">
+
+<p slot="lede">The desktop dashboard has a side navigation and, inside an event, nine tabs. On a phone both have to fit in one place. I compared three directions and refined the second one.</p>
+
+<KcOptions
+	cols={3}
 	items={[
 		{ image: navA, alt: 'Direction A', tag: 'A', title: 'Menu drawer and tab strip', note: 'Closest to desktop. Only three or four of the nine tabs fit on screen.' },
-		{ image: navB, alt: 'Direction B', tag: 'B', title: 'Title switcher and bottom bar', note: 'The page title opens a sheet with all event sections.' },
+		{ image: navB, alt: 'Direction B', tag: 'B', title: 'Title switcher and bottom bar', note: 'The page title opens a sheet with all event sections.', chosen: true },
 		{ image: navC, alt: 'Direction C', tag: 'C', title: 'Event hub with drill-in', note: 'Every section is its own page. Switching sections takes two taps.' },
 	]}
 />
@@ -238,14 +396,14 @@ The desktop dashboard has a side navigation and, inside an event, nine tabs. On 
 	alt="Five phone screens showing the compact bottom bar and its menus"
 	frame="card"
 	pad="sm"
-	caption="Approved direction, B2. A floating bar has four slots: Overview, Events, Engage and More. The active slot shows its label. Inside an event, the Events slot opens the list of event sections."
+	caption="Final version of direction B. A floating bar has four slots: Overview, Events, Engage and More. Inside an event, the Events slot opens the list of event sections."
 />
 
 </KcSection>
 
-<KcSection id="event-page" n="02" label="Fan side" title="General admission event page">
+<KcSection id="event-page" n="06" label="Fan side" title="The page fans buy from">
 
-<p slot="lede">The event page is where fans buy tickets. It is designed for phones first. The poster leads the page, the lineup is one tap away and checkout stays on the same page.</p>
+<p slot="lede">Go to event on the dashboard opens the fan event page. It is designed for phones first. The poster leads the page, the lineup is one tap away and checkout stays on the same page.</p>
 
 <p class="kc-proto-note">Live prototype. Use the controls below it to switch between tickets and lineup.</p>
 
@@ -253,9 +411,9 @@ The desktop dashboard has a side navigation and, inside an event, nine tabs. On 
 
 </KcSection>
 
-<KcSection id="system" n="03" label="System and handoff" title="One set of components for design and code">
+<KcSection id="system" n="07" label="System and handoff" title="One set of components for design and code">
 
-<p slot="lede">The live app is built with React and Chakra UI. An audit of the code found the same patterns styled inline in many files. The design file now holds one version of each pattern, and each one has a matching name in code.</p>
+<p slot="lede">The live app is built with React and Chakra UI. An audit of the code found the same patterns styled inline in many files. The design file now holds one version of each pattern, and each one has the same name in code.</p>
 
 <KcStats
 	items={[
@@ -264,14 +422,6 @@ The desktop dashboard has a side navigation and, inside an event, nine tabs. On 
 		{ value: '34', label: 'Files with an inline-styled Table' },
 		{ value: '12', label: 'Primitives that replace them' },
 	]}
-/>
-
-<KcFigure
-	image={sysTokens}
-	alt="Tokens board with color scales, semantic colors, radii, control heights and shadows"
-	frame="card"
-	crop
-	caption="Tokens. Colors, radii, shadows, text styles and control heights come from one JSON file."
 />
 
 <KcPipeline
@@ -284,24 +434,16 @@ The desktop dashboard has a side navigation and, inside an event, nine tabs. On 
 	]}
 />
 
-<KcFigure
-	image={sysPrimitives}
-	alt="Primitive components with all states on desktop and mobile"
-	frame="card"
-	crop
-	caption="Primitives with all states, desktop and mobile."
-/>
-
 <KcGrid cols={2}>
+	<KcFigure image={sysPrimitives} alt="Primitive components with all states on desktop and mobile" frame="card" tone="panel" pad="sm" crop caption="Primitives with all states, desktop and mobile." />
 	<KcFigure image={sysTableStates} alt="Table component in five states on desktop and mobile" frame="card" tone="panel" pad="sm" crop caption="Table states: basic, numeric, grouped, selectable and empty." />
-	<KcFigure image={sysNavMobile} alt="Specification of the mobile navigation bar, its menus and the event header" frame="card" tone="panel" pad="sm" crop caption="Mobile navigation with every state of the bar and its menus." />
 </KcGrid>
 
 </KcSection>
 
-<KcSection id="other-work" n="04" label="Other work" title="Onboarding, ads and email">
+<KcSection id="other-work" n="08" label="Other work" title="Onboarding, ads and email">
 
-<p slot="lede">I also designed self-serve onboarding for new venues and the setup steps for Meta ads and email. The ad manager and the email builder are separate projects.</p>
+<p slot="lede">I also designed self-serve onboarding for new venues. The KYD ad manager and the email campaign builder are separate projects.</p>
 
 <KcSplit align="center">
 
